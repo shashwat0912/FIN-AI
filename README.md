@@ -1,10 +1,10 @@
 # FIN-AI
 
-FIN-AI is a personal finance app I built to practice cloud infrastructure, reliability engineering, and practical AI tooling on a real application. It tracks spending, budgets, and goals, with a Finance Advisor that explains the signed-in user's data. I also built a separate operations service to investigate infrastructure issues, review deployments, and analyze cloud costs.
+FIN-AI is a personal finance application I built from the ground up, including its AWS infrastructure, Kubernetes deployments, CI/CD pipelines and AI-assisted operations tools. It tracks spending, budgets and savings goals. The Finance Advisor explains the signed-in user's data and runs what-if scenarios; a separate Cloud Operations service investigates infrastructure issues, reviews deployments and analyzes cloud costs.
 
 **React · Node.js / Express · PostgreSQL · Valkey · Python / FastAPI · AWS · Kubernetes · Terraform · Helm · GitHub Actions**
 
-[Demo](#demo) · [Architecture](#architecture) · [Platform Engineering](#platform-engineering) · [Testing](#testing-and-validation) · [Run locally](#run-locally)
+[Architecture](#architecture) · [Demo](#demo) · [Platform Engineering](#platform-engineering) · [Testing](#testing-and-validation) · [Run locally](#run-locally)
 
 ## What I built
 
@@ -13,6 +13,14 @@ FIN-AI is a personal finance app I built to practice cloud infrastructure, relia
 - GitHub Actions pipelines for tests, container builds, security scans, and publishing release images.
 - A Finance Advisor that chooses finance tools while application code calculates the numbers.
 - A Python/FastAPI operations service for incident investigation, deployment checks, and cloud-cost analysis.
+
+## Architecture
+
+![FIN-AI architecture: React calls Express, which contains the Finance Advisor and calculation tools. Admin requests go to a separate FastAPI operations service, which reads configured infrastructure sources or separate simulation data. AWS, Terraform, Helm, and GitHub Actions provide the deployment platform.](docs/assets/architecture/fin-ai-architecture.svg)
+
+[Open the diagram at full size](docs/assets/architecture/fin-ai-architecture.svg).
+
+React calls the Express API, which reads PostgreSQL and uses Valkey for runtime coordination. The Finance Advisor runs inside Express and calls finance tools; application code performs the calculations. Admin operations requests go to the separate FastAPI service, whose read-only tools use either configured infrastructure sources or clearly labelled simulation data.
 
 ## Demo
 
@@ -37,14 +45,6 @@ Compares metrics before and after a release and recommends rollback when the rol
 [![Simulated deployment review showing before-and-after metrics and a rollback recommendation](docs/assets/demo/deployment-review.png)](docs/assets/demo/deployment-review.png)
 
 Follow the [demo script](docs/DEMO_SCRIPT.md) to reproduce the walkthrough.
-
-## Architecture
-
-![FIN-AI architecture: React calls Express, which contains the Finance Advisor and calculation tools. Admin requests go to a separate FastAPI operations service, which reads configured infrastructure sources or separate simulation data. AWS, Terraform, Helm, and GitHub Actions provide the deployment platform.](docs/assets/architecture/fin-ai-architecture.svg)
-
-[Open the diagram at full size](docs/assets/architecture/fin-ai-architecture.svg).
-
-React calls the Express API, which reads PostgreSQL and uses Valkey for runtime coordination. The Finance Advisor runs inside Express and calls finance tools; application code performs the calculations. Admin operations requests go to the separate FastAPI service, whose read-only tools use either configured infrastructure sources or clearly labelled simulation data.
 
 ## Engineering choices
 
