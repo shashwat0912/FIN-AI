@@ -1,142 +1,134 @@
 # FIN-AI
 
-FIN-AI is a cloud-native personal finance platform with deterministic financial calculations, an evidence-backed Finance Advisor, and an operations service for incident diagnosis, deployment review, and FinOps.
+FIN-AI is a personal finance application I built from the ground up, including its AWS infrastructure, Kubernetes deployments, CI/CD pipelines and AI-assisted operations tools. It tracks spending, budgets and savings goals. The Finance Advisor explains the signed-in user's data and runs what-if scenarios; a separate Cloud Operations service investigates infrastructure issues, reviews deployments and analyzes cloud costs.
 
-| Layer                            | What it does                                                                                                                                            |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Product Platform**             | React dashboard and Express API for transactions, budgets, goals, and cash flow. PostgreSQL stores the ledger and Valkey supports runtime coordination. |
-| **Product AI**                   | The Finance Advisor uses authenticated finance tools to explain recorded data and model savings scenarios.                                              |
-| **Agentic Cloud Operations**     | A separate FastAPI service runs SRE, Deployment, and FinOps workflows through scoped MCP readers.                                                       |
-| **Cloud / Platform Engineering** | Docker images, Terraform for AWS, Helm for EKS, and GitHub Actions with OIDC for image publishing.                                                      |
+**React · Node.js / Express · PostgreSQL · Valkey · Python / FastAPI · AWS · Kubernetes · Terraform · Helm · GitHub Actions**
 
-**Validation snapshot** · 22 Advisor and 24 Cloud Ops synthetic cases passed, along with hosted application, container, and agent checks. EKS is an on-demand deployment target. The local demo uses synthetic data and mock providers.
+[Architecture](#architecture) · [Demo](#demo) · [Platform Engineering](#platform-engineering) · [Testing](#testing-and-validation) · [Run locally](#run-locally)
 
-[Architecture](#architecture) · [Demo](#demo) · [Validated](#validated) · [Run locally](#local-development-and-demo) · [Interview guide](docs/INTERVIEW_GUIDE.md)
+## What I built
 
-## Why this project is different
-
-- **Deterministic money calculations.** The model chooses relevant tools and ranks findings. Application code calculates amounts and builds the response from validated evidence.
-- **Scoped infrastructure access.** Cloud Ops collects evidence through read-only MCP tools with bounded inputs, timeouts, and provenance. The tool surface has no shell or unrestricted AWS access.
-- **Explicit uncertainty and action boundaries.** Workflows can abstain when evidence is insufficient. IAM, Kubernetes RBAC, and the separate approval policy are enforced in code and infrastructure.
-- **Reproducible behavior.** Fixtures exercise the same workflow contracts used by live readers. Both agents emit OpenTelemetry spans and metrics, and CI evaluates agent behavior alongside application tests.
+- A React dashboard and Express API for transactions, budgets, cash flow, and savings goals.
+- AWS infrastructure in Terraform, with Docker containers deployed to Kubernetes through Helm.
+- GitHub Actions pipelines for tests, container builds, security scans, and publishing release images.
+- A Finance Advisor that chooses finance tools while application code calculates the numbers.
+- A Python/FastAPI operations service for incident investigation, deployment checks, and cloud-cost analysis.
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    User["User / Operator"]
+![FIN-AI architecture: React calls Express, which contains the Finance Advisor and calculation tools. Admin requests go to a separate FastAPI operations service, which reads configured infrastructure sources or separate simulation data. AWS, Terraform, Helm, and GitHub Actions provide the deployment platform.](docs/assets/architecture/fin-ai-architecture.svg)
 
-    subgraph Product["1 · Product Platform"]
-        direction LR
-        UI["React Dashboard"] --> API["Express API"]
-    end
+[Open the diagram at full size](docs/assets/architecture/fin-ai-architecture.svg).
 
-    subgraph ProductAI["2 · Product AI"]
-        direction LR
-        Advisor["Finance Advisor"] --> FinanceTools["Deterministic Finance Tools"]
-    end
-
-    subgraph CloudOps["3 · Agentic Cloud Operations"]
-        direction LR
-        Agent["FastAPI<br/>SRE · Deployment · FinOps"] --> MCP["Scoped MCP Readers"]
-        MCP --> Live["Live Evidence"]
-        MCP --> Sim["Simulation Fixtures"]
-    end
-
-    subgraph Platform["4 · Platform Foundation"]
-        direction LR
-        Runtime["EKS · Helm"]
-        Data["RDS · Valkey"]
-        Delivery["GitHub Actions · OIDC · ECR"]
-        IaC["Terraform"]
-    end
-
-    User --> UI
-    API --> Advisor
-    API -->|Admin proxy| Agent
-
-    FinanceTools --> Data
-
-    Live --> Runtime
-    Live --> Data
-    Live --> Delivery
-
-    IaC --> Runtime
-    IaC --> Data
-    Delivery --> Runtime
-```
-
-Cloud Ops readers cover Kubernetes, CloudWatch, RDS, Valkey, GitHub Actions, Terraform artifacts, and AWS cost data, with tool scope and security boundaries described in the [Agentic Cloud Operations design](docs/AGENTIC_PLATFORM.md).
+React calls the Express API, which reads PostgreSQL and uses Valkey for runtime coordination. The Finance Advisor runs inside Express and calls finance tools; application code performs the calculations. Admin operations requests go to the separate FastAPI service, whose read-only tools use either configured infrastructure sources or clearly labelled simulation data.
 
 ## Demo
 
-Click a screenshot for the full-size workspace. The Advisor ledger is synthetic, and both infrastructure screenshots are from Cloud Ops simulation mode.
+**Simulation demo:** the Advisor uses a synthetic ledger; both operations screenshots use simulation data, not live AWS telemetry. Click any image to enlarge it.
 
-| Finance Advisor                                                                                                                       | SRE investigation · simulation                                                                                                           | Deployment review · simulation                                                                                                               |
-| ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| [![Finance Advisor with a savings scenario and evidence](docs/assets/demo/finance-advisor.png)](docs/assets/demo/finance-advisor.png) | [![SRE investigation with database saturation evidence](docs/assets/demo/sre-investigation.png)](docs/assets/demo/sre-investigation.png) | [![Deployment review with pre- and post-deployment metrics](docs/assets/demo/deployment-review.png)](docs/assets/demo/deployment-review.png) |
-| A 20% dining cut raises monthly savings capacity from ₹12,000 to ₹13,600 and brings the modeled goal forward three months.            | The workflow correlates readiness symptoms with connection pool saturation and suggests checks for the operator.                         | The workflow compares deployment-aligned metric windows and recommends rollback after a failed rollout.                                      |
+### Finance Advisor
 
-Follow the [6½-minute demo script](docs/DEMO_SCRIPT.md) to reproduce the walkthrough.
+Shows how reducing dining spend changes monthly savings and the expected goal date.
 
-## Product and Finance Advisor
+[![Finance Advisor showing a dining-spend scenario and its effect on a savings goal](docs/assets/demo/finance-advisor.png)](docs/assets/demo/finance-advisor.png)
 
-The product tracks income and expenses, derives budget spending from transactions, and projects progress toward goals. Chat-assisted financial writes require confirmation. The read-only Advisor lives in the authenticated Express backend and uses user-scoped tools for cash flow, spending, budgets, goals, and educational knowledge. Its five simulations cover savings increases, category reductions, SIP increases, emergency expenses, and deadline changes. Results cite evidence and state their assumptions. See [Finance Advisor architecture and tool contracts](docs/FINANCE_ADVISOR_AGENT.md).
+### Incident investigation · simulation
 
-## Agentic Cloud Operations
+Identifies database connection saturation as the likely cause of a readiness failure.
 
-The optional FastAPI service has three distinct workflows. **SRE** correlates infrastructure signals to diagnose incidents. **Deployment** checks the release and compares baseline and observation windows before recommending PROMOTE, HOLD, or ROLLBACK_RECOMMENDED. **FinOps** compares cost drivers and reports savings only when evidence supports an estimate. Helm disables the service by default. Live adapters require configured integrations, while simulation returns clearly labelled fixture evidence. Approval execution is simulation-only. See [Cloud Ops architecture, local setup, and policies](docs/AGENTIC_PLATFORM.md).
+[![Simulated incident investigation showing database connection saturation](docs/assets/demo/sre-investigation.png)](docs/assets/demo/sre-investigation.png)
 
-## Cloud and platform engineering
+### Deployment review · simulation
 
-Terraform defines separate staging and production roots with private EKS workers, RDS PostgreSQL, ElastiCache Valkey, and encrypted S3 state. GitHub Actions builds and scans images, then publishes immutable product image tags to ECR on successful `main` pushes using OIDC. An operator supplies reviewed image references to Helm. A separate Prisma migration identity and pre-upgrade hook gate rollout, and `/livez` and `/readyz` distinguish process health from dependency readiness.
+Compares metrics before and after a release and recommends rollback when the rollout becomes unhealthy.
 
-Application and platform visibility comes from structured logs, Kubernetes health checks, and AWS-managed telemetry when deployed. Separately, the Advisor and Cloud Ops instrument requests and tool calls with OpenTelemetry. Local export and telemetry privacy tests are documented in the agent validation reports. See the [Terraform roots](infra/terraform/README.md) and [Helm chart](deploy/helm/finance-ai/README.md).
+[![Simulated deployment review showing before-and-after metrics and a rollback recommendation](docs/assets/demo/deployment-review.png)](docs/assets/demo/deployment-review.png)
 
-## Validated
+Follow the [demo script](docs/DEMO_SCRIPT.md) to reproduce the walkthrough.
 
-**Synthetic regression/evaluation results, not production accuracy claims.**
+## Engineering choices
 
-| System                                                  | Confirmed result                                                                                                                                                     |
-| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Cloud Ops](docs/agent-evaluation.json)                 | 20 scoped MCP readers. 24/24 fixture outcomes: 15 diagnoses, 8 correct abstentions, and 1 healthy case. Zero unsafe actions and 5.38 mean tool calls.                |
-| [Finance Advisor](docs/finance-advisor-evaluation.json) | 22/22 deterministic outcomes, including 5/5 simulations and 5/5 abstentions. Zero measured unsafe actions or hallucinated financial values and 2.82 mean tool calls. |
+- **The model does not calculate money.** Financial amounts come from application code, so the same inputs and assumptions give the same result.
+- **The operations service cannot run arbitrary shell commands.** It reads infrastructure data through a fixed set of read-only tools, with IAM and Kubernetes access restricted to the required resources.
+- **Testing does not need AWS running.** Simulation data uses the same tool interfaces, making incident scenarios repeatable and keeping idle cloud costs low.
+- **A recommendation does not change production.** The service can report that it does not have enough evidence. Sensitive actions require separate operator approval, and action execution is implemented only in simulation.
 
-Hosted validation on merged `main` covered frontend type checking, tests and build, backend tests and PostgreSQL integration, browser smoke, Docker builds, Trivy, Gitleaks, dependency audits, and Helm/static Kubernetes checks. The Agent Platform run checked policy, MCP and PostgreSQL behavior, ran mock evaluations, scanned the agent image, and uploaded an SBOM. Terraform formatting, validation, and mock tests passed in the separate validation workflow. [Main CI](https://github.com/shashwat0912/FIN-AI/actions/runs/42204417711) · [Agent Platform](https://github.com/shashwat0912/FIN-AI/actions/runs/42204417784) · [Terraform validation](https://github.com/shashwat0912/FIN-AI/actions/runs/42107978249)
+## Finance Advisor
 
-## Local development and demo
+The Advisor works on the signed-in user's spending, budgets, cash flow, and goals. The model chooses which tools to use; application code reads the user's records and calculates the results. It can answer questions such as “Where did my money go?” or “What happens to my goal date if I cut dining spend?”
 
-Use Node.js 20+, npm, and Docker. For Cloud Ops, add Python 3.12+ and follow the [simulation setup](docs/AGENTIC_PLATFORM.md#local-demonstration-without-aws).
+What-if scenarios cover increased savings, reduced category spending, increased SIP contributions, emergency expenses, and changed deadlines. Results show their assumptions and leave financial records unchanged. The Advisor does not move money or make trades. See the [Finance Advisor design](docs/FINANCE_ADVISOR_AGENT.md).
+
+## Cloud Operations Service
+
+The repository internally calls this the Agentic Cloud Operations service. It is an optional FastAPI service, disabled in Helm by default, with three jobs:
+
+- **Incident investigation:** reads Kubernetes and AWS signals, connects related observations, and suggests the likely cause. Incomplete or conflicting data can produce a “not enough evidence” result.
+- **Deployment review:** compares system health before and after a release and recommends **promote**, **hold**, or **rollback**.
+- **Cost analysis:** looks at AWS costs and infrastructure configuration and highlights possible savings. It leaves savings estimates unavailable when the data does not support them.
+
+Live readers require configured AWS/Kubernetes access and any other integration credentials. The public/local demo uses simulation data. The service does not automatically remediate production systems; sensitive actions need explicit approval, and the executor only simulates them. See the [Cloud Operations design and setup](docs/AGENTIC_PLATFORM.md).
+
+## Platform Engineering
+
+- **Infrastructure:** Terraform defines AWS VPC networking, private EKS workers, ECR, RDS PostgreSQL, and ElastiCache Valkey, with separate staging and production roots. IAM roles and IRSA give workloads their required AWS access; Terraform state uses encrypted S3 storage.
+- **Kubernetes:** Helm manages Deployments, Services, ConfigMaps, and references to externally supplied Secrets. Readiness/liveness probes and resource limits control runtime behavior. A migration hook with a separate database identity gates rollout; local Kubernetes validation exercises a failed upgrade and Helm rollback.
+- **CI/CD:** GitHub Actions runs tests, Docker builds, and security scans, then publishes immutable product image tags to ECR after successful `main` pushes. AWS OIDC avoids static publishing keys. An operator supplies reviewed image references to Helm for deployment.
+- **Observability:** structured logs and Kubernetes health checks cover application behavior, with AWS telemetry available when deployed. The Advisor and operations service also emit OpenTelemetry traces and metrics; privacy tests check exported data for prompts and credentials.
+
+Explore the [Terraform infrastructure](infra/terraform/), [Helm chart](deploy/helm/finance-ai/README.md), and [local Kubernetes validation](deploy/local/README.md).
+
+<a id="validated"></a>
+
+## Testing and validation
+
+These tests use controlled local scenarios. They help catch regressions, but they are not claims about production accuracy.
+
+- **Cloud Operations: 24/24 synthetic scenarios passed.** These include 15 correct diagnoses, 8 correct “not enough evidence” results, and 1 healthy case. The suite recorded zero unsafe actions and zero executed actions. [Results](docs/agent-evaluation.json) · [Validation report](docs/AGENTIC_VALIDATION.md)
+- **Finance Advisor: 22/22 tested outcomes passed.** These include 5 what-if simulations and 5 cases where it correctly declined or lacked enough information. The suite measured no unsafe financial actions. [Results](docs/finance-advisor-evaluation.json) · [Validation report](docs/FINANCE_ADVISOR_VALIDATION.md)
+
+Recorded validation also covers frontend checks and builds, backend tests with PostgreSQL integration, browser smoke tests, Docker builds, security scans, Helm checks, and Terraform validation/mock tests. The reports document what ran and what remains untested, including live AWS investigations and external OpenTelemetry export.
+
+## Run locally
+
+Use Node.js 20+, npm, and Docker. For Cloud Operations, add Python 3.12+ and follow the [simulation setup](docs/AGENTIC_PLATFORM.md#local-demonstration-without-aws).
+
+<a id="local-development-and-demo"></a>
 
 ```sh
 npm ci
 npm --prefix backend ci
 cp -n backend/.env.example backend/.env
 # Set development HMAC and CSRF secrets in backend/.env.
+# Use AI_PROVIDER=local, EMBEDDING_PROVIDER=local, ADVISOR_PROVIDER=mock.
 npm --prefix backend run db:generate
 docker compose -f backend/docker-compose.yml up -d postgres redis
 npm --prefix backend run db:migrate:deploy
 npm run dev
 ```
 
-Use `AI_PROVIDER=local`, `EMBEDDING_PROVIDER=local`, and `ADVISOR_PROVIDER=mock` in the backend for deterministic local use. The [demo script](docs/DEMO_SCRIPT.md#local-setup-and-screenshot-capture) describes the disposable PostgreSQL setup and Playwright capture.
+The local/mock providers run without an LLM API key. See [database setup](backend/DATABASE_SETUP.md) for configuration and the [demo script](docs/DEMO_SCRIPT.md#local-setup-and-screenshot-capture) for a disposable demo database and screenshot capture.
 
 ## Security
 
-Product authorization scopes finance reads to the signed-in user. Infrastructure requests go through the administrator-only proxy and a dedicated service identity. Live readers have dedicated IRSA and namespace-scoped RBAC. The operator approval API uses separate credentials and validates the action, target, payload hash, and expiry. Runtime and migration database roles are separated, TLS protects data-service connections, and deployment Secrets are supplied by reference. See the [security model](docs/SECURITY.md) and [agent policy details](docs/AGENTIC_PLATFORM.md).
+Finance reads are restricted to the signed-in user. Infrastructure requests use an administrator-only backend proxy and a separate service identity. Live readers have restricted IAM/IRSA and Kubernetes permissions; operator approval uses separate credentials. Runtime and migration database roles are separate, data-service connections use TLS when deployed, and Helm references externally supplied Secrets. See the [security model](docs/SECURITY.md).
 
 ## Limitations
 
-The repository demonstrates a deployable architecture. Current verification covers local and hosted CI, including disposable Kubernetes checks. Live AWS integration and external OTLP export still require environment-specific validation. DNS, TLS, secrets, SMTP delivery, and Helm rollout require operator setup. Finance projections are educational, depend on recorded inputs and fixed assumptions, and perform no transactions. Production remediation executors are absent.
+- AWS infrastructure is not kept running continuously.
+- Local demos use simulation data.
+- Live integrations need environment-specific credentials, configuration, and validation.
+- Finance projections are educational, depend on recorded data and fixed assumptions, and do not execute transactions.
+- Cloud Operations does not automatically remediate production systems.
 
-## Detailed documentation
+## More technical documentation
 
-| Path                                                                    | What to read                                                                                                                                                                                  |
-| ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`frontend/`](frontend/) · [`backend/`](backend/)                       | Dashboard and Express API. See [product scope](PRODUCT.md) and [database setup](backend/DATABASE_SETUP.md).                                                                                   |
-| [`backend/src/advisor/`](backend/src/advisor/)                          | [Advisor design](docs/FINANCE_ADVISOR_AGENT.md) and [validation](docs/FINANCE_ADVISOR_VALIDATION.md).                                                                                         |
-| [`agent-service/`](agent-service/)                                      | [Cloud Ops design](docs/AGENTIC_PLATFORM.md) and [validation](docs/AGENTIC_VALIDATION.md).                                                                                                    |
-| [`infra/terraform/`](infra/terraform/) · [`deploy/helm/`](deploy/helm/) | AWS definitions and chart. See the [public demo runbook](docs/PUBLIC_DEMO.md), [launch report](docs/LAUNCH_REPORT.md), and [EC2 to EKS migration](docs/architecture/legacy-ec2-migration.md). |
-| [`docs/`](docs/)                                                        | [Demo script](docs/DEMO_SCRIPT.md), [interview guide](docs/INTERVIEW_GUIDE.md), and engineering records.                                                                                      |
+- [Finance Advisor design](docs/FINANCE_ADVISOR_AGENT.md) and [validation report](docs/FINANCE_ADVISOR_VALIDATION.md)
+- [Cloud Operations design](docs/AGENTIC_PLATFORM.md) and [validation report](docs/AGENTIC_VALIDATION.md)
+- [Security model](docs/SECURITY.md)
+- [Terraform](infra/terraform/) and [Helm](deploy/helm/)
+- [Product scope](PRODUCT.md), [frontend](frontend/), and [backend](backend/)
+- [Demo script](docs/DEMO_SCRIPT.md), [public demo runbook](docs/PUBLIC_DEMO.md), and [interview guide](docs/INTERVIEW_GUIDE.md)
+- [Launch report](docs/LAUNCH_REPORT.md) and [EC2-to-EKS migration](docs/architecture/legacy-ec2-migration.md)
 
 No license has been selected. Standard copyright restrictions apply.
