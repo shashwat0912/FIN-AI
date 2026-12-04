@@ -62,7 +62,7 @@
     "cors": "^2.8.5",
     "csrf": "^3.1.0",
     "dotenv": "^16.3.1",
-    "express": "^4.18.2",
+    "express": "^4.22.3",
     "express-rate-limit": "^7.5.1",
     "helmet": "^7.2.0",
     "ioredis": "^5.10.0",
@@ -107,7 +107,11 @@
   },
   "overrides": {
     "@prisma/config": {
-      "deepmerge-ts": "8.0.2"
+      "deepmerge-ts": "8.0.2",
+      "effect": "3.22.1"
+    },
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "9.0.9"
     }
   }
 }
