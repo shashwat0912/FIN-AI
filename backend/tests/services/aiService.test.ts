@@ -1,49 +1,49 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AiService } from '../../src/services/aiService';
 
-const {
-  mockOpenAiCreate,
-  mockRetrieveContext,
-  mockBuildGroundedAdvicePrompt,
-  mockPrisma,
-} = vi.hoisted(() => ({
-  mockOpenAiCreate: vi.fn(),
-  mockRetrieveContext: vi.fn(),
-  mockBuildGroundedAdvicePrompt: vi.fn(),
-  mockPrisma: {
-    aiSession: {
-      create: vi.fn(),
-      findMany: vi.fn(),
-      findFirst: vi.fn(),
-      delete: vi.fn(),
-    },
-    transaction: {
-      findMany: vi.fn(),
-    },
-    goal: {
-      findMany: vi.fn(),
-    },
-    budget: {
-      findMany: vi.fn(),
-    },
-  },
-}));
-
-vi.mock('openai', () => ({
-  default: vi.fn(() => ({
-    chat: {
-      completions: {
-        create: mockOpenAiCreate,
+const { mockOpenAiCreate, mockRetrieveContext, mockBuildGroundedAdvicePrompt, mockPrisma } =
+  vi.hoisted(() => ({
+    mockOpenAiCreate: vi.fn(),
+    mockRetrieveContext: vi.fn(),
+    mockBuildGroundedAdvicePrompt: vi.fn(),
+    mockPrisma: {
+      aiSession: {
+        create: vi.fn(),
+        findMany: vi.fn(),
+        findFirst: vi.fn(),
+        delete: vi.fn(),
+      },
+      transaction: {
+        findMany: vi.fn(),
+      },
+      goal: {
+        findMany: vi.fn(),
+      },
+      budget: {
+        findMany: vi.fn(),
       },
     },
-  })),
+  }));
+
+vi.mock('openai', () => ({
+  default: vi.fn(function () {
+    return {
+      chat: {
+        completions: {
+          create: mockOpenAiCreate,
+        },
+      },
+    };
+  }),
 }));
 
 vi.mock('../../src/services/ragService', () => ({
-  RAGService: vi.fn(() => ({
-    retrieveContext: mockRetrieveContext,
-    buildGroundedAdvicePrompt: mockBuildGroundedAdvicePrompt,
-  })),
+  RAGService: vi.fn(function () {
+    return {
+      retrieveContext: mockRetrieveContext,
+      buildGroundedAdvicePrompt: mockBuildGroundedAdvicePrompt,
+    };
+  }),
 }));
 
 vi.mock('../../src/config/database', () => ({
@@ -163,6 +163,8 @@ describe('AiService', () => {
   it('throws when deleting missing AI session', async () => {
     mockPrisma.aiSession.findFirst.mockResolvedValue(null);
 
-    await expect(service.deleteAiSession('user-1', 'missing')).rejects.toThrow('AI session not found');
+    await expect(service.deleteAiSession('user-1', 'missing')).rejects.toThrow(
+      'AI session not found'
+    );
   });
 });
