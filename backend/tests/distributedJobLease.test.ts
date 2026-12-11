@@ -143,9 +143,9 @@ describe('distributed job leases', () => {
     await started.promise;
 
     const competingWork = vi.fn();
-    await expect(
-      replicaB.runJob('summarization', async () => competingWork(), 90)
-    ).resolves.toBe(false);
+    await expect(replicaB.runJob('summarization', async () => competingWork(), 90)).resolves.toBe(
+      false
+    );
     expect(competingWork).not.toHaveBeenCalled();
 
     await vi.advanceTimersByTimeAsync(31);
@@ -242,10 +242,10 @@ describe('distributed job leases', () => {
   });
 
   it('fails closed in production and retains explicit local fallback', async () => {
-    const unavailable = vi.fn(async <T>(callback: (redis: RedisClient) => Promise<T>) => {
+    const unavailable = async <T>(callback: (redis: RedisClient) => Promise<T>) => {
       void callback;
       throw new RedisUnavailableError();
-    });
+    };
     const production = new DistributedJobLease(unavailable, false);
     const work = vi.fn();
 
