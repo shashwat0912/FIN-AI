@@ -7,7 +7,7 @@ and Kubernetes health endpoints.
 
 ## Local development
 
-Prerequisites: Node.js 20 or newer, npm, Docker, and Docker Compose.
+Prerequisites: Node.js 22.13 or later in the Node 22 release line, npm, Docker, and Docker Compose.
 
 From the repository root:
 

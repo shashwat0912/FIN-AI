@@ -91,7 +91,7 @@ Recorded validation also covers frontend checks and builds, backend tests with P
 
 ## Run locally
 
-Use Node.js 20+, npm, and Docker. For Cloud Operations, add Python 3.12+ and follow the [simulation setup](docs/AGENTIC_PLATFORM.md#local-demonstration-without-aws).
+Use Node.js 22.13 or later in the Node 22 release line, npm, and Docker. For Cloud Operations, add Python 3.12+ and follow the [simulation setup](docs/AGENTIC_PLATFORM.md#local-demonstration-without-aws).
 
 <a id="local-development-and-demo"></a>
 
