@@ -12,7 +12,8 @@ The planned pilot load is nine minutes of authenticated measurements plus two mi
 | ------------------------------------------------------------------ | ------------------------------------------------------------ |
 | Mac pilot latency, throughput, errors, correctness and persistence | Unmeasured. The safety stop occurred before k6 sent traffic. |
 | Mac pilot PostgreSQL, Redis and container resources under load     | Unmeasured. The run ended before the isolated stack started. |
-| Full API, observed saturation and resource attribution             | Pending separate approval                                    |
+| Hosted API baseline and load                                       | Measured at 2 and 15 requests/s on Linux                     |
+| Stress, soak and observed saturation                               | Pending separate approval                                    |
 | Container startup, image sizes and resource consumption            | Pending approved local execution                             |
 | Kubernetes rollout, rollback and service disruption                | Pending approved local kind execution                        |
 | Historical cloud billing and deployment projections                | No billing export or approved API retrieval in this phase    |
@@ -20,7 +21,7 @@ The planned pilot load is nine minutes of authenticated measurements plus two mi
 
 ## GitHub-hosted Linux pilot
 
-The [preserved pilot JSON and CSV](evidence/linux-pilot-49368351420/) retain the measured values and environment metadata after the Actions artifact expires. The [next hosted API phase](hosted-api.md) is planned and has no measurements yet.
+The [preserved pilot JSON and CSV](evidence/linux-pilot-49368351420/) retain the measured values and environment metadata after the Actions artifact expires. The [hosted API results](#hosted-api-baseline-and-load) are below.
 
 I ran the approved pilot on a standard Linux x86-64 GitHub-hosted `ubuntu-24.04` runner on December 15, 2026, local time. The [Actions run](https://github.com/shashwat0912/FIN-AI/actions/runs/49368351420) completed successfully at source commit `8a842a191ada25509a7da531d8caddd547331748`. The [seven-day sanitized artifact](https://github.com/shashwat0912/FIN-AI/actions/runs/49368351420/artifacts/16800755713) contains the structured JSON, measurement CSV and Markdown report. The local copy under `raw/linux-pilot-49368351420/` remains ignored by Git.
 
@@ -43,6 +44,78 @@ The fixture contained 100 accounts, 10,000 transactions, 100 budgets and 100 goa
 Sampled container peaks were 50.14 MiB and 8.74% CPU for the backend, 46.04 MiB and 24.61% CPU for PostgreSQL, 8.03 MiB and 4.23% CPU for Redis, and 15.00 MiB and 1.73% CPU for k6. PostgreSQL showed at most two connections, no sampled active benchmark connection, no temporary bytes and no rollback increase. Redis reached 1.35 MiB peak allocated memory with no rejected connection or eviction. The backend cgroup recorded a 63.43 MiB memory peak and no OOM kill. These are sampled or cgroup-specific figures and should not be added to infer total host demand.
 
 This runner's four CPUs, 15.61 GiB RAM and at least 82.40 GiB observed free disk were sufficient for the approved pilot. I have not tested a smaller runner, higher rates, a soak period or Kubernetes reliability, so these results do not establish their resource needs or a saturation point. The generator and application shared one runner, and periodic sampling can miss short peaks. No paid runner or cloud resource was used.
+
+## Hosted API baseline and load
+
+On December 15, 2026, I tested authenticated budget and goal reads and writes with 1,200 synthetic accounts, 120,000 transactions, 1,200 budgets and 1,200 goals. I used seed 626 and the fixed fixture anchor `2026-12-14`. Each workload had three 60-second repetitions at 2 RPS and three 180-second repetitions at 15 RPS. I used a 15-second warm-up and a fresh dataset for each pair. Both launch commits used the same source tree.
+
+| Job      | Actions run                                                                        | Sanitized artifact                                                                                | Preserved evidence                                      |
+| -------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Baseline | [Run 49385132607](https://github.com/shashwat0912/FIN-AI/actions/runs/49385132607) | [Artifact](https://github.com/shashwat0912/FIN-AI/actions/runs/49385132607/artifacts/16805874401) | [JSON and CSV](evidence/linux-api-baseline-49385132607) |
+| Load     | [Run 49389577097](https://github.com/shashwat0912/FIN-AI/actions/runs/49389577097) | [Artifact](https://github.com/shashwat0912/FIN-AI/actions/runs/49389577097/artifacts/16812231381) | [JSON and CSV](evidence/linux-api-load-49389577097)     |
+
+### Runner configuration
+
+| Job      | Processor and architecture              | Logical CPUs |       RAM | Initial free workspace and Docker disk | Runner image           | Source commit  |
+| -------- | --------------------------------------- | -----------: | --------: | -------------------------------------: | ---------------------- | -------------- |
+| Baseline | AMD EPYC 9V45 96-Core Processor, x86_64 |            4 | 15.61 GiB |                      84.75 / 84.75 GiB | ubuntu24 20261129.29.1 | `bcd692403738` |
+| Load     | AMD EPYC 9V74 80-Core Processor, x86_64 |            4 | 15.61 GiB |                      84.75 / 84.75 GiB | ubuntu24 20261129.29.1 | `eb507c41de79` |
+
+Both jobs used Ubuntu 24.04.5 LTS, kernel `7.0.0-1020-azure`, Docker 28.0.4, Compose 2.38.2, Python 3.12.3, Node 22.24.0, PostgreSQL 15.20, Redis 7.4.12, and `grafana/k6:2.1.0`. The support image digests matched across both jobs. The CPU models differed, so the request rate alone cannot explain latency differences.
+
+I built the backend separately on each runner. The resulting image IDs differed. The checked-out source tree matched across the two runs.
+
+### Throughput, timing and correctness
+
+Throughput uses actual k6 elapsed time. Brackets show the minimum and maximum across repetitions. The latency table uses the same median and range notation for each percentile.
+
+| Job      | Workload    | Passing repetitions | k6 elapsed seconds        | Nominal / observed requests | Successful requests/s     | Error rate        | Dropped iterations |
+| -------- | ----------- | ------------------: | ------------------------- | --------------------------: | ------------------------- | ----------------- | -----------------: |
+| Baseline | read-heavy  |                 3/3 | 60.001 [60.001–60.006]    |                   360 / 361 | 2.0000 [2.0000–2.0165]    | 0.00 [0.00–0.00]% |                  0 |
+| Baseline | write-heavy |                 3/3 | 60.006 [60.001–60.006]    |                   360 / 362 | 2.0165 [2.0000–2.0165]    | 0.00 [0.00–0.00]% |                  0 |
+| Baseline | mixed       |                 3/3 | 60.006 [60.001–60.007]    |                   360 / 362 | 2.0164 [2.0000–2.0165]    | 0.00 [0.00–0.00]% |                  0 |
+| Load     | read-heavy  |                 3/3 | 180.008 [180.007–180.009] |               8,100 / 8,103 | 15.0049 [15.0048–15.0050] | 0.00 [0.00–0.00]% |                  0 |
+| Load     | write-heavy |                 3/3 | 180.008 [180.001–180.008] |               8,100 / 8,102 | 15.0049 [14.9999–15.0049] | 0.00 [0.00–0.00]% |                  0 |
+| Load     | mixed       |                 3/3 | 180.008 [180.001–180.008] |               8,100 / 8,102 | 15.0049 [14.9999–15.0049] | 0.00 [0.00–0.00]% |                  0 |
+
+| Job      | Workload    | Read P50 (ms) | Read P95 (ms) | Read P99 (ms) | Write P50 (ms) | Write P95 (ms) | Write P99 (ms) |
+| -------- | ----------- | ------------- | ------------- | ------------- | -------------- | -------------- | -------------- |
+| Baseline | read-heavy  | 6 [6–6]       | 9 [8–10]      | 16 [9–36]     | 7 [7–7]        | 13 [10–15]     | 13 [10–15]     |
+| Baseline | write-heavy | 6 [5–7]       | 7 [7–17]      | 7 [7–17]      | 7 [7–7]        | 9 [9–10]       | 18 [11–32]     |
+| Baseline | mixed       | 6 [6–6]       | 8 [7–8]       | 17 [9–29]     | 7 [6–7]        | 9 [9–10]       | 12 [10–15]     |
+| Load     | read-heavy  | 6 [6–6]       | 9 [9–23]      | 61 [59–63]    | 7 [7–7]        | 10 [10–11]     | 66 [57–98]     |
+| Load     | write-heavy | 6 [6–6]       | 8 [8–13]      | 46 [22–70]    | 7 [7–7]        | 10 [9–10]      | 47 [40–56]     |
+| Load     | mixed       | 6 [6–6]       | 8 [8–8]       | 33 [28–69]    | 7 [7–7]        | 9 [9–10]       | 60 [38–63]     |
+
+Baseline recorded 1,085 requests against 1,080 nominally scheduled across 540.034 seconds of k6 elapsed time. It confirmed 1,085 successful responses (1,085 HTTP 200) and checked 541 final record values after writes, with 0 mismatches.
+
+Load recorded 24,307 requests against 24,300 nominally scheduled across 1,620.058 seconds of k6 elapsed time. It confirmed 24,307 successful responses (24,307 HTTP 200) and checked 9,866 final record values after writes, with 0 mismatches.
+
+Both jobs verified fixture ownership, authentication, CSRF, cross-user read and write isolation, and both limiter scopes. The deliberate rate-limit checks were outside the timed workload. All 18 warm-ups completed with zero response errors, dropped iterations, or persistence mismatches.
+
+### Resource observations
+
+| Job      | Preflight duration | Peak host CPU, setup and traffic / timed | Minimum available RAM, setup and traffic / timed | Minimum free workspace disk | Peak sampled swap |
+| -------- | ------------------ | ---------------------------------------: | -----------------------------------------------: | --------------------------: | ----------------: |
+| Baseline | 216.1 s            |                           77.89% / 5.76% |                          14,376 MiB / 14,682 MiB |                   81.96 GiB |             0 MiB |
+| Load     | 216.1 s            |                          75.39% / 22.76% |                          14,480 MiB / 14,666 MiB |                   82.16 GiB |             0 MiB |
+
+The table below uses resource samples within the recorded measurement start and end times. Container CPU and memory are the values sampled from Docker stats.
+
+| Job      | Backend / PostgreSQL / Redis / k6 peak CPU | Backend / PostgreSQL / Redis / k6 peak memory | PostgreSQL connections / active | Redis peak ops/s |
+| -------- | ------------------------------------------ | --------------------------------------------- | ------------------------------: | ---------------: |
+| Baseline | 6.63% / 4.55% / 2.36% / 0.85%              | 50.50 MiB / 117.00 MiB / 4.75 MiB / 13.97 MiB |                           3 / 1 |               20 |
+| Load     | 16.90% / 15.12% / 3.90% / 2.63%            | 58.20 MiB / 123.30 MiB / 8.45 MiB / 20.11 MiB |                           6 / 1 |              109 |
+
+During baseline, PostgreSQL sampled wait types were Client, IO, with 0 temporary bytes and 0 additional rollbacks across the timed samples. Redis reported 0 evictions and 0 rejected connections. The backend recorded 120 throttled periods across 3,179 elapsed cgroup periods after the first sample. The largest sampled k6 throttling counter for an individual container was 0 periods.
+
+During load, PostgreSQL sampled wait types were Client, with 0 temporary bytes and 0 additional rollbacks across the timed samples. Redis reported 0 evictions and 0 rejected connections. The backend recorded 843 throttled periods across 17,730 elapsed cgroup periods after the first sample. The largest sampled k6 throttling counter for an individual container was 0 periods.
+
+Baseline recorded 9 of 9 measurements. The monitor recorded no safety stop. Scoped cleanup was verified.
+
+Load recorded 9 of 9 measurements. The monitor recorded no safety stop. Scoped cleanup was verified.
+
+Container sampling includes the monitoring workload and can miss short spikes. Node.js event-loop delay and utilization were unavailable. I verified 15 offered RPS for all three workload mixes on the reported load runner. The benchmark does not establish a saturation point. Stress, soak and Kubernetes reliability remain unmeasured.
 
 ## Historical GitHub Actions
 

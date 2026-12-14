@@ -1,0 +1,11 @@
+{
+  "shared_ip_auth": {
+    "401": 100,
+    "429": 1
+  },
+  "shared_user_ledger": {
+    "200": 100,
+    "429": 1
+  },
+  "different_user_with_first_quota_exhausted": 200
+}

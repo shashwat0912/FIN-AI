@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Choose the soak rate from the preceding stress launch on the same source tree."""
+"""Choose the soak rate from a verified stress launch with the same benchmark inputs."""
 import json
 import os
 import subprocess
@@ -36,14 +36,29 @@ def select(runs, jobs_for, stress_sha):
 
 
 def git(*args):
-    return subprocess.check_output(['git', *args], text=True).strip()
+    return subprocess.check_output(['git', *args], text=True).rstrip('\n')
+
+
+def find_stress_source():
+    parent = git('rev-parse', 'HEAD^')
+    if git('rev-parse', 'HEAD^{tree}') != git('rev-parse', f'{parent}^{{tree}}'):
+        raise ValueError('The soak launch must be an empty commit')
+
+    for commit in git('rev-list', '--first-parent', parent).splitlines():
+        if git('show', '-s', '--format=%B', commit) == STRESS_MARKER:
+            return commit
+        parents = git('show', '-s', '--format=%P', commit).split()
+        if len(parents) != 1:
+            break
+        files = git('diff', '--no-renames', '--name-only', '-z', parents[0], commit).split('\0')
+        if any(path and path != 'docs/benchmarks/results.md' and
+               not path.startswith('docs/benchmarks/evidence/') for path in files):
+            break
+    raise ValueError('Expected a stress launch with only results and evidence commits before soak')
 
 
 def main():
-    stress_sha = git('rev-parse', 'HEAD^')
-    if git('show', '-s', '--format=%B', stress_sha) != STRESS_MARKER or (
-            git('rev-parse', 'HEAD^{tree}') != git('rev-parse', f'{stress_sha}^{{tree}}')):
-        raise ValueError('The soak launch must be an empty commit directly after the stress launch')
+    stress_sha = find_stress_source()
     runs = api(f'workflows/benchmark-api.yml/runs?head_sha={stress_sha}')['workflow_runs']
     run_id, highest, rate = select(runs, lambda id_: api(f'runs/{id_}/attempts/1/jobs?per_page=100')['jobs'], stress_sha)
     with open(os.environ['GITHUB_OUTPUT'], 'a') as output:

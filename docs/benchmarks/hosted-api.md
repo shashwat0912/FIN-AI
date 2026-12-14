@@ -15,13 +15,13 @@ The full plan is about 315–420 runner minutes before queue time. These estimat
 
 A stress job must pass all nine measurements and complete cleanup and artifact upload before the next rate can run. It stops after the first failed measurement. Passing requires the existing latency limits of 200 ms read P95, 300 ms write P95, and 750 ms P99 for each operation, under 1% unexpected responses, and at least 99% nominal request delivery. I also require zero dropped iterations and zero response correctness or persistence failures before verifying a hosted plateau. I report the highest verified offered plateau and its measured successful throughput by mix. A passing 100 RPS plateau verifies that tested point.
 
-The soak launches from an empty commit immediately after the stress launch commit, with the same source tree. The planner verifies the completed first-attempt stress run on that commit and finds the highest contiguous successful plateau across all mixes. It calculates `min(15, floor(0.70 × plateau))`. That is 7 RPS if only 10 RPS passes, and 15 RPS if 25 RPS or higher passes. With no verified plateau, the soak measurement jobs stay blocked.
+The soak launches from an empty commit after the stress launch. Between those markers I can update this project's benchmark results file or add evidence under `docs/benchmarks/evidence/`. The planner checks each intervening commit to keep the application, workflow and benchmark inputs identical. It verifies the completed first-attempt stress run and finds the highest contiguous successful plateau across all mixes. It calculates `min(15, floor(0.70 × plateau))`. That is 7 RPS if only 10 RPS passes, and 15 RPS if 25 RPS or higher passes. With no verified plateau, the soak measurement jobs stay blocked.
 
 ## Approval and launch
 
 I review the plan before pushing a launch marker. The workflow listens only for branch pushes in this repository and runs a marker only for `shashwat0912` on the first attempt. A normal implementation or documentation commit leaves the benchmark jobs skipped. I wait for the current experiment to finish before pushing another marker.
 
-From the reviewed tip of `perf/reproducible-benchmarks`, I use one command pair per approved experiment. The stress and soak markers must be adjacent in Git history.
+From the reviewed tip of `perf/reproducible-benchmarks`, I use one command pair per approved experiment. Between the stress and soak markers I limit changes to the results file and evidence directory.
 
 ```bash
 git switch perf/reproducible-benchmarks
