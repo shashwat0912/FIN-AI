@@ -11,17 +11,11 @@ python3 benchmarks/scripts/bench.py pilot --out docs/benchmarks/raw/pilot-01
 
 Each command takes a new output directory. The pilot repeats preflight immediately before setup. A failed preflight exits before builds, data seeding or load generation. The pilot keeps its evidence in its own directory. It uses 100 accounts and 10,000 transactions, with three 60-second repetitions at each of 2, 5 and 10 requests/s. A 15-second warm-up precedes each measurement, and `comparison.json` reports the median and range by rate.
 
-## Start the approved GitHub-hosted Linux pilot
+## GitHub-hosted Linux pilot
 
-The [benchmark workflow](../.github/workflows/benchmark-pilot.yml) is scoped to pushes to `perf/reproducible-benchmarks` in this repository. The job runs on the first attempt of a push from `shashwat0912` whose head commit message matches the launch marker below. Other pushes to the branch can record a skipped job. The workflow uses a standard `ubuntu-24.04` runner and uploads sanitized evidence for seven days. The separate push trigger supports this first run while the workflow is absent from the default branch, where GitHub requires it for manual dispatch.
+The [benchmark workflow](../.github/workflows/benchmark-pilot.yml) is scoped to pushes to `perf/reproducible-benchmarks` in this repository. The job runs on the first attempt of a push from `shashwat0912` whose head commit message matches the launch marker `chore(benchmarks): run Linux pilot`. Other pushes to the branch can record a skipped job. The workflow uses a standard `ubuntu-24.04` runner and uploads sanitized evidence for seven days. The separate push trigger supported the first run while the workflow was absent from the default branch, where GitHub requires it for manual dispatch.
 
-After I approve the trigger and permissions and commit the reviewed files on the benchmark branch, I launch the pilot with:
-
-```bash
-git switch perf/reproducible-benchmarks
-git commit --allow-empty -m 'chore(benchmarks): run Linux pilot' &&
-  git push origin HEAD:refs/heads/perf/reproducible-benchmarks
-```
+I completed the first approved [Linux pilot](https://github.com/shashwat0912/FIN-AI/actions/runs/49368351420). I will request separate approval before any additional benchmark run.
 
 The pilot has a 35-minute step limit and a 45-minute job limit. The artifact contains structured environment, setup, preflight, correctness, persistence, stage, and resource evidence where available, a CSV of completed measurements, and a Markdown report. The runner creates its own credentials and exposes only the TLS proxy on loopback. Standard-runner compute on this public repository is free. Artifact storage uses the repository owner's allowance.
 
