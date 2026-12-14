@@ -7,6 +7,7 @@ import math
 import os
 import re
 import statistics
+import time
 
 from common import BENCH, dump, run, utc, wait_for
 from stack import remove_generator
@@ -124,6 +125,16 @@ def percentile(values, percent):
     return ordered[max(0, math.ceil(len(ordered) * percent) - 1)] if ordered else None
 
 
+def k6_elapsed(summary):
+    if 'config' in summary:
+        elapsed = summary['config']['duration']
+    else:
+        elapsed = summary['state']['testRunDurationMs'] / 1000
+    if not math.isfinite(elapsed) or elapsed <= 0:
+        raise RuntimeError('k6 did not report a valid elapsed time')
+    return elapsed
+
+
 def summarize(stage, log, raw):
     timings = defaultdict(list)
     codes = Counter()
@@ -197,11 +208,12 @@ def summarize(stage, log, raw):
     return result, writes
 
 
-def k6(stack, fixture, target, stage, accounts, *, warm=False, asset=None):
+def k6(stack, fixture, target, stage, accounts, *, warm=False, asset=None, hosted=False):
     target.mkdir()
     if stage.mode == 'ledger':
         # Per-user limit is shared by the two collections. Reserve room for setup/probes.
-        if math.ceil(stage.offered * min(stage.seconds, 900) / stage.unit / accounts) >= 90:
+        quota_seconds = min(stage.seconds + (15 if hosted and not warm else 0), 900)
+        if math.ceil(stage.offered * quota_seconds / stage.unit / accounts) >= 90:
             raise ValueError('The workload could exceed the shared per-user ledger quota')
         if accounts / (stage.offered / stage.unit) <= 2:
             raise ValueError('Account reuse could overlap the request timeout')
@@ -230,18 +242,34 @@ def k6(stack, fixture, target, stage, accounts, *, warm=False, asset=None):
     before = int(stack.sql(txn_sql)) if transaction_writes else None
     stack.guard.console = log
     started = utc()
+    started_monotonic = time.monotonic()
     try:
         proc = run(command, timeout=stage.seconds + 35, guard=stack.guard, check=False)
+        wall_seconds = time.monotonic() - started_monotonic
     except (TimeoutError, RuntimeError):
         dump(target / 'interrupted.json', {'started_at': started, 'ended_at': utc()})
         raise
     finally:
         stack.guard.console = None
         remove_generator(stack.name)
-    if proc.returncode not in (0, 99):
-        raise RuntimeError(f'k6 exited {proc.returncode} before a complete measurement')
     ended = utc()
+    if proc.returncode not in (0, 99):
+        if hosted:
+            dump(target / 'interrupted.json', {'started_at': started, 'ended_at': ended,
+                                                'k6_exit': proc.returncode, 'process_wall_seconds': wall_seconds})
+        raise RuntimeError(f'k6 exited {proc.returncode} before a complete measurement')
     result, writes = summarize(stage, log, target / 'metrics.json.gz')
+    if hosted:
+        elapsed = k6_elapsed(json.loads((target / 'k6-summary.json').read_text()))
+        result.update(k6_elapsed_seconds=elapsed, process_wall_seconds=wall_seconds,
+                      observed_minus_scheduled=result['k6_http_requests'] - stage.planned,
+                      actual_requests_per_second=result['k6_http_requests'] / elapsed,
+                      actual_successful_requests_per_second=result['successful_requests'] / elapsed)
+        if proc.returncode == 99 or result['dropped_iterations'] or result['outcomes'].get('response_correctness'):
+            result['passed'] = False
+            result['first_failure_signal'] = (result['first_failure_signal'] or
+                ('generator dropped iterations' if result['dropped_iterations'] else
+                 'response correctness' if result['outcomes'].get('response_correctness') else 'k6 threshold'))
     if stage.mode == 'ledger':
         result['persistence'] = verify_writes(stack, writes)
         result['passed'] &= result['persistence']['final_values_with_mismatch'] == 0
@@ -316,6 +344,38 @@ def full_api(stack, fixture, dest, anchor, scenario, soak_rps=None):
             compare(dest, results, stress=scenario == 'stress')
 
 
+def hosted_api(stack, fixture, dest, anchor, scenario, *, rate=None, mix=None, repetition=None):
+    rates = {'baseline': (2, 60, 4), 'load': (15, 180, 8)}
+    if scenario == 'stress':
+        offered, duration, vus = rate, 60, dict(PLATEAUS)[rate]
+    elif scenario == 'soak':
+        offered, duration, vus = rate, 900, 12
+    else:
+        offered, duration, vus = rates[scenario]
+    start_api(stack, fixture)
+    stack.guard.extra = stack.hosted_resource_sample
+    shape = reseed(stack, FULL_ACCOUNTS, anchor)
+    dump(dest / 'dataset.json', shape | {'seed': SEED, 'anchor': anchor})
+    validate_api(stack, fixture, dest / 'correctness.json')
+    validate_quotas(stack, fixture, dest / 'quota-checks.json')
+    results = []
+    workloads = (mix,) if mix else MIXES
+    repetitions = (repetition,) if repetition else range(1, 4)
+    for workload in workloads:
+        for attempt in repetitions:
+            stack.guard.check()
+            reseed(stack, FULL_ACCOUNTS, anchor)
+            name = f'{workload}-{attempt}'
+            warm = Stage(offered, 15, vus, MIXES[workload])
+            k6(stack, fixture, dest / (name + '-warmup'), warm, FULL_ACCOUNTS, warm=True, hosted=True)
+            stage = Stage(offered, duration, vus, MIXES[workload], offset=warm.planned)
+            result = k6(stack, fixture, dest / name, stage, FULL_ACCOUNTS, hosted=True)
+            results.append(result | {'workload': workload, 'repetition': attempt})
+            compare(dest, results, stress=False)
+            if not result['passed']:
+                raise RuntimeError('Hosted API measurement missed a verification threshold')
+
+
 def compare(dest, results, *, stress):
     groups = {}
     for item in results:
@@ -323,8 +383,9 @@ def compare(dest, results, *, stress):
     summary = []
     for (mix, rate), items in groups.items():
         metrics = {}
-        for key in ('requests_per_second', 'successful_requests_per_second', 'unexpected_error_fraction'):
-            values = [item[key] for item in items if item[key] is not None]
+        for key in ('requests_per_second', 'successful_requests_per_second', 'unexpected_error_fraction',
+                    'actual_requests_per_second', 'actual_successful_requests_per_second'):
+            values = [item[key] for item in items if item.get(key) is not None]
             if values:
                 metrics[key] = {'median': statistics.median(values), 'min': min(values), 'max': max(values)}
         for operation in sorted({op for item in items for op in item['latency_by_operation']}):

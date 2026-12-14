@@ -1,0 +1,14 @@
+{
+  "workflow_steps": {
+    "PILOT_OUTCOME": "success",
+    "CLEANUP_OUTCOME": "success"
+  },
+  "phase": "pilot",
+  "runner_status": "complete",
+  "failure_type": null,
+  "safety_stop": null,
+  "preflight_failure": null,
+  "cleanup_verified_by_runner": true,
+  "omitted_files": [],
+  "completed_measurements": 9
+}

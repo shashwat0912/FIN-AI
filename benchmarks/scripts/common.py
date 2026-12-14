@@ -294,8 +294,9 @@ class Monitor:
                     extra = self.extra
                     if extra and not self.reason:
                         sample.update(extra())
-                        if any(row.get('oom_killed') for row in sample.get('containers', [])) or sample.get(
-                                'backend_cgroup', {}).get('oom_kill', 0):
+                        if any(row.get('oom_killed') for row in sample.get('containers', [])) or any(
+                                sample.get(group, {}).get('oom_kill', 0)
+                                for group in ('backend_cgroup', 'generator_cgroup')):
                             self.reason = 'benchmark container was OOM killed'
                     if self.console != log_path:
                         log_path, log_offset, log_start = self.console, 0, now

@@ -15,7 +15,7 @@ import tempfile
 
 from common import BENCH, ROOT, Monitor, disk_free_gib, dump, linux_docker_root, local_docker, out, preflight, run, utc
 sys.path[:0] = [str(BENCH / part) for part in ('datasets', 'containers', 'kubernetes')]
-from api_bench import K6_IMAGE, full_api, pilot
+from api_bench import K6_IMAGE, MIXES, PLATEAUS, full_api, hosted_api, pilot
 from reliability import Cluster, reliability
 from resources import measure
 from seed import SEED
@@ -121,7 +121,7 @@ def execute(args):
     metadata_file = dest / 'environment.json'
     dump(metadata_file, metadata)
     print(f'Run ID {id_}. Evidence in {dest}', flush=True)
-    planned_headroom = 2600 if args.command in ('pilot', 'preflight', 'api') else 3000
+    planned_headroom = 2600 if args.command in ('pilot', 'preflight', 'api', 'hosted-api') else 3000
     try:
         preflight_rows = preflight(dest / 'preflight.json', planned_headroom)
     except (OSError, RuntimeError, TimeoutError, ValueError, KeyError, StopIteration) as error:
@@ -173,6 +173,9 @@ def execute(args):
                         pilot(stack, fixture, dest, anchor)
                     elif args.command == 'api':
                         full_api(stack, fixture, dest, anchor, args.scenario, args.soak_rps)
+                    elif args.command == 'hosted-api':
+                        hosted_api(stack, fixture, dest, anchor, args.scenario,
+                                   rate=args.rate, mix=args.mix, repetition=args.repetition)
                     else:
                         measure(stack, fixture, images, dest, anchor)
                 guard.check()
@@ -214,9 +217,25 @@ def main():
             command.add_argument('--soak-rps', type=int, choices=range(1, 16), metavar='1-15')
     cleaner = sub.add_parser('cleanup')
     cleaner.add_argument('run_id')
+    hosted = sub.add_parser('hosted-api')
+    hosted.add_argument('--approved-full', action='store_true', required=True)
+    hosted.add_argument('--out', type=Path, required=True)
+    hosted.add_argument('--anchor', type=date.fromisoformat, required=True)
+    hosted.add_argument('--scenario', choices=('baseline', 'load', 'stress', 'soak'), required=True)
+    hosted.add_argument('--rate', type=int)
+    hosted.add_argument('--mix', choices=tuple(MIXES))
+    hosted.add_argument('--repetition', type=int, choices=(1, 2, 3))
     args = parser.parse_args()
     if args.command == 'api' and args.scenario == 'soak' and not args.soak_rps:
         parser.error('A soak run requires --soak-rps from observed stress results')
+    if args.command == 'hosted-api':
+        if args.scenario == 'soak':
+            if args.rate not in (7, 15) or not args.mix or not args.repetition:
+                hosted.error('A soak job needs the verified rate, a workload and a repetition')
+        elif args.mix or args.repetition or (args.scenario == 'stress' and args.rate not in dict(PLATEAUS)):
+            hosted.error('Only soak selects a mix and repetition. Stress needs a configured plateau rate')
+        elif args.scenario != 'stress' and args.rate is not None:
+            hosted.error('Baseline and load use fixed rates')
     # Serializes this suite for the current user without involving Docker resources.
     lock_path = Path(tempfile.gettempdir()) / f'finai-bench-{os.getuid()}.lock'
     with lock_path.open('a') as lock:

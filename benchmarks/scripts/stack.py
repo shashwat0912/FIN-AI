@@ -212,7 +212,7 @@ class Compose:
     def reset_redis(self):
         self.invoke('exec', '-T', 'redis', 'redis-cli', 'FLUSHDB', timeout=8, guard=self.guard)
 
-    def resource_sample(self):
+    def resource_sample(self, *, generator_cgroup=False):
         rows = self.invoke('ps', '-aq', timeout=10, check=False).stdout.splitlines()
         generator = out('docker', 'ps', '-q', '--filter', f'label=finai.bench.generator={self.name}',
                         timeout=8, check=False).splitlines()
@@ -228,7 +228,12 @@ class Compose:
             backend = self.invoke('ps', '-q', 'backend', timeout=8, check=False).stdout.strip()
             if backend:
                 info['backend_cgroup'] = cgroup(backend)
+        if generator_cgroup and generator:
+            info['generator_cgroup'] = cgroup(generator[0])
         return info
+
+    def hosted_resource_sample(self):
+        return self.resource_sample(generator_cgroup=True)
 
     def close(self):
         self.guard.extra = self.guard.anchor = None

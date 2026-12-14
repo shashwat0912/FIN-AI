@@ -20,6 +20,8 @@ The planned pilot load is nine minutes of authenticated measurements plus two mi
 
 ## GitHub-hosted Linux pilot
 
+The [preserved pilot JSON and CSV](evidence/linux-pilot-49368351420/) retain the measured values and environment metadata after the Actions artifact expires. The [next hosted API phase](hosted-api.md) is planned and has no measurements yet.
+
 I ran the approved pilot on a standard Linux x86-64 GitHub-hosted `ubuntu-24.04` runner on December 15, 2026, local time. The [Actions run](https://github.com/shashwat0912/FIN-AI/actions/runs/49368351420) completed successfully at source commit `8a842a191ada25509a7da531d8caddd547331748`. The [seven-day sanitized artifact](https://github.com/shashwat0912/FIN-AI/actions/runs/49368351420/artifacts/16800755713) contains the structured JSON, measurement CSV and Markdown report. The local copy under `raw/linux-pilot-49368351420/` remains ignored by Git.
 
 The runner reported an AMD EPYC 9V45 processor, four logical CPUs, 15.61 GiB RAM and x86-64 architecture. It used Ubuntu 24.04.5 LTS, runner image `ubuntu24` version `20261129.29.1`, Docker 28.0.4, Compose 2.38.2, Python 3.12.3, Node 22.24.0, PostgreSQL 15.20, Redis 7.4.12 and k6 image `grafana/k6:2.1.0`. Both workspace and Docker storage had 84.75 GiB free at the start. Application image preparation finished before the timed traffic.

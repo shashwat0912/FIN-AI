@@ -21,6 +21,8 @@ The pilot has a 35-minute step limit and a 45-minute job limit. The artifact con
 
 ## Run the full suite after approval
 
+The [hosted API benchmark plan](../docs/benchmarks/hosted-api.md) covers the separately approved Linux baseline, load, stress and soak experiments. The commands below are for the local suite.
+
 Run one command at a time. Choose a single `--anchor YYYY-MM-DD` for comparable runs and replace the example date below with that value. The preset soak rate must come from a passing stress plateau and is capped at 15 requests/s.
 
 ```bash
