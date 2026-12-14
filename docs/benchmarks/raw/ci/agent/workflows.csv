@@ -1,0 +1,9 @@
+id,commit,queue_seconds,first_job_wait_seconds,workflow_wall_seconds,workflow_execution_seconds,critical_path,cohort,url
+48825647178,e92e0944956d65f18dfcd72b28f61b82f74e338b,0,2,141,141,agent,agent,https://github.com/shashwat0912/FIN-AI/actions/runs/48825647178
+48818777732,b3b5363ed335cac38af42fd8134de9498aed9860,0,2,139,139,agent,agent,https://github.com/shashwat0912/FIN-AI/actions/runs/48818777732
+47350149626,394e7a90cff58a821703641dcccde4ae8a91c469,0,2,152,152,agent,agent,https://github.com/shashwat0912/FIN-AI/actions/runs/47350149626
+47319160946,29d0e94d4847b531b43cb3cd711b75b93df68e01,0,2,117,117,agent,agent,https://github.com/shashwat0912/FIN-AI/actions/runs/47319160946
+43482378888,69d85bd99600c90fa532c3f99037407644b74b28,0,3,140,140,agent,agent,https://github.com/shashwat0912/FIN-AI/actions/runs/43482378888
+42998832756,420112967854a241aa2d5f7b136750a1e0a9786a,0,3,133,133,agent,agent,https://github.com/shashwat0912/FIN-AI/actions/runs/42998832756
+42204417784,5eecb30197152e796d04e2d6cfdff94c082c9f4d,0,3,168,168,agent,agent,https://github.com/shashwat0912/FIN-AI/actions/runs/42204417784
+41664280590,8227be2791f98d3a2d2bbfd708b793dd74cbb5a2,0,3,198,198,agent,agent,https://github.com/shashwat0912/FIN-AI/actions/runs/41664280590

@@ -1,0 +1,88 @@
+name: FIN-AI Linux benchmark pilot
+
+'on':
+  push:
+    branches: [perf/reproducible-benchmarks]
+
+permissions:
+  contents: read
+
+jobs:
+  pilot:
+    if: >-
+      github.repository == 'shashwat0912/FIN-AI' &&
+      github.actor == 'shashwat0912' &&
+      github.ref == 'refs/heads/perf/reproducible-benchmarks' &&
+      github.run_attempt == 1 &&
+      github.event.head_commit.message == 'chore(benchmarks): run Linux pilot'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    concurrency:
+      group: fin-ai-linux-benchmark-pilot
+      cancel-in-progress: false
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Check out the triggering commit
+        id: checkout
+        timeout-minutes: 2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Run the Linux pilot
+        id: pilot
+        timeout-minutes: 35
+        run: |
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$(uname -s):$(uname -m)" = Linux:x86_64
+          python3 benchmarks/scripts/bench.py pilot --out "$RUNNER_TEMP/finai-pilot-raw"
+
+      - name: Clean up resources owned by this run
+        id: cleanup
+        if: ${{ always() && steps.checkout.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          metadata="$RUNNER_TEMP/finai-pilot-raw/environment.json"
+          if [[ -f "$metadata" ]]; then
+            run_id="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["run_id"])' "$metadata")"
+            python3 benchmarks/scripts/bench.py cleanup "$run_id"
+          fi
+
+      - name: Prepare sanitized evidence
+        if: ${{ always() }}
+        timeout-minutes: 2
+        env:
+          PILOT_OUTCOME: ${{ steps.pilot.outcome }}
+          CLEANUP_OUTCOME: ${{ steps.cleanup.outcome }}
+        run: |
+          status="$RUNNER_TEMP/finai-pilot-status"
+          candidate="$RUNNER_TEMP/finai-pilot-candidate"
+          share="$RUNNER_TEMP/finai-pilot-share"
+          mkdir -p "$status"
+          printf '# FIN-AI Linux x86-64 GitHub-hosted runner\n\nPilot step: %s\n\nCleanup step: %s\n' \
+            "$PILOT_OUTCOME" "$CLEANUP_OUTCOME" > "$status/report.md"
+          if [[ -f benchmarks/ci/pilot_artifact.py ]]; then
+            if python3 benchmarks/ci/pilot_artifact.py "$RUNNER_TEMP/finai-pilot-raw" "$candidate"; then
+              mv "$candidate" "$share"
+            else
+              mv "$status" "$share"
+              exit 1
+            fi
+          else
+            mv "$status" "$share"
+            exit 1
+          fi
+
+      - name: Upload pilot results and diagnostics
+        if: ${{ always() }}
+        timeout-minutes: 3
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fin-ai-linux-pilot-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/finai-pilot-share/
+          retention-days: 7
+          if-no-files-found: error

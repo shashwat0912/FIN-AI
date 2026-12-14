@@ -1,0 +1,409 @@
+"""Exercise local Helm releases through a TLS proxy backed by a Kubernetes Service."""
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+import base64
+import csv
+import json
+import socket
+import statistics
+import threading
+import time
+
+from common import dump, out, run, utc, wait_for
+from stack import SQL_CMD, SUPPORT_IMAGES, docker_stats, proxy_config
+from seed import fixture_sql
+
+NAMESPACE = RELEASE = 'finance-ai-local'
+BACKEND = f'{RELEASE}-backend'
+FRONTEND = f'{RELEASE}-frontend'
+PROBE_PORT = 30443
+GAP = 0.5
+
+
+def app_probe(fixture, kind, iteration):
+    path = '/readyz' if kind == 'readyz' else '/api/v1/goals?page=1&limit=1'
+    account = iteration % 100
+    status, body = fixture.request(path, account=account if kind == 'authenticated' else None, timeout=0.45)
+    ok = status == 200
+    if ok and kind == 'authenticated':
+        try:
+            result = json.loads(body)
+            ok = (result['success'] is True and result['pagination']['total'] == 1 and
+                  result['data'][0]['userId'] == f'bench-user-{account}')
+        except (ValueError, KeyError, IndexError, TypeError):
+            ok = False
+    return status, ok
+
+
+def disruptions(rows, preceding=None):
+    result = {'requests': len(rows), 'failures': 0, 'max_consecutive_failures': 0,
+              'failure_statuses': {}, 'disruption_intervals': []}
+    failed = []
+    for row in rows + [{'ok': True, 'at': None, 'elapsed_s': None}]:
+        if row['ok']:
+            if failed:
+                first, last = failed[0], failed[-1]
+                result['max_consecutive_failures'] = max(result['max_consecutive_failures'], len(failed))
+                result['disruption_intervals'].append({
+                    'last_success_before': preceding['at'] if preceding else None,
+                    'first_failed_probe': first['at'], 'last_failed_probe': last['at'],
+                    'first_success_after': row['at'], 'failures': len(failed),
+                    'failed_probe_span_s': round(last['elapsed_s'] - first['elapsed_s'], 3),
+                    'success_to_success_span_s': round(row['elapsed_s'] - preceding['elapsed_s'], 3)
+                    if row['elapsed_s'] is not None and preceding else None,
+                })
+                failed.clear()
+            preceding = row
+        else:
+            failed.append(row)
+            result['failures'] += 1
+            code = str(row['status']) if row['status'] != 200 else 'response_correctness'
+            result['failure_statuses'][code] = result['failure_statuses'].get(code, 0) + 1
+    return result
+
+
+class Probes:
+    def __init__(self, fixture, path, start):
+        self.fixture, self.path, self.start = fixture, path, start
+        self.workers = ThreadPoolExecutor(max_workers=4)
+        self.thread = threading.Thread(target=self.collect, daemon=True)
+        self.finished = threading.Event()
+        self.rows = []
+        self.error = None
+
+    def __enter__(self):
+        self.thread.start()
+        return self
+
+    def __exit__(self, *_):
+        self.finished.set()
+        self.thread.join()
+        self.workers.shutdown()
+        if self.error:
+            raise RuntimeError('Kubernetes probe recorder failed') from self.error
+
+    def collect(self):
+        pending = []
+        try:
+            with self.path.open('w', newline='') as stream:
+                writer = csv.DictWriter(stream, fieldnames=('at', 'elapsed_s', 'probe', 'status', 'ok', 'latency_ms'))
+                writer.writeheader()
+                tick = time.monotonic()
+                index = 0
+                while not self.finished.is_set():
+                    for kind in ('readyz', 'authenticated'):
+                        pending.append(self.workers.submit(self.request, kind, index))
+                    index += 1
+                    tick += GAP
+                    self.finished.wait(max(0, tick - time.monotonic()))
+                    while pending and pending[0].done():
+                        row = pending.pop(0).result()
+                        writer.writerow(row)
+                        self.rows.append(row)
+                    stream.flush()
+                for future in pending:
+                    row = future.result()
+                    writer.writerow(row)
+                    self.rows.append(row)
+        except (OSError, ValueError, RuntimeError) as error:
+            self.error = error
+
+    def request(self, kind, index):
+        start = time.monotonic()
+        at = utc()
+        status, ok = app_probe(self.fixture, kind, index)
+        return {'at': at, 'elapsed_s': round(start - self.start, 3), 'probe': kind,
+                'status': status, 'ok': ok, 'latency_ms': round(1000 * (time.monotonic() - start), 3)}
+
+
+class Cluster:
+    def __init__(self, images, fixture, guard, dest):
+        self.images, self.fixture, self.guard, self.dest = images, fixture, guard, dest
+        self.name = images.tag
+        self.kubeconfig = fixture.private / 'kubeconfig'
+        self.owns_cluster = False
+        self.chart = images.source / 'deploy/helm/finance-ai'
+        self.local = images.source / 'deploy/local'
+        self.secret = 'finance-ai-local-backend-secrets'
+        self.broken = self.secret + '-unready'
+        self.node = f'{self.name}-control-plane'
+        self.on_rolling_image = False
+
+    def k(self, *args, ns=NAMESPACE, capture=True, timeout=15, data=None, check=True):
+        return run(['kubectl', '--kubeconfig', self.kubeconfig, '-n', ns, *args],
+                   data=data, timeout=timeout, check=check, capture=capture)
+
+    def kube_json(self, *args, ns=NAMESPACE, missing=False):
+        result = self.k(*args, '-o', 'json', ns=ns, check=not missing)
+        return json.loads(result.stdout) if result.returncode == 0 and result.stdout.strip() else {}
+
+    def apply(self, resource):
+        self.k('apply', '-f', '-', data=json.dumps(resource))
+
+    def create_secret(self, name, values):
+        self.apply({'apiVersion': 'v1', 'kind': 'Secret', 'metadata': {'name': name},
+                    'type': 'Opaque', 'stringData': values})
+
+    def initialize(self, anchor):
+        if self.name in out('kind', 'get', 'clusters').splitlines():
+            raise RuntimeError('The run-owned kind cluster already exists')
+        with socket.socket() as listener:
+            listener.bind(('127.0.0.1', 0))
+            port = listener.getsockname()[1]
+        kind_settings = {'kind': 'Cluster', 'apiVersion': 'kind.x-k8s.io/v1alpha4',
+                         'networking': {'apiServerAddress': '127.0.0.1'},
+                         'nodes': [{'role': 'control-plane', 'extraPortMappings': [
+                             {'containerPort': PROBE_PORT, 'hostPort': port, 'listenAddress': '127.0.0.1'}]}]}
+        cfg = self.fixture.private / 'kind.json'
+        dump(cfg, kind_settings)
+        self.owns_cluster = True
+        run(['kind', 'create', 'cluster', '--name', self.name, '--config', cfg, '--kubeconfig',
+             self.kubeconfig, '--wait', '140s'], guard=self.guard, timeout=210)
+        if out('kubectl', '--kubeconfig', self.kubeconfig, 'config', 'current-context') != f'kind-{self.name}':
+            raise RuntimeError('Refusing to use an unexpected Kubernetes context')
+        self.guard.anchor = self.node
+        self.guard.extra = lambda: {'containers': docker_stats([self.node])}
+        self.fixture.url = f'https://127.0.0.1:{port}'
+        for service in ('backend', 'frontend'):
+            base = self.images.ref(service)
+            updated = base + '-update'
+            self.images.refs.append(updated)
+            run(['docker', 'tag', base, updated], guard=self.guard)
+        run(['kind', 'load', 'docker-image', '--name', self.name, *self.images.refs, *SUPPORT_IMAGES],
+            guard=self.guard, timeout=240)
+        self.k('create', 'namespace', NAMESPACE)
+        self.create_secret('finance-ai-local-postgres', {
+            'POSTGRES_DB': 'financebench', 'POSTGRES_USER': 'bench',
+            'POSTGRES_PASSWORD': self.fixture.db_password,
+        })
+        self.create_secret('finance-ai-local-redis', {'REDIS_PASSWORD': self.fixture.redis_password})
+        # Let the chart supply resource, readiness, lifecycle, and security defaults.
+        settings = {key: self.fixture.backend[key] for key in (
+            'DATABASE_URL', 'REDIS_URL', 'JWT_SECRET', 'JWT_REFRESH_SECRET', 'CSRF_SECRET',
+            'SECURITY_STATE_HMAC_SECRET', 'ADVISOR_PROVIDER', 'ADVISOR_TELEMETRY',
+        )}
+        self.create_secret(self.secret, settings)
+        self.create_secret(self.broken, settings | {'REDIS_URL': 'redis://unreachable-redis:6379'})
+        self.k('apply', '-f', self.local / 'postgres.yaml', '-f', self.local / 'redis.yaml')
+        for name in ('postgres', 'redis'):
+            run(['kubectl', '--kubeconfig', self.kubeconfig, '-n', NAMESPACE, 'rollout',
+                 'status', f'deployment/{name}', '--timeout=75s'], guard=self.guard, timeout=85)
+        migration = (self.local / 'migrate.yaml').read_text().replace(
+            'finance-ai-backend:phase-2b', self.images.ref('backend'))
+        self.k('apply', '-f', '-', data=migration)
+        run(['kubectl', '--kubeconfig', self.kubeconfig, '-n', NAMESPACE, 'wait',
+             '--for=condition=complete', 'job/finance-ai-local-migrate', '--timeout=90s'],
+            guard=self.guard, timeout=100)
+        self.k('exec', '-i', 'deployment/postgres', '--', *SQL_CMD, data=fixture_sql(100, anchor), timeout=35)
+        self.install_proxy()
+
+    def install_proxy(self):
+        dns = self.kube_json('get', 'svc/kube-dns', ns='kube-system')['spec']['clusterIP']
+        self.apply({'apiVersion': 'v1', 'kind': 'ConfigMap', 'metadata': {'name': 'bench-proxy'},
+                    'data': {'default.conf': proxy_config(dns, f'{BACKEND}.{NAMESPACE}.svc.cluster.local:3000')}})
+        self.apply({'apiVersion': 'v1', 'kind': 'Secret', 'metadata': {'name': 'bench-tls'}, 'type': 'Opaque',
+                    'data': {file: base64.b64encode((self.fixture.private / file).read_bytes()).decode()
+                             for file in ('tls.crt', 'tls.key')}})
+        labels = {'app': 'bench-proxy'}
+        self.apply({'apiVersion': 'apps/v1', 'kind': 'Deployment', 'metadata': {'name': 'bench-proxy'}, 'spec': {
+            'replicas': 1, 'selector': {'matchLabels': labels},
+            'template': {'metadata': {'labels': labels}, 'spec': {
+                'automountServiceAccountToken': False,
+                'containers': [{
+                    'name': 'proxy', 'image': 'nginx:alpine', 'imagePullPolicy': 'Never',
+                    'ports': [{'containerPort': 8443}],
+                    'resources': {'requests': {'cpu': '20m', 'memory': '16Mi'},
+                                  'limits': {'cpu': '100m', 'memory': '64Mi'}},
+                    'securityContext': {'allowPrivilegeEscalation': False,
+                                        'seccompProfile': {'type': 'RuntimeDefault'}},
+                    'volumeMounts': [{'name': 'tls', 'mountPath': '/bench', 'readOnly': True},
+                                     {'name': 'nginx', 'mountPath': '/etc/nginx/conf.d', 'readOnly': True}],
+                }],
+                'volumes': [{'name': 'tls', 'secret': {'secretName': 'bench-tls'}},
+                            {'name': 'nginx', 'configMap': {'name': 'bench-proxy'}}],
+            }},
+        }})
+        self.apply({'apiVersion': 'v1', 'kind': 'Service', 'metadata': {'name': 'bench-proxy'},
+                    'spec': {'type': 'NodePort', 'selector': labels, 'ports': [
+                        {'port': 8443, 'targetPort': 8443, 'nodePort': PROBE_PORT}]}})
+        wait_for(lambda: self.fixture.request('/readyz')[0] not in (0, 503), seconds=55, guard=self.guard)
+
+    def helm(self, *args):
+        return run(['helm', '--kubeconfig', self.kubeconfig, '-n', NAMESPACE, *args],
+                   guard=self.guard, timeout=65).stdout
+
+    def releases(self):
+        entries = json.loads(self.helm('history', RELEASE, '-o', 'json'))
+        return max(int(entry['revision']) for entry in entries)
+
+    def deploy(self, *, install=False, broken=False):
+        self.helm('install' if install else 'upgrade', RELEASE, self.chart, '-f', self.chart / 'values-local.yaml',
+                  '--set-string', 'backend.image.repository=finai-bench/backend',
+                  '--set-string', 'frontend.image.repository=finai-bench/frontend',
+                  '--set-string', f'backend.image.tag={self.name}' + ('-update' if self.on_rolling_image else ''),
+                  '--set-string', f'frontend.image.tag={self.name}' + ('-update' if self.on_rolling_image else ''),
+                  '--set-string', f'backend.existingSecret={self.broken if broken else self.secret}')
+
+    def snapshot(self, *, missing=False):
+        deployments = self.kube_json('get', 'deployment', BACKEND, FRONTEND, missing=missing)
+        pods = self.kube_json('get', 'pods', '-l', f'app.kubernetes.io/instance={RELEASE}')
+        return {
+            'at': utc(), 'deployments': [{
+                'name': entry['metadata']['name'], 'generation': entry['metadata']['generation'],
+                'desired': entry['spec']['replicas'], 'progress_deadline_s': entry['spec']['progressDeadlineSeconds'],
+                'status': entry.get('status', {}),
+            } for entry in deployments.get('items', [])],
+            'pods': [{
+                'name': pod['metadata']['name'],
+                'service': pod['metadata'].get('labels', {}).get('app.kubernetes.io/component'),
+                'created': pod['metadata']['creationTimestamp'],
+                'deleting': pod['metadata'].get('deletionTimestamp'),
+                'ready_at': next((c['lastTransitionTime'] for c in pod['status'].get('conditions', [])
+                                  if c['type'] == 'Ready' and c['status'] == 'True'), None),
+                'container_started_at': next((s['state']['running']['startedAt']
+                    for s in pod['status'].get('containerStatuses', []) if 'running' in s['state']), None),
+                'container_restarts': sum(s['restartCount'] for s in pod['status'].get('containerStatuses', [])),
+                'oom_killed': any(any(state.get('terminated', {}).get('reason') == 'OOMKilled'
+                                  for state in (s['state'], s.get('lastState', {})))
+                                  for s in pod['status'].get('containerStatuses', [])),
+            } for pod in pods.get('items', [])],
+        }
+
+    def close(self):
+        self.guard.extra = self.guard.anchor = None
+        if self.owns_cluster:
+            result = run(['kind', 'delete', 'cluster', '--name', self.name, '--kubeconfig', self.kubeconfig],
+                         timeout=100, check=False)
+            return result.returncode == 0 and self.name not in out('kind', 'get', 'clusters').splitlines()
+        return True
+
+
+def ready(state):
+    return len(state['deployments']) == 2 and all(
+        d['status'].get('observedGeneration', 0) >= d['generation'] and
+        d['status'].get('updatedReplicas') == d['desired'] and
+        d['status'].get('readyReplicas') == d['desired'] and
+        d['status'].get('replicas') == d['desired']
+        for d in state['deployments'])
+
+
+def timed_case(cluster, dest, action, *, failure=False, install=False):
+    dest.mkdir()
+    before = cluster.snapshot(missing=install)
+    existing = {pod['name'] for pod in before['pods']}
+    deadline = next((d['progress_deadline_s'] for d in before['deployments'] if d['name'] == BACKEND), 600)
+    start = time.monotonic()
+    snapshots = []
+    first_probe_failure = None
+    case = {'kind': dest.name}
+    with Probes(cluster.fixture, dest / 'requests.csv', start) as probes:
+        wait_for(lambda: time.monotonic() - start >= 5, seconds=8, guard=cluster.guard)
+        action_at = time.monotonic() - start
+        case.update(action_at_s=action_at, action_at=utc())
+        dump(dest / 'case.json', case)
+        action()
+        case['command_return_s'] = time.monotonic() - start - action_at
+        expires = start + action_at + (deadline + 90 if failure else 120)
+        with (dest / 'objects.jsonl').open('w') as stream:
+            while time.monotonic() < expires:
+                cluster.guard.check()
+                state = cluster.snapshot()
+                elapsed = time.monotonic() - start - action_at
+                state['seconds_since_action'] = elapsed
+                snapshots.append(state)
+                stream.write(json.dumps(state) + '\n')
+                stream.flush()
+                if any(pod['oom_killed'] for pod in state['pods']):
+                    raise RuntimeError('A benchmark pod reported OOMKilled')
+                if failure:
+                    new_pods = {pod['name'] for pod in state['pods']} - existing
+                    events = cluster.kube_json('get', 'events').get('items', [])
+                    if first_probe_failure is None and any(
+                        event.get('involvedObject', {}).get('name') in new_pods and
+                        event.get('reason') == 'Unhealthy' and
+                        event.get('message', '').startswith('Readiness probe failed')
+                        for event in events
+                    ):
+                        first_probe_failure = elapsed
+                    deadline_detected = any(
+                        c.get('reason') == 'ProgressDeadlineExceeded' and c['status'] == 'False'
+                        for deployment in state['deployments'] if deployment['name'] == BACKEND
+                        for c in deployment['status'].get('conditions', [])
+                    )
+                    if deadline_detected:
+                        case.update(first_readiness_probe_failure_seen_s=first_probe_failure,
+                                    controller_failed_rollout_detection_s=elapsed)
+                        break
+                elif ready(state):
+                    replacement = any(p['name'] not in existing and p['service'] == 'backend' and p['ready_at']
+                                      for p in state['pods'])
+                    if replacement or dest.name.startswith('manual-rollback'):
+                        case['deployment_ready_s'] = elapsed
+                        break
+                time.sleep(1)
+            else:
+                raise TimeoutError(f'{dest.name} did not reach its expected state')
+        hold = time.monotonic()
+        wait_for(lambda: time.monotonic() - hold >= 10, seconds=14, guard=cluster.guard)
+    latest = {}
+    for snapshot in snapshots:
+        for pod in snapshot['pods']:
+            if pod['name'] in existing:
+                continue
+            if pod['name'] not in latest or pod['ready_at']:
+                latest[pod['name']] = pod
+    case['new_pods'] = [{
+        'service': pod['service'], 'created_to_running_s': elapsed_between(pod['created'], pod['container_started_at']),
+        'created_to_ready_s': elapsed_between(pod['created'], pod['ready_at']),
+    } for pod in latest.values()]
+    for label in ('readyz', 'authenticated'):
+        channel = [row for row in probes.rows if row['probe'] == label]
+        after = [row for row in channel if row['elapsed_s'] >= action_at]
+        pre = [row for row in channel if row['elapsed_s'] < action_at]
+        case[label] = disruptions(after, pre[-1] if pre and pre[-1]['ok'] else None)
+        last_failed_index = max((n for n, row in enumerate(after) if not row['ok']), default=-1)
+        sustained = after[last_failed_index + 1:last_failed_index + 4]
+        if len(sustained) == 3 and all(row['ok'] for row in sustained):
+            case[label]['client_recovery_s'] = (
+                round(sustained[0]['elapsed_s'] - action_at, 3) if last_failed_index >= 0 else None)
+        case[label]['pre_action_failures'] = sum(not row['ok'] for row in pre)
+    if dest.name.startswith('healthy-rolling'):
+        case['zero_failed_probes'] = all(case[label]['failures'] == 0 for label in ('readyz', 'authenticated'))
+    dump(dest / 'case.json', case)
+    return case
+
+
+def elapsed_between(first, second):
+    if first and second:
+        return (datetime.fromisoformat(second) - datetime.fromisoformat(first)).total_seconds()
+    return None
+
+
+def reliability(cluster, dest, anchor):
+    cluster.initialize(anchor)
+    results = [timed_case(cluster, dest / 'initial-install', lambda: cluster.deploy(install=True), install=True)]
+    for rep in range(1, 4):
+        cluster.on_rolling_image = not cluster.on_rolling_image
+        results.append(timed_case(cluster, dest / f'healthy-rolling-{rep}', cluster.deploy))
+        known_good = cluster.releases()
+        results.append(timed_case(cluster, dest / f'failed-deployment-{rep}', lambda: cluster.deploy(broken=True)))
+        results.append(timed_case(cluster, dest / f'manual-rollback-{rep}',
+                                  lambda: cluster.helm('rollback', RELEASE, str(known_good))))
+        pods = cluster.kube_json('get', 'pods',
+                                 '-l', f'app.kubernetes.io/instance={RELEASE},app.kubernetes.io/component=backend')
+        selected = [pod['metadata']['name'] for pod in pods['items'] if not pod['metadata'].get('deletionTimestamp')]
+        if len(selected) != 1:
+            raise RuntimeError('Expected a single ready benchmark backend pod')
+        results.append(timed_case(cluster, dest / f'pod-replacement-{rep}',
+                                  lambda: cluster.k('delete', 'pod', selected[0], '--wait=false')))
+        dump(dest / 'cases.json', results)
+    groups = defaultdict(list)
+    for case in results[1:]:
+        groups[case['kind'].rsplit('-', 1)[0]].append(case)
+    dump(dest / 'comparison.json', {group: {
+        metric: {'median': statistics.median(values), 'min': min(values), 'max': max(values)}
+        for metric in ('deployment_ready_s', 'controller_failed_rollout_detection_s')
+        if (values := [case[metric] for case in cases if metric in case])
+    } | {name + '_failed_requests': [case[name]['failures'] for case in cases]
+         for name in ('readyz', 'authenticated')} for group, cases in groups.items()})
