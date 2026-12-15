@@ -1,0 +1,6 @@
+{
+  "kind": "initial-install",
+  "target_probe_interval_s": 0.5,
+  "action_at_s": 5.002,
+  "action_at": "2026-12-15T18:38:28.950+00:00"
+}

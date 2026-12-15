@@ -1,5 +1,7 @@
 # Proposed 25 RPS diagnostic experiment
 
+This document preserves the approved experiment plan. The completed outcomes are in the [results report](results.md#completed-cpu-and-vu-diagnostic-experiment).
+
 I will investigate the delivery failure observed in [stress run 49403855377](https://github.com/shashwat0912/FIN-AI/actions/runs/49403855377). Its second read-heavy 25 RPS repetition dropped six iterations. That result remains part of the benchmark evidence. I approved implementation and one execution of this experiment. The first launch stopped during control warm-up preparation, with zero timed measurements. After approval of a fresh launch, the pinned-image Docker inspection passed and all twelve timed measurements completed. The [completed results](results.md#completed-cpu-and-vu-diagnostic-experiment) retain the failed control measurement and the paired comparisons.
 
 | Configuration    | Backend CPU quota | k6 preallocated and maximum VUs |

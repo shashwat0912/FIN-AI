@@ -329,7 +329,7 @@ class Cluster:
                  'resource_version': item['metadata']['resourceVersion'],
                  'endpoints': [{'pod': ep.get('targetRef', {}).get('name'),
                                 'addresses': ep['addresses'], 'conditions': ep.get('conditions', {})}
-                               for ep in item.get('endpoints', [])]}
+                               for ep in (item.get('endpoints') or [])]}
                 for item in slices.get('items', [])]
 
     def snapshot(self, *, missing=False):

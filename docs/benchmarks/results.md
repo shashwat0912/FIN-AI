@@ -116,7 +116,7 @@ Baseline recorded 9 of 9 measurements. The monitor recorded no safety stop. Scop
 
 Load recorded 9 of 9 measurements. The monitor recorded no safety stop. Scoped cleanup was verified.
 
-Container sampling includes the monitoring workload and can miss short spikes. Node.js event-loop delay and utilization were unavailable. I verified 15 offered RPS for all three workload mixes on the reported load runner. The benchmark does not establish a saturation point. Kubernetes reliability remains unmeasured.
+Container sampling includes the monitoring workload and can miss short spikes. Node.js event-loop delay and utilization were unavailable. I verified 15 offered RPS for all three workload mixes on the reported load runner. The benchmark does not establish a saturation point. Kubernetes reliability was measured later in the [hosted reliability experiment](#hosted-kubernetes-reliability-benchmark).
 
 ## Hosted stress benchmark
 
@@ -200,7 +200,7 @@ The 10 RPS monitor recorded a brief 96.74% host CPU sample during setup and traf
 
 ### Stress-to-soak evidence
 
-I retained this report and both job artifacts under the results file and evidence directory accepted by the soak source check. The stress run has a successful 10 RPS predecessor and a failed 25 RPS job. Its highest contiguous passing plateau is therefore 10 RPS, which would select 7 RPS for a separately approved soak. Container and Kubernetes measurements remain unmeasured.
+I retained this report and both job artifacts under the results file and evidence directory accepted by the soak source check. The stress run has a successful 10 RPS predecessor and a failed 25 RPS job. Its highest contiguous passing plateau is therefore 10 RPS, which would select 7 RPS for a separately approved soak. Later sections record the completed container and Kubernetes experiments.
 
 ## Hosted soak benchmark
 
@@ -278,9 +278,9 @@ This attempt supplies no paired performance comparisons, request-stall correlati
 
 ### Proposal after the first diagnostic attempt
 
-A fresh launch of the corrected twelve-measurement experiment was approved and is recorded below. It will establish the within-block comparisons and whether any tested CPU/VU configuration passes all three repetitions. Zero drops and the existing correctness, persistence, latency, error and safety gates remain required.
+The corrected twelve-measurement experiment was subsequently approved, completed and recorded below. Its results establish the within-block comparisons. Zero drops and the existing correctness, persistence, latency, error and safety gates remain required.
 
-If those measurements identify a consistently passing configuration, I propose testing the lowest verified CPU allocation and its VU limit across all three workload mixes at 25 RPS, with three 60-second repetitions per mix. A passing result could then support a separately approved progressive stress validation with the original plateaus and stop rules. If no configuration passes consistently, I will use the new request, VU, throttling and scheduling timelines to propose a narrower follow-up. These sizing and stress experiments require approval and have no measurements yet.
+If those measurements identify a consistently passing configuration, I propose testing the lowest verified CPU allocation and its VU limit across all three workload mixes at 25 RPS, with three 60-second repetitions per mix. A passing result could then support a separately approved progressive stress validation with the original plateaus and stop rules. If no configuration passes consistently, I will use the new request, VU, throttling and scheduling timelines to propose a narrower follow-up. The later sizing and stress sections record the subsequently approved measurements.
 
 ## Completed CPU and VU diagnostic experiment
 
@@ -526,7 +526,7 @@ A at 300m was the lowest tested CPU allocation and passed all nine measurements 
 
 The larger allocation is 67% higher, while mean measured backend consumption was 0.132 CPU for A and 0.129 CPU for B. Individual consumption ranged from 0.099–0.176 CPU for A (33–59% of allocation) and 0.100–0.177 CPU for B (20–35%). The evidence supports additional quota available for short bursts rather than a 67% increase in actual CPU consumed. Across A, 80 requests lasted at least 100 ms; B had three. All 83 overlapped a sampled interval with increasing throttling counters. This is consistent with quota-related tail latency, but coarse interval overlap, runner variability and imperfect order balance prevent a sole-root-cause claim. The Intel 8573C block consumed more CPU and had longer tails for both configurations than the other blocks. There were no timed 429s, drops or observed generator-cap exhaustion; the dependency samples did not indicate sustained database or Redis saturation.
 
-I propose a separately approved progressive stress experiment using B at 500m backend CPU, 384 MiB memory and 16 k6 VUs, retaining k6 at 1 CPU / 300 MiB. I would test 25, 50, 75 and 100 RPS sequentially, all three workload mixes and three runner blocks per plateau, with the same fixtures, source, 15-second warm-up, 60-second measurement, instrumentation and zero-drop/latency/error/safety gates. A fixed 16-VU cap preserves the validated generator configuration; any cap exhaustion would remain a failed measurement rather than being corrected during the run. Escalation would stop at the first failed plateau. Passing 100 RPS would establish only the highest verified tested throughput. This proposal requires approval; I have not launched it or any Kubernetes tests.
+I propose a separately approved progressive stress experiment using B at 500m backend CPU, 384 MiB memory and 16 k6 VUs, retaining k6 at 1 CPU / 300 MiB. I would test 25, 50, 75 and 100 RPS sequentially, all three workload mixes and three runner blocks per plateau, with the same fixtures, source, 15-second warm-up, 60-second measurement, instrumentation and zero-drop/latency/error/safety gates. A fixed 16-VU cap preserves the validated generator configuration; any cap exhaustion would remain a failed measurement rather than being corrected during the run. Escalation would stop at the first failed plateau. Passing 100 RPS would establish only the highest verified tested throughput. This proposal was subsequently approved and the following sections contain the completed stress and Kubernetes measurements.
 
 I preserved all sanitized JSON, CSV, Markdown and environment metadata beyond artifact expiration. Large request, metric and scheduler JSON files use deterministic gzip; the manifest retains original hashes and paths. No previous measurements were overwritten. This experiment covers only short 25 RPS runs on three hosted runners. It does not establish production resource minima, higher-rate capacity, long-term stability or a sole root cause for earlier failures.
 
@@ -806,6 +806,20 @@ I retained 9 complete measurements. Cleanup verified. Safety stop none recorded.
 Minimum available memory 13,908 MiB, minimum free disk 81.03 GiB, peak sampled host CPU 72.25%, and peak swap 0 MiB.
 
 The agent results cover mock investigation behavior, and the frontend workload covers a repeated static asset. The small fixed request rates and coarse resource samples leave higher-load sizing unmeasured. The evidence retains image identities, software versions, all result counts and container resource counters.
+
+## Two-replica Kubernetes availability attempt
+
+I launched the approved two-replica experiment once at source commit `050a2ab946ae730ab692b2f8518ea538c5558021`. It stopped during initial-install observation with a TypeError. Zero healthy rollouts, failed deployments, rollbacks or pod replacements completed. There are no two-replica availability results to compare against the original single-replica run.
+
+[Workflow run](https://github.com/shashwat0912/FIN-AI/actions/runs/49616097076). [Sanitized artifact](https://github.com/shashwat0912/FIN-AI/actions/runs/49616097076/artifacts/16915733228). [Preserved evidence](evidence/linux-kind-two-49616097076/).
+
+The temporary overlay set only backend.replicas to two. Offline Helm rendering confirmed that every other rendered setting matched the single-replica configuration. I retained the pinned kind, Kubernetes and Helm versions, independent probe streams, 0.5-second target intervals and healthy pre-action gates. The instrumentation added EndpointSlice snapshots and resource/security/probe configuration fields.
+
+The environment recorded the last phase as initial-install and failure type TypeError. The initial-install case recorded its action timestamp, but its object snapshot list was empty. I reproduced a TypeError offline when an EndpointSlice contains null endpoints. The parser now records an empty list for that valid state, with a regression check. The sanitized artifact lacks the private exception traceback, so the exact hosted exception location remains unconfirmed. I retained the failed attempt and did not retry.
+
+The runner reported an Intel Xeon 6975P-C, four logical CPUs, 15.33 GiB RAM, 87.87 GiB initial free disk and image ubuntu24 20261129.29.1. It used kind v0.27.0, Kubernetes v1.32.2 and Helm v3.17.3. The safety monitor recorded 25 samples with at least 13,106 MiB available memory, at least 80.07 GiB free disk, zero swap and no safety stop. Cluster and image cleanup passed, with zero remaining run-owned node volumes.
+
+The original single-replica results remain the measured comparison baseline. Healthy rollouts had two consecutive failures per probe stream, and pod replacements had 23–24. Two-replica effects on failed requests, EndpointSlice transitions and recovery remain unmeasured. A fresh execution of the corrected observer requires separate approval.
 
 ## Historical GitHub Actions
 

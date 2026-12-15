@@ -101,3 +101,9 @@ assert reached(two_after, two_before, replaced='original')
 two_after['pods'] = two_after['pods'][1:]
 assert not reached(two_after, two_before, replaced='original')
 print('Two-replica replacement requires a new ready pod alongside the survivor.')
+
+from reliability import Cluster
+empty_slice = SimpleNamespace(kube_json=lambda *_: {
+    'items': [{'metadata': {'name': 'empty', 'uid': 'id', 'resourceVersion': '1'}, 'endpoints': None}]})
+assert Cluster.endpoints(empty_slice)[0]['endpoints'] == []
+print('An EndpointSlice with null endpoints is recorded as an empty endpoint set.')
