@@ -99,3 +99,32 @@ if binary := os.environ.get('FINAI_K6_INSPECT_BINARY'):
                 assert scenario['preAllocatedVUs'] == scenario['maxVUs'] == vus
                 assert scenario['duration'] == {15: '15s', 60: '1m0s'}[duration] and scenario['rate'] == 25
         print('Official k6 binary inspected both VU counts and stage durations with no HTTP traffic.')
+
+from diagnostic_inspection import InspectionComplete, InspectionOnly
+from api_bench import Stage, k6
+from common import BENCH
+with tempfile.TemporaryDirectory() as directory:
+    rows = []
+    stack = SimpleNamespace(name='finai-bench-0000000000', guard=SimpleNamespace(console=None))
+    fixture = SimpleNamespace(k6_config=lambda *args: Path(directory) / 'fixture.json',
+                              cert=Path(directory) / 'tls.crt')
+    scenario = {'executor':'constant-arrival-rate', 'rate':25, 'timeUnit':'1s', 'duration':'15s',
+                'preAllocatedVUs':8, 'maxVUs':8, 'gracefulStop':'3s'}
+    def inspect(command, **kwargs):
+        index = command.index(diagnostic.K6_IMAGE)
+        assert command[index+1:] == [*diagnostic.INSPECTION_FLAGS, '/ledger.js']
+        assert 'FINAI_FIXTURE=/fixture.json' in command and 'FINAI_DIAGNOSTIC=1' in command
+        assert f'{BENCH / "k6/ledger.js"}:/ledger.js:ro' in command
+        return SimpleNamespace(stdout=json.dumps({'scenarios':{'benchmark':scenario}}))
+    with (patch('diagnostic.run', inspect),
+          patch('api_bench.run', side_effect=AssertionError('Workload ran')),
+          patch('api_bench.remove_generator', lambda *args: None)):
+        try:
+            k6(stack, fixture, Path(directory) / 'output', Stage(25,15,8,90), 1200,
+               warm=True,hosted=True,diagnostic=InspectionOnly(rows,'control'))
+        except InspectionComplete:
+            pass
+        else:
+            raise AssertionError('Inspection did not stop before HTTP execution')
+    assert len(rows)==1
+print('The Docker validation path inspects the shared command and prevents HTTP execution.')

@@ -22,6 +22,12 @@ REQUEST = re.compile(r'D\|(\d+)\|(\d+)\|([01])\|(\d+)\|(read|write)\|(budgets|go
 INSPECTION_FLAGS = ('inspect', '--include-system-env-vars', '--execution-requirements')
 
 
+def inspect_scenario(command, guard=None):
+    image_index = command.index(K6_IMAGE)
+    inspection = command[:image_index + 1] + [*INSPECTION_FLAGS, '/ledger.js']
+    return json.loads(run(inspection, guard=guard).stdout)['scenarios']['benchmark']
+
+
 def cpu_counters(text):
     return {key: int(value) for key, value in (line.split() for line in text.splitlines())}
 
@@ -65,11 +71,8 @@ class Observation:
     def prepare(self, command, stage, target):
         dump(target / 'progress.json', {'phase': 'backend_quota_verification', 'at': utc()})
         settings = backend_settings(self.backend, self.cpu, self.image)
-        image_index = command.index(K6_IMAGE)
         dump(target / 'progress.json', {'phase': 'k6_options_inspection', 'at': utc()})
-        inspect_command = command[:image_index + 1] + [*INSPECTION_FLAGS, '/ledger.js']
-        options = json.loads(run(inspect_command, guard=self.stack.guard).stdout)
-        scenario = options['scenarios']['benchmark']
+        scenario = inspect_scenario(command, self.stack.guard)
         expected_duration = {15: '15s', 60: '1m0s'}[stage.seconds]
         if (scenario['preAllocatedVUs'] != self.vus or scenario['maxVUs'] != self.vus or
                 scenario['rate'] != 25 or scenario['executor'] != 'constant-arrival-rate' or
