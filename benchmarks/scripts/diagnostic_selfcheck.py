@@ -79,3 +79,23 @@ for block in (1, 2, 3):
         for name, seconds, vus in calls:
             assert vus == diagnostic.CONFIGS[name][1]
 print('All three block orders continue after recorded performance-only failures.')
+
+# An optional official k6 binary checks configuration loading without sending traffic.
+import os
+import subprocess
+if binary := os.environ.get('FINAI_K6_INSPECT_BINARY'):
+    with tempfile.TemporaryDirectory() as directory:
+        fixture = Path(directory) / 'fixture.json'
+        fixture.write_text('{"accounts":1200}')
+        for vus in (8, 16):
+            for duration in (15, 60):
+                env = os.environ | {'FINAI_FIXTURE': str(fixture), 'FINAI_RATE': '25',
+                                    'FINAI_RATE_UNIT': '1s', 'FINAI_VUS': str(vus),
+                                    'FINAI_DURATION': str(duration), 'FINAI_READ_PERCENT': '90',
+                                    'FINAI_DIAGNOSTIC': '1', 'K6_NO_USAGE_REPORT': 'true'}
+                result = subprocess.run([binary, *diagnostic.INSPECTION_FLAGS, str(BENCH / 'k6/ledger.js')],
+                                        env=env, text=True, capture_output=True, check=True, timeout=15)
+                scenario = json.loads(result.stdout)['scenarios']['benchmark']
+                assert scenario['preAllocatedVUs'] == scenario['maxVUs'] == vus
+                assert scenario['duration'] == {15: '15s', 60: '1m0s'}[duration] and scenario['rate'] == 25
+        print('Official k6 binary inspected both VU counts and stage durations with no HTTP traffic.')

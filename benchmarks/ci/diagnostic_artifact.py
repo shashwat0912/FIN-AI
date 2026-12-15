@@ -14,7 +14,7 @@ STAGES = ('warmup', 'timed')
 COMMON = ('environment.json', 'preflight.json', 'experiment.json', 'results.json', 'resources.jsonl')
 CONFIG_FILES = ('dataset.json', 'correctness.json', 'quota-checks.json')
 STAGE_FILES = ('result.json', 'interrupted.json', 'verified.json', 'before.json', 'after.json',
-               'requests.json', 'metrics.json', 'scheduler.jsonl')
+               'requests.json', 'metrics.json', 'scheduler.jsonl', 'progress.json')
 
 
 def validate(source):

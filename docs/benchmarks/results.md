@@ -262,6 +262,26 @@ The 15-minute stages passed the existing performance and correctness gates on th
 
 [Proposed diagnostic experiment](diagnostic-25rps.md).
 
+## CPU and VU diagnostic attempt
+
+I launched the approved three-block experiment once on December 15, 2026, at source commit `57518538bc5c57591a8c5646d94664a73953dc5d`. Block 1 stopped during preparation of the original control's warm-up. Blocks 2 and 3 were skipped. I completed zero of the twelve planned timed measurements and did not retry the failed run.
+
+[Actions run](https://github.com/shashwat0912/FIN-AI/actions/runs/49537359280). [Sanitized artifact](https://github.com/shashwat0912/FIN-AI/actions/runs/49537359280/artifacts/16879585605). [Preserved failure evidence](evidence/linux-cpu-diagnostic-49537359280/).
+
+The artifact records a RuntimeError before the warm-up generator started, with no safety stop. It retains the interrupted warm-up timestamps but no specific exception message. The runner passed its three-minute preflight, fixture ownership, JWT, CSRF, cross-user isolation and limiter checks. Initial backend quota verification also completed before the warm-up call. Cleanup and artifact sanitization succeeded.
+
+The runner was a standard `ubuntu-24.04` x86-64 GitHub-hosted runner with an Intel Xeon 6975P-C, four logical CPUs, 15.33 GiB RAM, 87.95 GiB initial free workspace and Docker disk, and runner image `20261129.29.1`. Setup resource samples showed at least 14,257 MiB available RAM, zero swap, an 82.58% host CPU peak and at least 85.48 GiB free disk. The environment JSON retains software versions and the backend image ID.
+
+The diagnostic inspection command had omitted `--include-system-env-vars`. I reproduced the failure offline with the official k6 2.1.0 binary. Without that flag, `k6 inspect` cannot read the fixture path supplied through the environment and fails during script initialization. With the flag, inspection succeeds without sending requests. That offline check also found that k6 renders a 60-second duration as `1m0s`; I corrected the duration comparison as well. A regression check now inspects both VU limits and both stage durations using the same flags as the runner. I also added fixed preparation progress codes to future sanitized evidence.
+
+This attempt supplies no paired performance comparisons, request-stall correlation or consistently passing CPU allocation. The original failed 25 RPS stress result and the completed soak evidence remain valid and preserved. The failure here is in diagnostic preparation and does not measure application capacity.
+
+### Proposed next sizing and stress validation
+
+I will request approval for a fresh launch of the corrected twelve-measurement diagnostic experiment with the same configurations and predefined block order. It will establish the within-block comparisons and whether any tested CPU/VU configuration passes all three repetitions. Zero drops and the existing correctness, persistence, latency, error and safety gates remain required.
+
+If those measurements identify a consistently passing configuration, I propose testing the lowest verified CPU allocation and its VU limit across all three workload mixes at 25 RPS, with three 60-second repetitions per mix. A passing result could then support a separately approved progressive stress validation with the original plateaus and stop rules. If no configuration passes consistently, I will use the new request, VU, throttling and scheduling timelines to propose a narrower follow-up. These sizing and stress experiments require approval and have no measurements yet.
+
 ## Historical GitHub Actions
 
 | Workflow cohort       | Successful main pushes | Wall P50 | Wall P95 | Job queue evidence                             |

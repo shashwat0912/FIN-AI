@@ -19,6 +19,7 @@ CONFIGS = {'control': (0.3, 8), 'A': (0.3, 16), 'B': (0.5, 16), 'C': (1.0, 16)}
 ORDERS = {1: ('control', 'A', 'B', 'C'), 2: ('C', 'B', 'A', 'control'),
           3: ('A', 'control', 'C', 'B')}
 REQUEST = re.compile(r'D\|(\d+)\|(\d+)\|([01])\|(\d+)\|(read|write)\|(budgets|goals)')
+INSPECTION_FLAGS = ('inspect', '--include-system-env-vars', '--execution-requirements')
 
 
 def cpu_counters(text):
@@ -62,17 +63,21 @@ class Observation:
         return {'at': utc(), 'backend_cgroup': cgroup(self.backend), 'host': scheduling()}
 
     def prepare(self, command, stage, target):
+        dump(target / 'progress.json', {'phase': 'backend_quota_verification', 'at': utc()})
         settings = backend_settings(self.backend, self.cpu, self.image)
         image_index = command.index(K6_IMAGE)
-        inspect_command = command[:image_index + 1] + ['inspect', '--execution-requirements', '/ledger.js']
+        dump(target / 'progress.json', {'phase': 'k6_options_inspection', 'at': utc()})
+        inspect_command = command[:image_index + 1] + [*INSPECTION_FLAGS, '/ledger.js']
         options = json.loads(run(inspect_command, guard=self.stack.guard).stdout)
         scenario = options['scenarios']['benchmark']
+        expected_duration = {15: '15s', 60: '1m0s'}[stage.seconds]
         if (scenario['preAllocatedVUs'] != self.vus or scenario['maxVUs'] != self.vus or
                 scenario['rate'] != 25 or scenario['executor'] != 'constant-arrival-rate' or
-                scenario['duration'] != f'{stage.seconds}s'):
+                scenario['duration'] != expected_duration):
             raise RuntimeError('Effective k6 execution options did not match')
         create = ['docker', 'create', *command[2:]]
         create.remove('--rm')
+        dump(target / 'progress.json', {'phase': 'generator_creation', 'at': utc()})
         identifier = run(create, guard=self.stack.guard).stdout.strip()
         limits = json.loads(out('docker', 'inspect', '--format',
                                 '{"cpus":{{.HostConfig.NanoCpus}},"memory":{{.HostConfig.Memory}}}', identifier))
@@ -89,6 +94,7 @@ class Observation:
             raise RuntimeError('Unexpected backend cgroup path')
         cpu_counters((self.cgroup_path / 'cpu.stat').read_text())
         dump(target / 'before.json', self.snapshot())
+        dump(target / 'progress.json', {'phase': 'measurement_start', 'at': utc()})
         self.thread = threading.Thread(target=self.collect, args=(target,), daemon=True)
         self.thread.start()
         return ['docker', 'start', '-a', identifier]

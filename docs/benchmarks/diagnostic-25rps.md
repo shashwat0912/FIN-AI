@@ -1,6 +1,6 @@
 # Proposed 25 RPS diagnostic experiment
 
-I will investigate the delivery failure observed in [stress run 49403855377](https://github.com/shashwat0912/FIN-AI/actions/runs/49403855377). Its second read-heavy 25 RPS repetition dropped six iterations. That result remains part of the benchmark evidence. This experiment requires approval before implementation changes to the diagnostic runner or execution.
+I will investigate the delivery failure observed in [stress run 49403855377](https://github.com/shashwat0912/FIN-AI/actions/runs/49403855377). Its second read-heavy 25 RPS repetition dropped six iterations. That result remains part of the benchmark evidence. I approved implementation and one execution of this experiment. The first launch stopped during control warm-up preparation, with zero timed measurements. The corrected runner passed offline inspection checks and awaits approval for a fresh launch.
 
 | Configuration    | Backend CPU quota | k6 preallocated and maximum VUs |
 | ---------------- | ----------------: | ------------------------------: |
@@ -21,7 +21,7 @@ I will run three blocks on three fresh standard `ubuntu-24.04` runners. Every bl
 
 The order is recorded before execution. It does not fully balance all possible time and order effects with only three repetitions. I will include that limitation in the interpretation.
 
-The CPU quotas will be temporary benchmark-specific overrides. The application source, security middleware, memory limits, PostgreSQL, Redis, proxy, generator CPU and memory limits, request timeout, safety gates, latency thresholds and fixture policy remain the reviewed values. Applying the requested CPU quotas to the diagnostic containers requires approval. I will verify the effective quotas with Docker inspection before each measurement and retain that metadata.
+The CPU quotas will be temporary benchmark-specific overrides. The application source, security middleware, memory limits, PostgreSQL, Redis, proxy, generator CPU and memory limits, request timeout, safety gates, latency thresholds and fixture policy remain the reviewed values. I approved the requested temporary CPU quotas for this diagnostic experiment. I will verify the effective quotas with Docker inspection before each measurement and retain that metadata.
 
 I will add narrowly selected metrics to the diagnostic evidence collector and validate its sanitization offline before proposing a launch.
 
@@ -41,4 +41,4 @@ I will compare Original control with Test A within each block for an association
 
 The proposed launch will use a separate diagnostic marker, read-only repository permissions, pinned actions, seven-day artifacts, private Docker networking, loopback access, bounded jobs and scoped cleanup. I will not reuse a baseline, stress or soak marker for the diagnostic run.
 
-The estimate is 10–18 minutes per block, or 30–54 runner minutes total, with 30-minute job limits. Compute uses standard public GitHub-hosted runners. This plan has no diagnostic measurements yet.
+The estimate is 10–18 minutes per block, or 30–54 runner minutes total, with 30-minute job limits. Compute uses standard public GitHub-hosted runners. The first attempt has no timed diagnostic measurements. See the [attempt report and next validation proposal](results.md#cpu-and-vu-diagnostic-attempt).
