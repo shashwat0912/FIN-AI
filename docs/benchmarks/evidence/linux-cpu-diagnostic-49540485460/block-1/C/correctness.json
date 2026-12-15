@@ -1,0 +1,12 @@
+{
+  "missing_jwt": 401,
+  "malformed_jwt": 401,
+  "owner_read": 200,
+  "foreign_read": 404,
+  "foreign_budget_read": 404,
+  "missing_csrf": 403,
+  "foreign_write": 404,
+  "foreign_budget_write": 404,
+  "owner_write": 200,
+  "persisted_current_amount": 321.0
+}

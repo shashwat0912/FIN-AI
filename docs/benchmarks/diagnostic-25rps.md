@@ -1,6 +1,6 @@
 # Proposed 25 RPS diagnostic experiment
 
-I will investigate the delivery failure observed in [stress run 49403855377](https://github.com/shashwat0912/FIN-AI/actions/runs/49403855377). Its second read-heavy 25 RPS repetition dropped six iterations. That result remains part of the benchmark evidence. I approved implementation and one execution of this experiment. The first launch stopped during control warm-up preparation, with zero timed measurements. The corrected runner passed offline inspection checks and awaits approval for a fresh launch.
+I will investigate the delivery failure observed in [stress run 49403855377](https://github.com/shashwat0912/FIN-AI/actions/runs/49403855377). Its second read-heavy 25 RPS repetition dropped six iterations. That result remains part of the benchmark evidence. I approved implementation and one execution of this experiment. The first launch stopped during control warm-up preparation, with zero timed measurements. After approval of a fresh launch, the pinned-image Docker inspection passed and all twelve timed measurements completed. The [completed results](results.md#completed-cpu-and-vu-diagnostic-experiment) retain the failed control measurement and the paired comparisons.
 
 | Configuration    | Backend CPU quota | k6 preallocated and maximum VUs |
 | ---------------- | ----------------: | ------------------------------: |
@@ -41,4 +41,4 @@ I will compare Original control with Test A within each block for an association
 
 The proposed launch will use a separate diagnostic marker, read-only repository permissions, pinned actions, seven-day artifacts, private Docker networking, loopback access, bounded jobs and scoped cleanup. I will not reuse a baseline, stress or soak marker for the diagnostic run.
 
-The estimate is 10–18 minutes per block, or 30–54 runner minutes total, with 30-minute job limits. Compute uses standard public GitHub-hosted runners. The first attempt has no timed diagnostic measurements. See the [attempt report and next validation proposal](results.md#cpu-and-vu-diagnostic-attempt).
+The estimate is 10–18 minutes per block, or 30–54 runner minutes total, with 30-minute job limits. Compute uses standard public GitHub-hosted runners. The first attempt has no timed measurements and remains documented in the [attempt report](results.md#cpu-and-vu-diagnostic-attempt). The fresh launch completed twelve timed measurements; [its results and next validation proposal](results.md#completed-cpu-and-vu-diagnostic-experiment) are ready for review.

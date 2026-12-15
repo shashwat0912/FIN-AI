@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-15T12:53:09.246+00:00",
+  "backend": {
+    "cpus": 300000000,
+    "memory": 402653184,
+    "image": "sha256:e0a55688a589ba7152f09ff04664a674f62f93e92fefc97a4c5edad9ce572e8e",
+    "pid": 30964,
+    "cpu_quota_us": 30000,
+    "cpu_period_us": 100000
+  },
+  "generator": {
+    "cpus": 1000000000,
+    "memory": 314572800
+  },
+  "scenario": {
+    "executor": "constant-arrival-rate",
+    "preAllocatedVUs": 8,
+    "maxVUs": 8,
+    "rate": 25,
+    "duration": "15s"
+  }
+}

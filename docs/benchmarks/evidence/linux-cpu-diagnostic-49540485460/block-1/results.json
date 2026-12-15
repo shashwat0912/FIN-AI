@@ -1,0 +1,342 @@
+[
+  {
+    "configuration": "control",
+    "result": {
+      "mode": "ledger",
+      "duration_seconds": 60,
+      "configured_vus": 8,
+      "configured_read_percent": 90,
+      "offered_rps": 25.0,
+      "scheduled_requests": 1500,
+      "requests": 1501,
+      "k6_http_requests": 1501,
+      "successful_requests": 1501,
+      "successes_by_operation": {
+        "read": 1351,
+        "write": 150
+      },
+      "requests_per_second": 25.016666666666666,
+      "successful_requests_per_second": 25.016666666666666,
+      "dropped_iterations": 0,
+      "delivery_fraction": 1.0006666666666666,
+      "unexpected_error_fraction": 0.0,
+      "http_status_counts": {
+        "200": 1501
+      },
+      "outcomes": {
+        "successful": 1501
+      },
+      "histograms": {
+        "budgets:read": {
+          "n": 771,
+          "p50_ms": 4,
+          "p95_ms": 7,
+          "p99_ms": 20
+        },
+        "budgets:write": {
+          "n": 87,
+          "p50_ms": 4,
+          "p95_ms": 8,
+          "p99_ms": 61
+        },
+        "goals:read": {
+          "n": 580,
+          "p50_ms": 3,
+          "p95_ms": 5,
+          "p99_ms": 16
+        },
+        "goals:write": {
+          "n": 63,
+          "p50_ms": 3,
+          "p95_ms": 6,
+          "p99_ms": 71
+        }
+      },
+      "latency_by_operation": {
+        "read": {
+          "n": 1351,
+          "p50_ms": 3,
+          "p95_ms": 6,
+          "p99_ms": 18
+        },
+        "write": {
+          "n": 150,
+          "p50_ms": 4,
+          "p95_ms": 7,
+          "p99_ms": 61
+        }
+      },
+      "request_counter_matches": true,
+      "passed": true,
+      "first_failure_signal": null,
+      "k6_elapsed_seconds": 60.004536342,
+      "process_wall_seconds": 60.601807151,
+      "observed_minus_scheduled": 1,
+      "actual_requests_per_second": 25.014775407061673,
+      "actual_successful_requests_per_second": 25.014775407061673,
+      "persistence": {
+        "records_with_successful_updates": 150,
+        "final_values_with_mismatch": 0
+      },
+      "started_at": "2026-12-15T12:36:17.649+00:00",
+      "ended_at": "2026-12-15T12:37:18.342+00:00",
+      "k6_exit": 0,
+      "warmup": false
+    }
+  },
+  {
+    "configuration": "A",
+    "result": {
+      "mode": "ledger",
+      "duration_seconds": 60,
+      "configured_vus": 16,
+      "configured_read_percent": 90,
+      "offered_rps": 25.0,
+      "scheduled_requests": 1500,
+      "requests": 1501,
+      "k6_http_requests": 1501,
+      "successful_requests": 1501,
+      "successes_by_operation": {
+        "read": 1351,
+        "write": 150
+      },
+      "requests_per_second": 25.016666666666666,
+      "successful_requests_per_second": 25.016666666666666,
+      "dropped_iterations": 0,
+      "delivery_fraction": 1.0006666666666666,
+      "unexpected_error_fraction": 0.0,
+      "http_status_counts": {
+        "200": 1501
+      },
+      "outcomes": {
+        "successful": 1501
+      },
+      "histograms": {
+        "budgets:read": {
+          "n": 771,
+          "p50_ms": 4,
+          "p95_ms": 7,
+          "p99_ms": 33
+        },
+        "budgets:write": {
+          "n": 87,
+          "p50_ms": 5,
+          "p95_ms": 8,
+          "p99_ms": 17
+        },
+        "goals:read": {
+          "n": 580,
+          "p50_ms": 3,
+          "p95_ms": 5,
+          "p99_ms": 47
+        },
+        "goals:write": {
+          "n": 63,
+          "p50_ms": 3,
+          "p95_ms": 7,
+          "p99_ms": 72
+        }
+      },
+      "latency_by_operation": {
+        "read": {
+          "n": 1351,
+          "p50_ms": 3,
+          "p95_ms": 6,
+          "p99_ms": 45
+        },
+        "write": {
+          "n": 150,
+          "p50_ms": 4,
+          "p95_ms": 8,
+          "p99_ms": 17
+        }
+      },
+      "request_counter_matches": true,
+      "passed": true,
+      "first_failure_signal": null,
+      "k6_elapsed_seconds": 60.009697561,
+      "process_wall_seconds": 60.575511379999966,
+      "observed_minus_scheduled": 1,
+      "actual_requests_per_second": 25.012623975887063,
+      "actual_successful_requests_per_second": 25.012623975887063,
+      "persistence": {
+        "records_with_successful_updates": 150,
+        "final_values_with_mismatch": 0
+      },
+      "started_at": "2026-12-15T12:37:54.233+00:00",
+      "ended_at": "2026-12-15T12:38:54.981+00:00",
+      "k6_exit": 0,
+      "warmup": false
+    }
+  },
+  {
+    "configuration": "B",
+    "result": {
+      "mode": "ledger",
+      "duration_seconds": 60,
+      "configured_vus": 16,
+      "configured_read_percent": 90,
+      "offered_rps": 25.0,
+      "scheduled_requests": 1500,
+      "requests": 1501,
+      "k6_http_requests": 1501,
+      "successful_requests": 1501,
+      "successes_by_operation": {
+        "read": 1351,
+        "write": 150
+      },
+      "requests_per_second": 25.016666666666666,
+      "successful_requests_per_second": 25.016666666666666,
+      "dropped_iterations": 0,
+      "delivery_fraction": 1.0006666666666666,
+      "unexpected_error_fraction": 0.0,
+      "http_status_counts": {
+        "200": 1501
+      },
+      "outcomes": {
+        "successful": 1501
+      },
+      "histograms": {
+        "budgets:read": {
+          "n": 771,
+          "p50_ms": 3,
+          "p95_ms": 7,
+          "p99_ms": 11
+        },
+        "budgets:write": {
+          "n": 87,
+          "p50_ms": 4,
+          "p95_ms": 8,
+          "p99_ms": 22
+        },
+        "goals:read": {
+          "n": 580,
+          "p50_ms": 2,
+          "p95_ms": 5,
+          "p99_ms": 10
+        },
+        "goals:write": {
+          "n": 63,
+          "p50_ms": 3,
+          "p95_ms": 7,
+          "p99_ms": 40
+        }
+      },
+      "latency_by_operation": {
+        "read": {
+          "n": 1351,
+          "p50_ms": 3,
+          "p95_ms": 6,
+          "p99_ms": 11
+        },
+        "write": {
+          "n": 150,
+          "p50_ms": 4,
+          "p95_ms": 8,
+          "p99_ms": 22
+        }
+      },
+      "request_counter_matches": true,
+      "passed": true,
+      "first_failure_signal": null,
+      "k6_elapsed_seconds": 60.004871408999996,
+      "process_wall_seconds": 60.47170592400005,
+      "observed_minus_scheduled": 1,
+      "actual_requests_per_second": 25.01463572463999,
+      "actual_successful_requests_per_second": 25.01463572463999,
+      "persistence": {
+        "records_with_successful_updates": 150,
+        "final_values_with_mismatch": 0
+      },
+      "started_at": "2026-12-15T12:39:29.553+00:00",
+      "ended_at": "2026-12-15T12:40:30.119+00:00",
+      "k6_exit": 0,
+      "warmup": false
+    }
+  },
+  {
+    "configuration": "C",
+    "result": {
+      "mode": "ledger",
+      "duration_seconds": 60,
+      "configured_vus": 16,
+      "configured_read_percent": 90,
+      "offered_rps": 25.0,
+      "scheduled_requests": 1500,
+      "requests": 1501,
+      "k6_http_requests": 1501,
+      "successful_requests": 1501,
+      "successes_by_operation": {
+        "read": 1351,
+        "write": 150
+      },
+      "requests_per_second": 25.016666666666666,
+      "successful_requests_per_second": 25.016666666666666,
+      "dropped_iterations": 0,
+      "delivery_fraction": 1.0006666666666666,
+      "unexpected_error_fraction": 0.0,
+      "http_status_counts": {
+        "200": 1501
+      },
+      "outcomes": {
+        "successful": 1501
+      },
+      "histograms": {
+        "budgets:read": {
+          "n": 771,
+          "p50_ms": 3,
+          "p95_ms": 6,
+          "p99_ms": 8
+        },
+        "budgets:write": {
+          "n": 87,
+          "p50_ms": 4,
+          "p95_ms": 7,
+          "p99_ms": 16
+        },
+        "goals:read": {
+          "n": 580,
+          "p50_ms": 2,
+          "p95_ms": 5,
+          "p99_ms": 7
+        },
+        "goals:write": {
+          "n": 63,
+          "p50_ms": 3,
+          "p95_ms": 6,
+          "p99_ms": 44
+        }
+      },
+      "latency_by_operation": {
+        "read": {
+          "n": 1351,
+          "p50_ms": 3,
+          "p95_ms": 6,
+          "p99_ms": 8
+        },
+        "write": {
+          "n": 150,
+          "p50_ms": 4,
+          "p95_ms": 7,
+          "p99_ms": 16
+        }
+      },
+      "request_counter_matches": true,
+      "passed": true,
+      "first_failure_signal": null,
+      "k6_elapsed_seconds": 60.005226291999996,
+      "process_wall_seconds": 60.44956076599999,
+      "observed_minus_scheduled": 1,
+      "actual_requests_per_second": 25.01448778304359,
+      "actual_successful_requests_per_second": 25.01448778304359,
+      "persistence": {
+        "records_with_successful_updates": 150,
+        "final_values_with_mismatch": 0
+      },
+      "started_at": "2026-12-15T12:41:04.315+00:00",
+      "ended_at": "2026-12-15T12:42:04.855+00:00",
+      "k6_exit": 0,
+      "warmup": false
+    }
+  }
+]

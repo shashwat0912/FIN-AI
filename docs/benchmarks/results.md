@@ -276,11 +276,117 @@ The diagnostic inspection command had omitted `--include-system-env-vars`. I rep
 
 This attempt supplies no paired performance comparisons, request-stall correlation or consistently passing CPU allocation. The original failed 25 RPS stress result and the completed soak evidence remain valid and preserved. The failure here is in diagnostic preparation and does not measure application capacity.
 
-### Proposed next sizing and stress validation
+### Proposal after the first diagnostic attempt
 
-I will request approval for a fresh launch of the corrected twelve-measurement diagnostic experiment with the same configurations and predefined block order. It will establish the within-block comparisons and whether any tested CPU/VU configuration passes all three repetitions. Zero drops and the existing correctness, persistence, latency, error and safety gates remain required.
+A fresh launch of the corrected twelve-measurement experiment was approved and is recorded below. It will establish the within-block comparisons and whether any tested CPU/VU configuration passes all three repetitions. Zero drops and the existing correctness, persistence, latency, error and safety gates remain required.
 
 If those measurements identify a consistently passing configuration, I propose testing the lowest verified CPU allocation and its VU limit across all three workload mixes at 25 RPS, with three 60-second repetitions per mix. A passing result could then support a separately approved progressive stress validation with the original plateaus and stop rules. If no configuration passes consistently, I will use the new request, VU, throttling and scheduling timelines to propose a narrower follow-up. These sizing and stress experiments require approval and have no measurements yet.
+
+## Completed CPU and VU diagnostic experiment
+
+I completed one approved fresh diagnostic launch on December 15, 2026. All twelve timed measurements ran in the predefined order. Eleven passed the verification gates. The original control failed in block 2 on two dropped iterations. All completed responses passed correctness checks, and no safety, isolation, persistence or sanitization failure occurred. Across the twelve timed stages, I observed 18,009 successful HTTP 200 responses against 18,000 nominally scheduled, over 720.073142 seconds of actual k6 elapsed time. Timed HTTP errors, 429 responses and persistence mismatches were zero. I checked 1,798 final record-stage values after successful writes.
+
+[Diagnostic run](https://github.com/shashwat0912/FIN-AI/actions/runs/49540485460). [Pinned-image inspection run](https://github.com/shashwat0912/FIN-AI/actions/runs/49540251212). [Preserved evidence](evidence/linux-cpu-diagnostic-49540485460/).
+
+Before the diagnostic launch, all eight inspection combinations passed in the original pinned Linux amd64 k6 image, with zero HTTP iterations. The validation used the shared command builder, the same environment values, UID, private network, resource limits, and fixture, certificate, script and output mounts. The image ID was `sha256:9ea12698143c8ac6fbbfc578df4977c136d5baffd434305d080555b1b2cf6c06`. The inspection evidence is preserved separately.
+
+The measured source commit was `94904658fb80b2f3822314bed8f8c1216b623467`. Each block used one backend image for all four configurations, with fresh backend containers and verified effective CPU quotas. I retained 1,200 accounts, 120,000 transactions, seed 626, anchor `2026-12-14`, the read-heavy 90/10 mix, 25 offered RPS, 15-second warm-ups and 60-second measurements. Authentication, CSRF, per-user distribution, resource memory limits and acceptance thresholds followed the approved experiment.
+
+### Runner specifications
+
+All three jobs used standard `ubuntu-24.04` Linux x86-64 GitHub-hosted runners with four logical CPUs, about 15.61 GiB RAM and runner image `ubuntu24 20261129.29.1`.
+
+| Block | CPU model                       | Initial workspace / Docker free GiB | Configuration order | Artifact                                                                                         |
+| ----: | ------------------------------- | ----------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------ |
+|     1 | AMD EPYC 9V45 96-Core Processor | 84.74 / 84.74                       | control → A → B → C | [Block 1](https://github.com/shashwat0912/FIN-AI/actions/runs/49540485460/artifacts/16879434410) |
+|     2 | AMD EPYC 7763 64-Core Processor | 84.74 / 84.74                       | C → B → A → control | [Block 2](https://github.com/shashwat0912/FIN-AI/actions/runs/49540485460/artifacts/16881856554) |
+|     3 | AMD EPYC 9V45 96-Core Processor | 84.74 / 84.74                       | A → control → C → B | [Block 3](https://github.com/shashwat0912/FIN-AI/actions/runs/49540485460/artifacts/16881524075) |
+
+Per-block environment records retain the kernel, Ubuntu, Docker, Compose, Python, Node.js, PostgreSQL, Redis and image versions. The image ID in every stage verification matches its block image.
+
+### Individual measurements and paired observations
+
+Successful throughput uses actual k6 elapsed time. P95 and P99 are milliseconds. CPU and throttling deltas use the snapshots immediately surrounding generator execution. Those intervals include Docker start/exit transport overhead and are about 60.23–60.37 seconds. The configured CPU limit is a fraction of one CPU.
+
+| Block | Config  | CPU / VUs | Pass  | Successful RPS | Read P95/P99 | Write P95/P99 | Timed drops | Backend used CPU | Throttled periods / total | Throttled time s |
+| ----: | ------- | --------- | ----- | -------------: | ------------ | ------------- | ----------: | ---------------: | ------------------------- | ---------------: |
+|     1 | Control | 0.3 / 8   | True  |      25.014775 | 6 / 18       | 7 / 61        |           0 |            0.096 | 23 / 604                  |            1.626 |
+|     1 | A       | 0.3 / 16  | True  |      25.012624 | 6 / 45       | 8 / 17        |           0 |            0.098 | 21 / 603                  |            1.914 |
+|     1 | B       | 0.5 / 16  | True  |      25.014636 | 6 / 11       | 8 / 22        |           0 |            0.092 | 3 / 603                   |            0.319 |
+|     1 | C       | 1 / 16    | True  |      25.014488 | 6 / 8        | 7 / 16        |           0 |            0.090 | 0 / 602                   |            0.000 |
+|     2 | C       | 1 / 16    | True  |      24.999858 | 8 / 15       | 9 / 46        |           0 |            0.138 | 1 / 603                   |            0.009 |
+|     2 | B       | 0.5 / 16  | True  |      25.013846 | 9 / 49       | 9 / 28        |           0 |            0.140 | 16 / 603                  |            1.155 |
+|     2 | A       | 0.3 / 16  | True  |      25.014007 | 20 / 65      | 19 / 135      |           0 |            0.138 | 54 / 603                  |            4.675 |
+|     2 | Control | 0.3 / 8   | False |      24.980192 | 30 / 91      | 32 / 168      |           2 |            0.140 | 56 / 604                  |            5.386 |
+|     3 | A       | 0.3 / 16  | True  |      25.013810 | 7 / 26       | 8 / 9         |           0 |            0.114 | 21 / 603                  |            1.862 |
+|     3 | Control | 0.3 / 8   | True  |      25.014054 | 7 / 38       | 9 / 72        |           0 |            0.122 | 29 / 602                  |            1.790 |
+|     3 | C       | 1 / 16    | True  |      25.013478 | 7 / 10       | 8 / 12        |           0 |            0.124 | 0 / 602                   |            0.000 |
+|     3 | B       | 0.5 / 16  | True  |      25.013744 | 7 / 10       | 8 / 13        |           0 |            0.111 | 4 / 602                   |            0.367 |
+
+| Configuration | Passing timed repetitions | Successful RPS min / median / max | Read P99 min / median / max ms | Write P99 min / median / max ms |
+| ------------- | ------------------------: | --------------------------------- | ------------------------------ | ------------------------------- |
+| Control       |                       2/3 | 24.980192 / 25.014054 / 25.014775 | 18 / 38 / 91                   | 61 / 72 / 168                   |
+| A             |                       3/3 | 25.012624 / 25.013810 / 25.014007 | 26 / 45 / 65                   | 9 / 17 / 135                    |
+| B             |                       3/3 | 25.013744 / 25.013846 / 25.014636 | 10 / 11 / 49                   | 13 / 22 / 28                    |
+| C             |                       3/3 | 24.999858 / 25.013478 / 25.014488 | 8 / 10 / 15                    | 12 / 16 / 46                    |
+
+Within block 1, changing control to A retained zero drops while read P99 increased from 18 to 45 ms and write P99 fell from 61 to 17 ms. Within block 2, A had zero drops compared with two for the control, and read/write P99 fell from 91/168 to 65/135 ms. Within block 3, both passed and A reduced read/write P99 from 38/72 to 26/9 ms. Extra VUs were useful in the block with the observed delivery failure, but the latency response was not uniform across all pairs.
+
+Comparing A with B at the same 16 VUs, read P99 fell from 45 to 11 ms, 65 to 49 ms, and 26 to 10 ms in blocks 1, 2 and 3. Backend throttled periods fell from 21 to 3, 54 to 16, and 21 to 4. Write P99 moved from 17 to 22 ms, 135 to 28 ms and 9 to 13 ms. At C, throttling was zero in two blocks and one period in block 2. These are paired associations under the approved order schedule, with only three runner blocks.
+
+### VU occupancy, dropped arrivals and request stalls
+
+| Block | Configuration | k6 VU gauge sampled min–max | Verified VU cap | Peak reconstructed HTTP in flight | Requests at least 100 ms | Those overlapping a throttle sample interval |
+| ----: | ------------- | --------------------------- | --------------: | --------------------------------: | -----------------------: | -------------------------------------------: |
+|     1 | Control       | 0–1                         |               8 |                                 4 |                        2 |                                            2 |
+|     1 | A             | 0–1                         |              16 |                                 4 |                        2 |                                            2 |
+|     1 | B             | 0–1                         |              16 |                                 2 |                        0 |                                            0 |
+|     1 | C             | 0–0                         |              16 |                                 2 |                        0 |                                            0 |
+|     2 | C             | 0–0                         |              16 |                                 2 |                        0 |                                            0 |
+|     2 | B             | 0–1                         |              16 |                                 2 |                        0 |                                            0 |
+|     2 | A             | 0–1                         |              16 |                                 6 |                        9 |                                            9 |
+|     2 | Control       | 0–2                         |               8 |                                 8 |                       13 |                                           13 |
+|     3 | A             | 0–1                         |              16 |                                 3 |                        1 |                                            1 |
+|     3 | Control       | 0–2                         |               8 |                                 4 |                        2 |                                            2 |
+|     3 | C             | 0–0                         |              16 |                                 2 |                        0 |                                            0 |
+|     3 | B             | 0–0                         |              16 |                                 2 |                        0 |                                            0 |
+
+k6 VU gauges were emitted about once per second and missed short occupancy peaks. I reconstructed HTTP occupancy from recorded request end timestamps and wall durations. It estimates request concurrency and excludes other JavaScript work, and millisecond rounding limits timing precision. The preserved metrics also include VU cap gauges, timestamped drop counters and HTTP duration, wait, blocked, connect and TLS distributions.
+
+In block 2 control, k6 dropped arrivals at `2026-12-15T12:53:36.174470130Z` and `2026-12-15T12:53:36.254917677Z`. Eight reconstructed requests were in flight at each instant, matching the verified eight-VU cap. Nearby backend samples recorded consecutive throttled periods. Between 12:53:36.169 and 12:53:36.269 UTC, throttled time increased by 368,897 microseconds. The concurrent requests included several 161–428 ms responses. The sample at 12:53:36.169 had one runnable host task, zero blocked tasks and CPU PSI some avg10 of 8.93%. Cumulative cgroup throttled time can aggregate across CPU runqueues and should not be read as a single wall-clock pause.
+
+The block 2 control warm-up also dropped five iterations, delivered 370 of 375 nominal requests, and recorded read/write P99 of 353/471 ms. That completed performance failure was preserved. The preplanned timed measurement followed, without any parameter adjustment or retry. All other warm-ups passed.
+
+Across the 0.3 CPU configurations, all 29 requests lasting at least 100 ms overlapped a roughly 100 ms interval in which backend throttling increased. B and C had no requests of at least 100 ms. Interval overlap is coarser than request tracing and does not prove that throttling caused each delay. The observations support an association among quota throttling, longer request occupancy and the observed VU-cap delivery failure. They do not establish a sole application root cause or rule out scheduling and order effects.
+
+### Host scheduling and dependency observations
+
+| Block | Config  | Mean host busy | Peak runnable tasks | Peak CPU PSI some avg10 | Mean steal time |
+| ----: | ------- | -------------: | ------------------: | ----------------------: | --------------: |
+|     1 | Control |          7.00% |                   9 |                   7.85% |           0.00% |
+|     1 | A       |          6.95% |                  13 |                   8.89% |           0.00% |
+|     1 | B       |          6.61% |                  12 |                   8.61% |           0.00% |
+|     1 | C       |          6.49% |                   8 |                   7.64% |           0.00% |
+|     2 | C       |         10.13% |                   9 |                   9.60% |           0.00% |
+|     2 | B       |         10.15% |                  10 |                  13.63% |           0.00% |
+|     2 | A       |         10.19% |                  14 |                  16.85% |           0.00% |
+|     2 | Control |         10.33% |                  11 |                  14.64% |           0.00% |
+|     3 | A       |          7.70% |                  10 |                  24.05% |           0.00% |
+|     3 | Control |          8.06% |                  12 |                  10.08% |           0.00% |
+|     3 | C       |          8.20% |                   9 |                   8.72% |           0.00% |
+|     3 | B       |          7.56% |                  12 |                   8.21% |           0.00% |
+
+Host busy time uses differences in the aggregate /proc/stat counters between boundary snapshots, excluding idle and iowait from busy time. The high-frequency samples retain per-CPU counters, runnable and blocked tasks, context switches, and CPU, memory and I/O PSI. Block 2 used an EPYC 7763 and consumed about 0.14 backend CPUs, compared with roughly 0.09–0.12 CPUs in the other blocks. The four configurations share a runner within each block, but runner model and transient scheduler differences remain factors across blocks. Average host CPU and zero sampled steal time do not exclude short scheduling stalls.
+
+Within timed windows, PostgreSQL had at most five sampled connections and only Client wait samples. The Redis evalsha P99 values observed in those windows were about 53–64 microseconds. These Redis histograms are cumulative server-side command statistics, not per-request network latency measurements. Sampled k6 CPU peaks were at most 3.33% of one CPU. The available dependency and host evidence does not show sustained host or database saturation at this offered rate.
+
+All three jobs passed resource preflight, preserved their configured limits and verified cleanup. Their boundary and sample data show no resource safety stop. Selected JSON, CSV and Markdown evidence has been retained beyond the seven-day artifacts. The large request, metric and scheduler JSON files are stored as deterministic gzip files. The manifest records the original SHA-256 hashes and retained paths.
+
+### Sizing conclusion and next validation
+
+The lowest tested backend CPU allocation that passed all three timed repetitions and warm-ups was 0.3 CPU with 16 k6 VUs, configuration A. The 0.3 CPU / 8-VU control passed only two of three timed repetitions. B and C also passed all repetitions and showed substantially less backend throttling. This conclusion applies to the diagnostic read-heavy 25 RPS workload with 384 MiB backend memory and the recorded runners. It does not establish a production resource minimum or higher-rate capacity. The original failed stress result, the first failed diagnostic preparation attempt and all soak evidence remain preserved.
+
+I recommend a separately approved 25 RPS validation comparing A (0.3 CPU / 16 VUs) with B (0.5 CPU / 16 VUs) across read-heavy, write-heavy and mixed workloads. Three repetitions per configuration and mix would give 18 timed measurements, with paired comparisons on each runner, the same instrumentation, fresh fixtures and unchanged zero-drop and safety gates. A would validate the lowest passing CPU allocation across more workloads; B would quantify the latency and throttling headroom from its higher quota. Higher stress plateaus would need their own approval after that validation. No additional stress, soak or Kubernetes run was launched.
 
 ## Historical GitHub Actions
 

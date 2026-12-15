@@ -1,0 +1,23 @@
+{
+  "block": 1,
+  "order": ["control", "A", "B", "C"],
+  "backend_image": "sha256:b11a4bec04611c7ed5157a96ff37048c98fe098614cd242679a5b4953f402da2",
+  "configs": {
+    "control": {
+      "cpu": 0.3,
+      "vus": 8
+    },
+    "A": {
+      "cpu": 0.3,
+      "vus": 16
+    },
+    "B": {
+      "cpu": 0.5,
+      "vus": 16
+    },
+    "C": {
+      "cpu": 1.0,
+      "vus": 16
+    }
+  }
+}

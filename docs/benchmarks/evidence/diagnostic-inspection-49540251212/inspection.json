@@ -1,0 +1,122 @@
+{
+  "image_id": "sha256:9ea12698143c8ac6fbbfc578df4977c136d5baffd434305d080555b1b2cf6c06",
+  "image_digest": "grafana/k6@sha256:65c920dc067d5e2e00befbf982af6ad6ad0117034e8b1c65817c7975c52d4669",
+  "platform": "linux/amd64",
+  "source_sha": "a6cd79bc8da5f76af1915cccf161b34cddf19e82",
+  "successful_inspections": 8,
+  "http_iterations_executed": 0,
+  "cases": [
+    {
+      "configuration": "control",
+      "measured_seconds": 15,
+      "scenario": {
+        "executor": "constant-arrival-rate",
+        "rate": 25,
+        "timeUnit": "1s",
+        "duration": "15s",
+        "preAllocatedVUs": 8,
+        "maxVUs": 8,
+        "gracefulStop": "3s"
+      },
+      "inspection_only": true
+    },
+    {
+      "configuration": "control",
+      "measured_seconds": 60,
+      "scenario": {
+        "executor": "constant-arrival-rate",
+        "rate": 25,
+        "timeUnit": "1s",
+        "duration": "1m0s",
+        "preAllocatedVUs": 8,
+        "maxVUs": 8,
+        "gracefulStop": "3s"
+      },
+      "inspection_only": true
+    },
+    {
+      "configuration": "A",
+      "measured_seconds": 15,
+      "scenario": {
+        "executor": "constant-arrival-rate",
+        "rate": 25,
+        "timeUnit": "1s",
+        "duration": "15s",
+        "preAllocatedVUs": 16,
+        "maxVUs": 16,
+        "gracefulStop": "3s"
+      },
+      "inspection_only": true
+    },
+    {
+      "configuration": "A",
+      "measured_seconds": 60,
+      "scenario": {
+        "executor": "constant-arrival-rate",
+        "rate": 25,
+        "timeUnit": "1s",
+        "duration": "1m0s",
+        "preAllocatedVUs": 16,
+        "maxVUs": 16,
+        "gracefulStop": "3s"
+      },
+      "inspection_only": true
+    },
+    {
+      "configuration": "B",
+      "measured_seconds": 15,
+      "scenario": {
+        "executor": "constant-arrival-rate",
+        "rate": 25,
+        "timeUnit": "1s",
+        "duration": "15s",
+        "preAllocatedVUs": 16,
+        "maxVUs": 16,
+        "gracefulStop": "3s"
+      },
+      "inspection_only": true
+    },
+    {
+      "configuration": "B",
+      "measured_seconds": 60,
+      "scenario": {
+        "executor": "constant-arrival-rate",
+        "rate": 25,
+        "timeUnit": "1s",
+        "duration": "1m0s",
+        "preAllocatedVUs": 16,
+        "maxVUs": 16,
+        "gracefulStop": "3s"
+      },
+      "inspection_only": true
+    },
+    {
+      "configuration": "C",
+      "measured_seconds": 15,
+      "scenario": {
+        "executor": "constant-arrival-rate",
+        "rate": 25,
+        "timeUnit": "1s",
+        "duration": "15s",
+        "preAllocatedVUs": 16,
+        "maxVUs": 16,
+        "gracefulStop": "3s"
+      },
+      "inspection_only": true
+    },
+    {
+      "configuration": "C",
+      "measured_seconds": 60,
+      "scenario": {
+        "executor": "constant-arrival-rate",
+        "rate": 25,
+        "timeUnit": "1s",
+        "duration": "1m0s",
+        "preAllocatedVUs": 16,
+        "maxVUs": 16,
+        "gracefulStop": "3s"
+      },
+      "inspection_only": true
+    }
+  ]
+}
