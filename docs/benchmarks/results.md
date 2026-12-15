@@ -766,6 +766,47 @@ A zero failure count means the sampled probes observed no disruption. The sampli
 The safety monitor recorded 344 samples. Minimum available memory 13,181 MiB, minimum free disk 79.32 GiB, maximum swap 0 MiB, and peak sampled host CPU 77.24%. Safety stop none recorded.
 Cluster and image cleanup verified. Run-owned node volumes remaining 0. The retained events contain resource names, reasons and timestamps with free-text messages omitted. No kubeconfig or private logs are in the artifact.
 
+## Hosted container resource benchmark
+
+I completed one container benchmark launch with job outcome **success**. Each service used the existing 30-second idle period, 15-second warm-up and 60-second measurement. Backend requests used the deterministic 1,200-account and 120,000-transaction fixture. Frontend requests fetched the built JavaScript asset. Agent requests used the synthetic healthy incident with simulation data, mocked LLM dependencies and write actions disabled.
+
+[Workflow run](https://github.com/shashwat0912/FIN-AI/actions/runs/49608082417). [Sanitized artifact](https://github.com/shashwat0912/FIN-AI/actions/runs/49608082417/artifacts/16913118913). [Preserved evidence](evidence/linux-containers-49608082417/).
+
+The standard Ubuntu 24.04 Linux x86-64 runner reported AMD EPYC 7763 64-Core Processor, 4 logical CPUs, 15.61 GiB RAM and 84.80 GiB initial free disk. Runner image ubuntu24 20261129.29.1, Docker 28.0.4, Compose 2.38.2, Python 3.12.3. Source commit `82b724a20bb159b55d55e4e4213081dd63709d26`. Image preparation preceded measurement.
+
+| Service  | Image size MiB | Compressed layers MiB                    | Image ID                                                                  | Runtime                      |
+| -------- | -------------: | ---------------------------------------- | ------------------------------------------------------------------------- | ---------------------------- |
+| backend  |         790.26 | compressed layer descriptors unavailable | `sha256:fc4898dd9eca9af7233559743a3cc3a196e22936ddb274fe9cf6239050940c67` | v22.24.0                     |
+| frontend |          67.81 | compressed layer descriptors unavailable | `sha256:4ce90ef740f113999388a3ffd2ed041638fef0ec834437842a69358db9ce1c3e` | nginx version: nginx/1.31.11 |
+| agent    |         321.28 | compressed layer descriptors unavailable | `sha256:a2619d615605d8604bbfd1de74deefbab7150ce541c007ecd8fb9f7a983c9601` | Python 3.12.13               |
+
+Image size uses Docker inspect. Compressed layers are summed only when the saved OCI descriptors identify gzip or zstd layers. Docker archives with uncompressed layer descriptors leave that value unavailable.
+
+| Service / rep | CPU / memory limit | Startup command / engine to readiness ms | Idle CPU % / memory MiB | Loaded CPU % / memory MiB | Actual successful RPS | Errors / drops | CPU µs per success | Throttled periods / µs | Peak cgroup MiB |
+| ------------- | ------------------ | ---------------------------------------- | ----------------------- | ------------------------- | --------------------: | -------------- | -----------------: | ---------------------- | --------------: |
+| backend 1     | 0.3 / 384 MiB      | 3364 / 3243                              | 0.00 / 38.78            | 9.51 / 48.60              |             15.015367 | 0 / 0          |             7195.2 | 34 / 2461740           |           59.28 |
+| backend 2     | 0.3 / 384 MiB      | 3336 / 3198                              | 0.00 / 39.24            | 9.59 / 48.76              |             15.015259 | 0 / 0          |             6971.5 | 34 / 2602977           |           59.42 |
+| backend 3     | 0.3 / 384 MiB      | 3076 / 2946                              | 0.00 / 38.07            | 9.48 / 48.22              |             15.015414 | 0 / 0          |             7183.7 | 36 / 4825802           |           59.01 |
+| frontend 1    | 0.15 / 128 MiB     | 641 / 532                                | 0.00 / 4.78             | 0.79 / 5.33               |             20.015204 | 0 / 0          |              490.1 | 5 / 364663             |            9.77 |
+| frontend 2    | 0.15 / 128 MiB     | 633 / 527                                | 0.00 / 4.72             | 0.77 / 5.38               |             20.015219 | 0 / 0          |              484.2 | 5 / 291021             |            9.86 |
+| frontend 3    | 0.15 / 128 MiB     | 660 / 535                                | 0.00 / 4.73             | 0.82 / 5.34               |             19.999647 | 0 / 0          |              485.6 | 5 / 312713             |            9.61 |
+| agent 1       | 0.5 / 512 MiB      | 5679 / 5567                              | 0.12 / 93.98            | 10.42 / 106.20            |              1.999964 | 0 / 0          |            60840.5 | 32 / 2066189           |          119.75 |
+| agent 2       | 0.5 / 512 MiB      | 5465 / 5360                              | 0.12 / 93.83            | 10.27 / 106.30            |              2.013316 | 0 / 0          |            59709.8 | 97 / 3354132           |          119.31 |
+| agent 3       | 0.5 / 512 MiB      | 5680 / 5573                              | 0.12 / 93.83            | 10.16 / 105.50            |              2.014928 | 0 / 0          |            59204.4 | 79 / 1541753           |          119.31 |
+
+CPU percentages are Docker stats samples, with one CPU equal to 100%. The table reports median idle and loaded samples. CPU time per success uses the measured service cgroup usage delta and excludes its dependencies. The cgroup snapshot interval includes measurement transport and persistence verification. Peak cgroup memory covers container lifetime, including warm-up. Startup includes the Compose start command and the first successful application probe. The frontend also needs a running backend to resolve its shipped upstream configuration.
+
+| Service  | Startup ms min / median / max | Idle memory MiB       | Loaded memory MiB        | Actual successful RPS             | CPU µs per success          |
+| -------- | ----------------------------- | --------------------- | ------------------------ | --------------------------------- | --------------------------- |
+| backend  | 2946 / 3198 / 3243            | 38.07 / 38.78 / 39.24 | 48.22 / 48.60 / 48.76    | 15.015259 / 15.015367 / 15.015414 | 6971.5 / 7183.7 / 7195.2    |
+| frontend | 527 / 532 / 535               | 4.72 / 4.73 / 4.78    | 5.33 / 5.34 / 5.38       | 19.999647 / 20.015204 / 20.015219 | 484.2 / 485.6 / 490.1       |
+| agent    | 5360 / 5567 / 5573            | 93.83 / 93.83 / 93.98 | 105.50 / 106.20 / 106.30 | 1.999964 / 2.013316 / 2.014928    | 59204.4 / 59709.8 / 60840.5 |
+
+I retained 9 complete measurements. Cleanup verified. Safety stop none recorded.
+Minimum available memory 13,908 MiB, minimum free disk 81.03 GiB, peak sampled host CPU 72.25%, and peak swap 0 MiB.
+
+The agent results cover mock investigation behavior, and the frontend workload covers a repeated static asset. The small fixed request rates and coarse resource samples leave higher-load sizing unmeasured. The evidence retains image identities, software versions, all result counts and container resource counters.
+
 ## Historical GitHub Actions
 
 | Workflow cohort       | Successful main pushes | Wall P50 | Wall P95 | Job queue evidence                             |

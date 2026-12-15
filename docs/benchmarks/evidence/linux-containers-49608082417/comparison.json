@@ -1,0 +1,113 @@
+{
+  "backend": {
+    "startup_ms": {
+      "median": 3198,
+      "min": 2946,
+      "max": 3243
+    },
+    "idle_cpu_percent": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "idle_memory_bytes": {
+      "median": 40663777.5,
+      "min": 39914045.5,
+      "max": 41140879.5
+    },
+    "loaded_cpu_percent": {
+      "median": 9.51,
+      "min": 9.48,
+      "max": 9.59
+    },
+    "loaded_memory_bytes": {
+      "median": 50960794,
+      "min": 50562335,
+      "max": 51128566
+    },
+    "successful_rps": {
+      "median": 15.015367277073743,
+      "min": 15.015259482094292,
+      "max": 15.015414236470855
+    },
+    "cpu_time_us_per_success": {
+      "median": 7183.673695893452,
+      "min": 6971.477247502775,
+      "max": 7195.239733629301
+    }
+  },
+  "frontend": {
+    "startup_ms": {
+      "median": 532,
+      "min": 527,
+      "max": 535
+    },
+    "idle_cpu_percent": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "idle_memory_bytes": {
+      "median": 4963959,
+      "min": 4952424.0,
+      "max": 5009048.0
+    },
+    "loaded_cpu_percent": {
+      "median": 0.79,
+      "min": 0.77,
+      "max": 0.82
+    },
+    "loaded_memory_bytes": {
+      "median": 5599396,
+      "min": 5591007,
+      "max": 5640290
+    },
+    "successful_rps": {
+      "median": 20.015204224412855,
+      "min": 19.999646661909168,
+      "max": 20.015219299108164
+    },
+    "cpu_time_us_per_success": {
+      "median": 485.55083333333334,
+      "min": 484.18151540383013,
+      "max": 490.06744379683596
+    }
+  },
+  "agent": {
+    "startup_ms": {
+      "median": 5567,
+      "min": 5360,
+      "max": 5573
+    },
+    "idle_cpu_percent": {
+      "median": 0.125,
+      "min": 0.12,
+      "max": 0.125
+    },
+    "idle_memory_bytes": {
+      "median": 98387886.0,
+      "min": 98387886.0,
+      "max": 98545172.0
+    },
+    "loaded_cpu_percent": {
+      "median": 10.27,
+      "min": 10.16,
+      "max": 10.42
+    },
+    "loaded_memory_bytes": {
+      "median": 111358771,
+      "min": 110624768,
+      "max": 111463629
+    },
+    "successful_rps": {
+      "median": 2.013316404751807,
+      "min": 1.999963832920707,
+      "max": 2.0149275388831827
+    },
+    "cpu_time_us_per_success": {
+      "median": 59709.776859504134,
+      "min": 59204.35537190083,
+      "max": 60840.50833333333
+    }
+  }
+}

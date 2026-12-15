@@ -1,0 +1,458 @@
+{
+  "run_id": 49608082417,
+  "source_sha": "82b724a20bb159b55d55e4e4213081dd63709d26",
+  "artifact_id": 16913118913,
+  "conclusion": "success",
+  "job": {
+    "completed_at": "2026-12-15T18:18:20Z",
+    "conclusion": "success",
+    "id": 152769494794,
+    "started_at": "2026-12-15T17:53:47Z",
+    "steps": [
+      {
+        "conclusion": "success",
+        "name": "Set up job"
+      },
+      {
+        "conclusion": "success",
+        "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+      },
+      {
+        "conclusion": "success",
+        "name": "Run isolated container cases"
+      },
+      {
+        "conclusion": "success",
+        "name": "Clean up resources owned by this run"
+      },
+      {
+        "conclusion": "success",
+        "name": "Prepare status report"
+      },
+      {
+        "conclusion": "success",
+        "name": "Validate and prepare sanitized evidence"
+      },
+      {
+        "conclusion": "success",
+        "name": "Upload container evidence"
+      },
+      {
+        "conclusion": "success",
+        "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+      },
+      {
+        "conclusion": "success",
+        "name": "Complete job"
+      }
+    ]
+  },
+  "files": [
+    {
+      "source": "agent-1/effective.json",
+      "retained": "agent-1/effective.json",
+      "bytes": 185,
+      "sha256": "e404909e935e47739d402fd8bd52b20fafb99fc87338e75cbdf58f6361628c89",
+      "gzip": false
+    },
+    {
+      "source": "agent-1/load/result.json",
+      "retained": "agent-1/load/result.json",
+      "bytes": 1234,
+      "sha256": "dd466cc4b4cd5fdaf2e53ae83e5819b7591be5707a6ca229597fb3d625832c1b",
+      "gzip": false
+    },
+    {
+      "source": "agent-1/resources.json",
+      "retained": "agent-1/resources.json.gz",
+      "bytes": 3380,
+      "sha256": "80290a7bde0f15700f3296b1b9bb8bd7bac7ab208313605ed2eb1aa21ff61cb9",
+      "gzip": true
+    },
+    {
+      "source": "agent-1/version.json",
+      "retained": "agent-1/version.json",
+      "bytes": 34,
+      "sha256": "7a42c4079b62b18eccc7cfbbf2a656c5dd6df2fe86a54ab988b1da84e69326f8",
+      "gzip": false
+    },
+    {
+      "source": "agent-1/warmup/result.json",
+      "retained": "agent-1/warmup/result.json",
+      "bytes": 1264,
+      "sha256": "81c693bf7e286a25bafc648c5097c4ff21948568a9e3c21498ee62c3c66b2a79",
+      "gzip": false
+    },
+    {
+      "source": "agent-2/effective.json",
+      "retained": "agent-2/effective.json",
+      "bytes": 185,
+      "sha256": "e404909e935e47739d402fd8bd52b20fafb99fc87338e75cbdf58f6361628c89",
+      "gzip": false
+    },
+    {
+      "source": "agent-2/load/result.json",
+      "retained": "agent-2/load/result.json",
+      "bytes": 1279,
+      "sha256": "6907af5b499da9ae656d1493cd7b2e6142e2a3b1e0923804cf402c6e37865401",
+      "gzip": false
+    },
+    {
+      "source": "agent-2/resources.json",
+      "retained": "agent-2/resources.json.gz",
+      "bytes": 3424,
+      "sha256": "c8596a1e828c1e5db33a6097189a6f585a850bc140bb0a1ab72a0ffd2818943f",
+      "gzip": true
+    },
+    {
+      "source": "agent-2/version.json",
+      "retained": "agent-2/version.json",
+      "bytes": 34,
+      "sha256": "7a42c4079b62b18eccc7cfbbf2a656c5dd6df2fe86a54ab988b1da84e69326f8",
+      "gzip": false
+    },
+    {
+      "source": "agent-2/warmup/result.json",
+      "retained": "agent-2/warmup/result.json",
+      "bytes": 1266,
+      "sha256": "a3dda7631758c6133f78e1e1a0e9eefb65d6e9d0e10497fee03fdcc3c66defe5",
+      "gzip": false
+    },
+    {
+      "source": "agent-3/effective.json",
+      "retained": "agent-3/effective.json",
+      "bytes": 185,
+      "sha256": "e404909e935e47739d402fd8bd52b20fafb99fc87338e75cbdf58f6361628c89",
+      "gzip": false
+    },
+    {
+      "source": "agent-3/load/result.json",
+      "retained": "agent-3/load/result.json",
+      "bytes": 1279,
+      "sha256": "08df3aaf7d03024103ec7006b811870b436c3444978913d76caec8f0e65f56fe",
+      "gzip": false
+    },
+    {
+      "source": "agent-3/resources.json",
+      "retained": "agent-3/resources.json.gz",
+      "bytes": 3422,
+      "sha256": "a245ca2fdb569698a32cd9daf6304116a39ded63c286e031e4bc64ce3c2765ca",
+      "gzip": true
+    },
+    {
+      "source": "agent-3/version.json",
+      "retained": "agent-3/version.json",
+      "bytes": 34,
+      "sha256": "7a42c4079b62b18eccc7cfbbf2a656c5dd6df2fe86a54ab988b1da84e69326f8",
+      "gzip": false
+    },
+    {
+      "source": "agent-3/warmup/result.json",
+      "retained": "agent-3/warmup/result.json",
+      "bytes": 1226,
+      "sha256": "08f5b543c4e46eba4cce83a7fca122a4f3b5aa500ab7512cc984da5e5518b146",
+      "gzip": false
+    },
+    {
+      "source": "agent-image.json",
+      "retained": "agent-image.json",
+      "bytes": 284,
+      "sha256": "47d575be8e0b131b3756bdd9306b49075e2e80d1357eaa60d5a0700a577ae3a1",
+      "gzip": false
+    },
+    {
+      "source": "backend-1/correctness.json",
+      "retained": "backend-1/correctness.json",
+      "bytes": 260,
+      "sha256": "ebf8225a27c82c879453c117d26ccc2182efabafa2f3a003ee1b59351d262a62",
+      "gzip": false
+    },
+    {
+      "source": "backend-1/effective.json",
+      "retained": "backend-1/effective.json",
+      "bytes": 185,
+      "sha256": "bd9cef6ea31bb404ef83912c890c00520f8cb1ff0c33cd96ee330a0ec6eb38c7",
+      "gzip": false
+    },
+    {
+      "source": "backend-1/load/result.json",
+      "retained": "backend-1/load/result.json",
+      "bytes": 1804,
+      "sha256": "3d4957889d209a06f9d642b4ee48d629e7b8cf04f44d55325370b9799b9b6ebf",
+      "gzip": false
+    },
+    {
+      "source": "backend-1/quota-checks.json",
+      "retained": "backend-1/quota-checks.json",
+      "bytes": 171,
+      "sha256": "2ad305bf071b93a1a58c64876517f843facf64f19a9e78c5ef9f65114abce75d",
+      "gzip": false
+    },
+    {
+      "source": "backend-1/resources.json",
+      "retained": "backend-1/resources.json.gz",
+      "bytes": 4000,
+      "sha256": "e88389464e89f042702bd747860a57e3519249acc9acf851464da2be66da21f1",
+      "gzip": true
+    },
+    {
+      "source": "backend-1/version.json",
+      "retained": "backend-1/version.json",
+      "bytes": 28,
+      "sha256": "0caf54e417b83dc83a435bac04ce281024a405812b2fc83bb95d368d5ae9d22e",
+      "gzip": false
+    },
+    {
+      "source": "backend-1/warmup/result.json",
+      "retained": "backend-1/warmup/result.json",
+      "bytes": 1801,
+      "sha256": "e6622f711e320a86b63a06762737f3e266f46130873ddb29a78666b393929e7a",
+      "gzip": false
+    },
+    {
+      "source": "backend-2/correctness.json",
+      "retained": "backend-2/correctness.json",
+      "bytes": 260,
+      "sha256": "ebf8225a27c82c879453c117d26ccc2182efabafa2f3a003ee1b59351d262a62",
+      "gzip": false
+    },
+    {
+      "source": "backend-2/effective.json",
+      "retained": "backend-2/effective.json",
+      "bytes": 185,
+      "sha256": "bd9cef6ea31bb404ef83912c890c00520f8cb1ff0c33cd96ee330a0ec6eb38c7",
+      "gzip": false
+    },
+    {
+      "source": "backend-2/load/result.json",
+      "retained": "backend-2/load/result.json",
+      "bytes": 1804,
+      "sha256": "37e4c4a3cdb61a868d7503462b867805b59a364a29991c2354131d2c3b4ac459",
+      "gzip": false
+    },
+    {
+      "source": "backend-2/quota-checks.json",
+      "retained": "backend-2/quota-checks.json",
+      "bytes": 171,
+      "sha256": "2ad305bf071b93a1a58c64876517f843facf64f19a9e78c5ef9f65114abce75d",
+      "gzip": false
+    },
+    {
+      "source": "backend-2/resources.json",
+      "retained": "backend-2/resources.json.gz",
+      "bytes": 4000,
+      "sha256": "2228393c47f418ef2832857725c3cbc5bc758d4fcef3d5d68bc52c4ce77dd234",
+      "gzip": true
+    },
+    {
+      "source": "backend-2/version.json",
+      "retained": "backend-2/version.json",
+      "bytes": 28,
+      "sha256": "0caf54e417b83dc83a435bac04ce281024a405812b2fc83bb95d368d5ae9d22e",
+      "gzip": false
+    },
+    {
+      "source": "backend-2/warmup/result.json",
+      "retained": "backend-2/warmup/result.json",
+      "bytes": 1806,
+      "sha256": "36a3c94fa20efb3c62a27a452f3d361afbe2bc3ba3c88f95fbf432f034e63c95",
+      "gzip": false
+    },
+    {
+      "source": "backend-3/correctness.json",
+      "retained": "backend-3/correctness.json",
+      "bytes": 260,
+      "sha256": "ebf8225a27c82c879453c117d26ccc2182efabafa2f3a003ee1b59351d262a62",
+      "gzip": false
+    },
+    {
+      "source": "backend-3/effective.json",
+      "retained": "backend-3/effective.json",
+      "bytes": 185,
+      "sha256": "bd9cef6ea31bb404ef83912c890c00520f8cb1ff0c33cd96ee330a0ec6eb38c7",
+      "gzip": false
+    },
+    {
+      "source": "backend-3/load/result.json",
+      "retained": "backend-3/load/result.json",
+      "bytes": 1806,
+      "sha256": "a42721bf14e940c460ce0827bc2cd839c0ea6664c326fad119b5a4e9ef92cd40",
+      "gzip": false
+    },
+    {
+      "source": "backend-3/quota-checks.json",
+      "retained": "backend-3/quota-checks.json",
+      "bytes": 171,
+      "sha256": "2ad305bf071b93a1a58c64876517f843facf64f19a9e78c5ef9f65114abce75d",
+      "gzip": false
+    },
+    {
+      "source": "backend-3/resources.json",
+      "retained": "backend-3/resources.json.gz",
+      "bytes": 4004,
+      "sha256": "e81a365e93466c5374f4b81629db229b31176280a9d216b94157e5f21319354a",
+      "gzip": true
+    },
+    {
+      "source": "backend-3/version.json",
+      "retained": "backend-3/version.json",
+      "bytes": 28,
+      "sha256": "0caf54e417b83dc83a435bac04ce281024a405812b2fc83bb95d368d5ae9d22e",
+      "gzip": false
+    },
+    {
+      "source": "backend-3/warmup/result.json",
+      "retained": "backend-3/warmup/result.json",
+      "bytes": 1756,
+      "sha256": "092aa177ab146300ed2445c92d3b8ea2f1c896aaab51077d0f56311ff5309e0a",
+      "gzip": false
+    },
+    {
+      "source": "backend-image.json",
+      "retained": "backend-image.json",
+      "bytes": 284,
+      "sha256": "5d869cc71728f0198106e27a2e8c134c9712cb2690d516545c9083e281839461",
+      "gzip": false
+    },
+    {
+      "source": "comparison.json",
+      "retained": "comparison.json",
+      "bytes": 2332,
+      "sha256": "3b85ea6d9f077ace4bbcfa8b8162284557a2e60356d6cbb5c9fd6e60d5c8e99e",
+      "gzip": false
+    },
+    {
+      "source": "environment.json",
+      "retained": "environment.json",
+      "bytes": 2997,
+      "sha256": "c3725df26a4babbcbd8bf2547af218d5987e8575cc120b25bbe69640e6ad3e46",
+      "gzip": false
+    },
+    {
+      "source": "frontend-1/effective.json",
+      "retained": "frontend-1/effective.json",
+      "bytes": 185,
+      "sha256": "9a437b0459ee7e2188ce608005e4739a09e2b480d8b2ea2c487bbd808014f660",
+      "gzip": false
+    },
+    {
+      "source": "frontend-1/load/result.json",
+      "retained": "frontend-1/load/result.json",
+      "bytes": 1287,
+      "sha256": "7aed198f708aad8910b03ad787a85b40b87f8b9d302bfc200c7eac8840d8e55d",
+      "gzip": false
+    },
+    {
+      "source": "frontend-1/resources.json",
+      "retained": "frontend-1/resources.json.gz",
+      "bytes": 3406,
+      "sha256": "769c62a79a99d9fc792038ec45056416076916daa47ce7e458fa4718f5a182f4",
+      "gzip": true
+    },
+    {
+      "source": "frontend-1/version.json",
+      "retained": "frontend-1/version.json",
+      "bytes": 48,
+      "sha256": "5114b75c403141ad4a13713843ae7d6abab4216e6861f14a35c2c646140a094a",
+      "gzip": false
+    },
+    {
+      "source": "frontend-1/warmup/result.json",
+      "retained": "frontend-1/warmup/result.json",
+      "bytes": 1235,
+      "sha256": "9d4516286afc8e5993dc6a1457fa7960628e6cc2c9774be91753f64814021a88",
+      "gzip": false
+    },
+    {
+      "source": "frontend-2/effective.json",
+      "retained": "frontend-2/effective.json",
+      "bytes": 185,
+      "sha256": "9a437b0459ee7e2188ce608005e4739a09e2b480d8b2ea2c487bbd808014f660",
+      "gzip": false
+    },
+    {
+      "source": "frontend-2/load/result.json",
+      "retained": "frontend-2/load/result.json",
+      "bytes": 1294,
+      "sha256": "03a0461c9beec2a55a0ddb6e8c6b560ad7e0c4c51c6d79f27e5aaef400627de6",
+      "gzip": false
+    },
+    {
+      "source": "frontend-2/resources.json",
+      "retained": "frontend-2/resources.json.gz",
+      "bytes": 3414,
+      "sha256": "547d4a505f2485f735c2214d0105c35882ef75d0c6167ce3b70e815b6bf3f38f",
+      "gzip": true
+    },
+    {
+      "source": "frontend-2/version.json",
+      "retained": "frontend-2/version.json",
+      "bytes": 48,
+      "sha256": "5114b75c403141ad4a13713843ae7d6abab4216e6861f14a35c2c646140a094a",
+      "gzip": false
+    },
+    {
+      "source": "frontend-2/warmup/result.json",
+      "retained": "frontend-2/warmup/result.json",
+      "bytes": 1282,
+      "sha256": "deff516986d763cb2fb6ac6a7411225026aa0dacf8f5a3a5d2608b91dae080f9",
+      "gzip": false
+    },
+    {
+      "source": "frontend-3/effective.json",
+      "retained": "frontend-3/effective.json",
+      "bytes": 185,
+      "sha256": "9a437b0459ee7e2188ce608005e4739a09e2b480d8b2ea2c487bbd808014f660",
+      "gzip": false
+    },
+    {
+      "source": "frontend-3/load/result.json",
+      "retained": "frontend-3/load/result.json",
+      "bytes": 1245,
+      "sha256": "4c336a6efd3fa1a1202263f50483d66e27d68c89467bfda83a45e2601bd3829e",
+      "gzip": false
+    },
+    {
+      "source": "frontend-3/resources.json",
+      "retained": "frontend-3/resources.json.gz",
+      "bytes": 3363,
+      "sha256": "bb82c960d9cc99799ae6f61df78a00daa7881440037ba98352178dbc6ad37cb1",
+      "gzip": true
+    },
+    {
+      "source": "frontend-3/version.json",
+      "retained": "frontend-3/version.json",
+      "bytes": 48,
+      "sha256": "5114b75c403141ad4a13713843ae7d6abab4216e6861f14a35c2c646140a094a",
+      "gzip": false
+    },
+    {
+      "source": "frontend-3/warmup/result.json",
+      "retained": "frontend-3/warmup/result.json",
+      "bytes": 1235,
+      "sha256": "48782331ceb4f3239b1bd32d2e84727e7b807dc0327714b6d1a72a48b012020d",
+      "gzip": false
+    },
+    {
+      "source": "frontend-image.json",
+      "retained": "frontend-image.json",
+      "bytes": 283,
+      "sha256": "3963cc02c70a33c20ef84accc49a65c696e120f1de87c3c655433b83fedd5a2e",
+      "gzip": false
+    },
+    {
+      "source": "preflight.json",
+      "retained": "preflight.json",
+      "bytes": 21986,
+      "sha256": "0ef27bc599311318ada031559ec070fadc1aa16fb8dfe22f377ceb1f9521b98c",
+      "gzip": false
+    },
+    {
+      "source": "resources.json",
+      "retained": "resources.json.gz",
+      "bytes": 383548,
+      "sha256": "d177e72525c995b4970551f256d302e5a656885d71d1a76ed20cbbe52829862e",
+      "gzip": true
+    }
+  ]
+}

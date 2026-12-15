@@ -1,0 +1,53 @@
+{
+  "mode": "agent",
+  "duration_seconds": 15,
+  "configured_vus": 8,
+  "configured_read_percent": 50,
+  "offered_rps": 2.0,
+  "scheduled_requests": 30,
+  "requests": 30,
+  "k6_http_requests": 30,
+  "successful_requests": 30,
+  "successes_by_operation": {
+    "mock": 30
+  },
+  "requests_per_second": 2.0,
+  "successful_requests_per_second": 2.0,
+  "dropped_iterations": 0,
+  "delivery_fraction": 1.0,
+  "unexpected_error_fraction": 0.0,
+  "http_status_counts": {
+    "200": 30
+  },
+  "outcomes": {
+    "successful": 30
+  },
+  "histograms": {
+    "agent:mock": {
+      "n": 30,
+      "p50_ms": 51,
+      "p95_ms": 233,
+      "p99_ms": 431
+    }
+  },
+  "latency_by_operation": {
+    "mock": {
+      "n": 30,
+      "p50_ms": 51,
+      "p95_ms": 233,
+      "p99_ms": 431
+    }
+  },
+  "request_counter_matches": true,
+  "passed": true,
+  "first_failure_signal": null,
+  "k6_elapsed_seconds": 15.000453056,
+  "process_wall_seconds": 15.23552596899981,
+  "observed_minus_scheduled": 0,
+  "actual_requests_per_second": 1.9999395943578093,
+  "actual_successful_requests_per_second": 1.9999395943578093,
+  "started_at": "2026-12-15T18:16:54.001+00:00",
+  "ended_at": "2026-12-15T18:17:09.251+00:00",
+  "k6_exit": 0,
+  "warmup": true
+}
