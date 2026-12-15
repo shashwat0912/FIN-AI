@@ -40,11 +40,11 @@ def save(path, value):
     path.write_text(json.dumps(value, indent=2, allow_nan=False) + '\n')
 
 
-def read(path, rejected, *, lines=False):
+def read(path, rejected, *, lines=False, max_bytes=MAX_BYTES):
     if not path.is_file() or path.is_symlink():
         return None
     try:
-        if path.stat().st_size > MAX_BYTES:
+        if path.stat().st_size > max_bytes:
             raise ValueError('size limit')
         raw = path.read_text()
         if lines:

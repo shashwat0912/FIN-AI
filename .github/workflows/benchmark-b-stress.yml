@@ -1,0 +1,53 @@
+name: FIN-AI configuration B progressive stress
+run-name: ${{ github.event.head_commit.message }}
+
+'on':
+  push:
+    branches: [perf/reproducible-benchmarks]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: >-
+    fin-ai-b-stress-${{ github.event.head_commit.message == 'chore(benchmarks): run Linux configuration B stress' && 'launch' || github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  stress_25:
+    name: Configuration B at 25 RPS
+    if: >-
+      github.repository == 'shashwat0912/FIN-AI' && github.actor == 'shashwat0912' &&
+      github.run_attempt == 1 && github.event.head_commit.message == 'chore(benchmarks): run Linux configuration B stress'
+    uses: ./.github/workflows/benchmark-diagnostic-job.yml
+    with:
+      block: 1
+      command: b-stress
+      rate: 25
+
+  stress_50:
+    name: Configuration B at 50 RPS
+    needs: stress_25
+    uses: ./.github/workflows/benchmark-diagnostic-job.yml
+    with:
+      block: 1
+      command: b-stress
+      rate: 50
+
+  stress_75:
+    name: Configuration B at 75 RPS
+    needs: stress_50
+    uses: ./.github/workflows/benchmark-diagnostic-job.yml
+    with:
+      block: 1
+      command: b-stress
+      rate: 75
+
+  stress_100:
+    name: Configuration B at 100 RPS
+    needs: stress_75
+    uses: ./.github/workflows/benchmark-diagnostic-job.yml
+    with:
+      block: 1
+      command: b-stress
+      rate: 100

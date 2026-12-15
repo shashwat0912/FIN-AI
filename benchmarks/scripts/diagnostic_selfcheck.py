@@ -180,3 +180,44 @@ with tempfile.TemporaryDirectory(dir=Path(tempfile.gettempdir()).resolve()) as d
     else:
         raise AssertionError('Sensitive A/B evidence was accepted')
 print('All six A/B cases export and sanitization rejects sensitive paired evidence before publication.')
+
+from diagnostic_artifact import STRESS_CONFIGS
+
+for rate in (25, 50, 75, 100):
+    calls = []
+    with tempfile.TemporaryDirectory(dir=Path(tempfile.gettempdir()).resolve()) as directory:
+        root = Path(directory)
+
+        def measure_stress(stack, fixture, target, stage, accounts, **kwargs):
+            target.mkdir()
+            assert stage.offered == rate and accounts == 1200 and stage.vus == 16
+            mix = target.parent.name[2:].rsplit('-', 1)[0]
+            assert stage.reads == diagnostic.MIXES[mix]
+            assert stage.offset == (0 if kwargs['warm'] else 15 * rate)
+            assert stage.seconds == (15 if kwargs['warm'] else 60)
+            calls.append(target.parent.name)
+            (target / 'requests.json').write_text('[]')
+            return {'passed': len(calls) != 2, 'requests': 0, 'outcomes': {}}
+
+        with patch.multiple(diagnostic, out=lambda *args: '[{"Id":"image"}]',
+                            run=lambda *args, **kwargs: None, start_api=lambda *args: None,
+                            backend_settings=lambda *args: {}, reseed=lambda *args: {},
+                            validate_api=lambda *args: None, validate_quotas=lambda *args: None,
+                            k6=measure_stress, telemetry=lambda *args: None):
+            try:
+                diagnostic.diagnostic_block(stack, None, root, '2026-12-14', 1, stress_rate=rate)
+            except RuntimeError as error:
+                assert str(error) == 'Configuration B plateau missed a verification threshold'
+            else:
+                raise AssertionError('Failed plateau did not stop escalation')
+        assert tuple(calls[1::2]) == STRESS_CONFIGS and len(calls) == 18
+        with patch.dict(os.environ, {'MEASURE_OUTCOME': 'failure'}):
+            export(root, root / 'failed')
+        with patch.dict(os.environ, {'MEASURE_OUTCOME': 'success'}):
+            try:
+                export(root, root / 'unexpected-success')
+            except ValueError:
+                assert not (root / 'unexpected-success').exists()
+            else:
+                raise AssertionError('Failed stage evidence allowed a successful plateau')
+print('Configuration B completes nine cases per plateau and preserves failures while blocking escalation.')

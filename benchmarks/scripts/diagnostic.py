@@ -80,7 +80,7 @@ class Observation:
         scenario = inspect_scenario(command, self.stack.guard)
         expected_duration = {15: '15s', 60: '1m0s'}[stage.seconds]
         if (scenario['preAllocatedVUs'] != self.vus or scenario['maxVUs'] != self.vus or
-                scenario['rate'] != 25 or scenario['executor'] != 'constant-arrival-rate' or
+                scenario['rate'] != stage.offered or stage.unit != 1 or scenario['executor'] != 'constant-arrival-rate' or
                 scenario['duration'] != expected_duration):
             raise RuntimeError('Effective k6 execution options did not match')
         create = ['docker', 'create', *command[2:]]
@@ -159,16 +159,27 @@ def telemetry(target, result):
     dump(target / 'metrics.json', points)
 
 
-def diagnostic_block(stack, fixture, dest, anchor, block, *, validation=False):
+def diagnostic_block(stack, fixture, dest, anchor, block, *, validation=False, stress_rate=None):
     from diagnostic_artifact import validate
     image = json.loads(out('docker', 'image', 'inspect', f"finai-bench/backend:{stack.name}"))[0]['Id']
-    order = VALIDATION_ORDERS[block] if validation else ORDERS[block]
+    if stress_rate is not None:
+        order = tuple(f'B-{mix}-{rep}' for rep in range(1, 4) for mix in MIXES)
+        experiment_type = 'b-stress'
+    elif validation:
+        order = VALIDATION_ORDERS[block]
+        experiment_type = 'ab-validation'
+    else:
+        order = ORDERS[block]
+        experiment_type = 'diagnostic'
+    rate = stress_rate if stress_rate is not None else 25
     configurations = {name: CONFIGS[name.split('-', 1)[0]] for name in order}
     dump(dest / 'experiment.json', {'block': block, 'order': order, 'backend_image': image,
-                                    'experiment_type': 'ab-validation' if validation else 'diagnostic',
+                                    'experiment_type': experiment_type, 'offered_rps': rate,
                                     'configs': {name: {'cpu': cpu, 'vus': vus}
                                                 for name, (cpu, vus) in configurations.items()}})
     results = []
+    plateau_passed = True
+
     def resources():
         sample = stack.hosted_resource_sample()
         redis = stack.invoke('exec', '-T', 'redis', 'redis-cli', '--raw', 'INFO',
@@ -180,7 +191,10 @@ def diagnostic_block(stack, fixture, dest, anchor, block, *, validation=False):
         stack.guard.extra = None
         stack.stop('backend')
         cpu, vus = configurations[name]
-        workload = name.split('-', 1)[1] if validation else 'read-heavy'
+        if stress_rate is not None:
+            workload, repetition = name.split('-', 1)[1].rsplit('-', 1)
+        else:
+            workload = name.split('-', 1)[1] if validation else 'read-heavy'
         stack.start('backend')
         container = stack.invoke('ps', '-q', 'backend').stdout.strip()
         run(['docker', 'update', '--cpus', str(cpu), container], guard=stack.guard)
@@ -197,11 +211,14 @@ def diagnostic_block(stack, fixture, dest, anchor, block, *, validation=False):
         for warm, seconds in ((True, 15), (False, 60)):
             target = config / ('warmup' if warm else 'timed')
             observer = Observation(stack, container, cpu, image, vus)
-            result = k6(stack, fixture, target, Stage(25, seconds, vus, MIXES[workload], offset=0 if warm else 375),
+            result = k6(stack, fixture, target, Stage(rate, seconds, vus, MIXES[workload], offset=0 if warm else rate * 15),
                         FULL_ACCOUNTS, warm=warm, hosted=True, diagnostic=observer)
-            if validation:
+            if validation or stress_rate is not None:
                 result.update(workload=workload, configuration=name.split('-', 1)[0])
+                if stress_rate is not None:
+                    result['repetition'] = int(repetition)
                 dump(target / 'result.json', result)
+            plateau_passed &= result['passed']
             telemetry(target, result)
             if result['outcomes'].get('response_correctness'):
                 raise RuntimeError('Diagnostic response correctness failed')
@@ -215,3 +232,5 @@ def diagnostic_block(stack, fixture, dest, anchor, block, *, validation=False):
         if stack.invoke('ps', '-q', 'backend').stdout.strip():
             raise RuntimeError('Diagnostic backend cleanup did not complete')
         stack.guard.check()
+    if stress_rate is not None and not plateau_passed:
+        raise RuntimeError('Configuration B plateau missed a verification threshold')

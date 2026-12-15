@@ -7,10 +7,12 @@ import os
 from pathlib import Path
 import sys
 
-from pilot_artifact import read, save
+from pilot_artifact import MAX_BYTES, read, save
 
 CONFIGS = ('control', 'A', 'B', 'C') + tuple(
     f'{config}-{mix}' for config in ('A', 'B') for mix in ('read-heavy', 'write-heavy', 'mixed'))
+STRESS_CONFIGS = tuple(f'B-{mix}-{rep}' for rep in range(1, 4)
+                       for mix in ('read-heavy', 'write-heavy', 'mixed'))
 STAGES = ('warmup', 'timed')
 COMMON = ('environment.json', 'preflight.json', 'experiment.json', 'results.json', 'resources.jsonl')
 CONFIG_FILES = ('dataset.json', 'correctness.json', 'quota-checks.json')
@@ -26,8 +28,8 @@ def validate(source):
     paths = list(COMMON)
     paths += list(CONFIG_FILES)
     paths += [f'{stage}/{name}' for stage in STAGES for name in STAGE_FILES]
-    paths += [f'{config}/{name}' for config in CONFIGS for name in CONFIG_FILES]
-    paths += [f'{config}/{stage}/{name}' for config in CONFIGS for stage in STAGES for name in STAGE_FILES]
+    paths += [f'{config}/{name}' for config in CONFIGS + STRESS_CONFIGS for name in CONFIG_FILES]
+    paths += [f'{config}/{stage}/{name}' for config in CONFIGS + STRESS_CONFIGS for stage in STAGES for name in STAGE_FILES]
     for relative in paths:
         path = source / relative
         if any(part.is_symlink() for part in (path, *path.parents)):
@@ -36,7 +38,10 @@ def validate(source):
             continue
         if not path.is_file():
             raise ValueError('Unexpected diagnostic file type')
-        value = read(path, rejected, lines=path.suffix == '.jsonl')
+        # The 100 RPS telemetry may contain 24,000 HTTP metric points.
+        extended = path.name == 'metrics.json' and (relative.split('/')[0] in STRESS_CONFIGS or source.name in STRESS_CONFIGS)
+        value = read(path, rejected, lines=path.suffix == '.jsonl',
+                     max_bytes=8 * 1024 * 1024 if extended else MAX_BYTES)
         if rejected or value is None:
             raise ValueError('Diagnostic sanitization failed')
         if path.name in ('metrics.json', 'requests.json', 'scheduler.jsonl') and not isinstance(value, list):
@@ -48,8 +53,13 @@ def validate(source):
 def export(source, target):
     selected = validate(source)
     stages = [selected[f'{name}/timed/result.json'] | {'configuration': name}
-              for name in CONFIGS if f'{name}/timed/result.json' in selected]
-    expected = 6 if selected.get('experiment.json', {}).get('experiment_type') == 'ab-validation' else 4
+              for name in CONFIGS + STRESS_CONFIGS if f'{name}/timed/result.json' in selected]
+    experiment_type = selected.get('experiment.json', {}).get('experiment_type')
+    expected = {'ab-validation': 6, 'b-stress': 9}.get(experiment_type, 4)
+    if os.environ.get('MEASURE_OUTCOME') == 'success' and experiment_type == 'b-stress':
+        if any(not selected.get(f'{case}/{phase}/result.json', {}).get('passed')
+               for case in STRESS_CONFIGS for phase in STAGES):
+            raise ValueError('Successful plateau requires all warm-up and timed stages to pass')
     if os.environ.get('MEASURE_OUTCOME') == 'success' and (
             len(stages) != expected or len(selected.get('results.json', [])) != expected):
         raise ValueError('Incomplete diagnostic block')
