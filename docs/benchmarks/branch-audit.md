@@ -13,3 +13,13 @@ I corrected stale references that described completed Kubernetes and stress work
 I retained benchmark implementation files, regression checks, evidence manifests and historical CI exports because they support the requested reproduction and review. Local scratch scripts and downloaded raw artifacts remain outside the tracked evidence set. Proposed image and CI optimizations remain recommendations.
 
 The proposed pull request title and description are in [proposed-pr.md](proposed-pr.md). I prepared the text for review without creating a pull request.
+
+## Fresh experiment and final review
+
+The approved fresh two-replica run completed initial installation and all twelve disruption measurements. I retained the failed first attempt. The current README, consolidated report and proposed PR description record zero observed failures during pod replacements and the brief interruption in the third healthy rollout.
+
+I validated missing, null, empty and populated EndpointSlice collections and reviewed nullable pod status, container state and event fields. Failure metadata retains exception type, function name and line number, with messages and local values omitted. Existing regression checks and actionlint passed. The fresh run passed measurement, cleanup, fail-closed export and artifact upload.
+
+I checked 1,264 retained JSON and decompressed gzip documents with zero content-policy rejections. The reviewed file set contains 1,391 files totaling 22.08 MiB, with a largest file of 0.76 MiB. This includes the newly retained successful artifact and the preserved failed attempt. Individual requests, scheduler samples and Kubernetes object snapshots use deterministic gzip where large. Artifact manifests verify the original evidence.
+
+The branch is prepared for PR review. I have prepared the title and description without creating the PR. The final documentation commit uses no launch marker.

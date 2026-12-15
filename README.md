@@ -86,7 +86,7 @@ I ran reproducible benchmarks on standard Ubuntu 24.04 GitHub-hosted runners wit
 
 - API baseline and load passed at 2 and 15 RPS. Nine 15-minute soak measurements passed at 7 RPS.
 - The controlled 500m backend configuration verified 25 RPS across all workload mixes. The 50 RPS plateau stopped escalation after three dropped arrivals at the fixed 16-VU cap.
-- Single-replica Kubernetes rollouts had brief observed probe failures. Pod replacement took about 12 seconds to recover. The two-replica attempt stopped in observation code before disruption measurements completed.
+- Single-replica Kubernetes rollouts had brief observed probe failures. Pod replacement took about 12 seconds to recover. The corrected two-replica run had zero observed failures during three pod replacements. One of three rolling updates still had a brief observed interruption.
 - Median container readiness was 3.20 seconds for the backend, 0.53 seconds for the frontend and 5.57 seconds for the mocked agent.
 
 I retain failed measurements, environment details and sampling limitations in the [engineering report](docs/benchmarks/engineering-report.md), [individual results](docs/benchmarks/results.md) and [sanitized evidence](docs/benchmarks/evidence/).

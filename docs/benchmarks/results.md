@@ -819,7 +819,144 @@ The environment recorded the last phase as initial-install and failure type Type
 
 The runner reported an Intel Xeon 6975P-C, four logical CPUs, 15.33 GiB RAM, 87.87 GiB initial free disk and image ubuntu24 20261129.29.1. It used kind v0.27.0, Kubernetes v1.32.2 and Helm v3.17.3. The safety monitor recorded 25 samples with at least 13,106 MiB available memory, at least 80.07 GiB free disk, zero swap and no safety stop. Cluster and image cleanup passed, with zero remaining run-owned node volumes.
 
-The original single-replica results remain the measured comparison baseline. Healthy rollouts had two consecutive failures per probe stream, and pod replacements had 23–24. Two-replica effects on failed requests, EndpointSlice transitions and recovery remain unmeasured. A fresh execution of the corrected observer requires separate approval.
+The original single-replica results remain the measured comparison baseline. Healthy rollouts had two consecutive failures per probe stream, and pod replacements had 23–24. Two-replica effects on failed requests, EndpointSlice transitions and recovery remain unmeasured. The subsequently approved fresh execution is recorded in the following section.
+
+## Two-replica Kubernetes availability benchmark
+
+I completed **all twelve disruption measurements plus initial installation** in one GitHub Actions run. Job outcome **success**.
+
+[GitHub Actions run](https://github.com/shashwat0912/FIN-AI/actions/runs/49653593333). [Sanitized workflow artifact](https://github.com/shashwat0912/FIN-AI/actions/runs/49653593333/artifacts/16935782911). [Preserved evidence](evidence/linux-kind-two-49653593333/).
+
+The run used commit `194b364a3deac1592b7d0ab55dc78541b0eadf21` and a disposable, single-node kind cluster on a standard GitHub-hosted Ubuntu 24.04 runner. I used a temporary overlay for two backend replicas and retained the per-pod Helm local settings. The timing action starts after fixture preparation. Initial-install timing starts at Helm install, with PostgreSQL, Redis, fixtures and the probe proxy already in place.
+
+The runner reported AMD EPYC 9V45 96-Core Processor, 4 logical CPUs, 15.61 GiB RAM, 84.67 GiB initial free disk, and image ubuntu24 20261129.29.1. Docker 28.0.4.
+
+Tools were kind v0.27.0 go1.23.6 linux/amd64, Helm v3.17.3+ge4da497, kubectl v1.32.2 and Kubernetes server v1.32.2. The node image was `kindest/node:v1.32.2@sha256:f226345927d7e348497136874b6d207e0b32cc52154ad8323129352923a3142f`.
+
+The observed Deployment and pod specs matched the chart. Backend requests and limits were 100m/128 MiB and 300m/384 MiB. Frontend requests and limits were 50m/64 MiB and 150m/128 MiB. The backend had two replicas and the frontend had one, each with a RollingUpdate strategy with maxSurge 1 and maxUnavailable 0, and a 600-second progress deadline. The evidence retains dependency and proxy resources separately.
+
+A loopback TLS proxy routed both independent probe streams through the backend Service. Each stream targeted one probe every 0.5 seconds. I retained request start timestamps, latencies, and actual intervals. Before acting on a running deployment, the probe gate required at least ten good responses per stream and no observed baseline failures. For the failed rollout I waited on the new generation’s Progressing=False / ProgressDeadlineExceeded condition. Each rollback targets the prior healthy Helm revision. Pod replacement waits for a different ready backend pod and the old pod to disappear.
+
+A failed revision can start a container without ever becoming Ready. I derive startup times for unready pods from their retained running timestamps when the case summary lacks them. Kubernetes pod timestamps are recorded to the second, so a reported 0.000 means creation and startup were recorded in the same second. Rollback reused the serving pod, so there is no new container startup to measure.
+
+### Individual cases
+
+Times are seconds from the action to observed readiness or controller failure. Startup is seconds from pod creation to container start. Request counts below start at the action. Disruption is the interval from first to last failed probe, with recovery measured from first failure to the first of three consecutive successful probes after the last failure.
+
+| Case                | Ready / controller failure s | Backend startup s | Readiness passed / total | Authenticated passed / total | Longest failed streak ready/auth | Recovery from failure ready/auth s |
+| ------------------- | ---------------------------- | ----------------- | ------------------------ | ---------------------------- | -------------------------------- | ---------------------------------- |
+| initial-install     | 14.222 / —                   | 1.000, 0.000      | 23 / 49                  | 23 / 49                      | 26 / 26                          | 13.000 / 13.000                    |
+| healthy-rolling-1   | 25.262 / —                   | 0.000, 0.000      | 71 / 71                  | 71 / 71                      | 0 / 0                            | — / —                              |
+| failed-deployment-1 | — / 601.501                  | 1.000             | 1224 / 1224              | 1224 / 1224                  | 0 / 0                            | — / —                              |
+| manual-rollback-1   | 0.330 / —                    | —                 | 21 / 21                  | 21 / 21                      | 0 / 0                            | — / —                              |
+| pod-replacement-1   | 12.683 / —                   | 0.000             | 45 / 45                  | 45 / 45                      | 0 / 0                            | — / —                              |
+| healthy-rolling-2   | 25.657 / —                   | 0.000, 0.000      | 72 / 72                  | 72 / 72                      | 0 / 0                            | — / —                              |
+| failed-deployment-2 | — / 602.270                  | 0.000             | 1225 / 1225              | 1225 / 1225                  | 0 / 0                            | — / —                              |
+| manual-rollback-2   | 0.373 / —                    | —                 | 21 / 21                  | 21 / 21                      | 0 / 0                            | — / —                              |
+| pod-replacement-2   | 12.883 / —                   | 0.000             | 46 / 46                  | 46 / 46                      | 0 / 0                            | — / —                              |
+| healthy-rolling-3   | 25.189 / —                   | 0.000, 1.000      | 69 / 71                  | 70 / 71                      | 2 / 1                            | 0.997 / 0.500                      |
+| failed-deployment-3 | — / 600.834                  | 1.000             | 1222 / 1222              | 1222 / 1222                  | 0 / 0                            | — / —                              |
+| manual-rollback-3   | 0.364 / —                    | —                 | 21 / 21                  | 21 / 21                      | 0 / 0                            | — / —                              |
+| pod-replacement-3   | 13.061 / —                   | 0.000             | 47 / 47                  | 47 / 47                      | 0 / 0                            | — / —                              |
+
+### Min, median and max
+
+| Case type         | Metric                                         | Min / median / max          |
+| ----------------- | ---------------------------------------------- | --------------------------- |
+| initial-install   | Action to readiness (s)                        | 14.222 / 14.222 / 14.222    |
+| initial-install   | Command return (s)                             | 0.318 / 0.318 / 0.318       |
+| initial-install   | backend startup (s)                            | 0.000 / 0.500 / 1.000       |
+| initial-install   | backend pod readiness (s)                      | 13.000 / 13.000 / 13.000    |
+| initial-install   | frontend startup (s)                           | 1.000 / 1.000 / 1.000       |
+| initial-install   | frontend pod readiness (s)                     | 12.000 / 12.000 / 12.000    |
+| initial-install   | readyz success (%)                             | 46.94 / 46.94 / 46.94       |
+| initial-install   | readyz failed requests                         | 26 / 26 / 26                |
+| initial-install   | readyz longest failed streak                   | 26 / 26 / 26                |
+| initial-install   | readyz action to client recovery (s)           | 13.000 / 13.000 / 13.000    |
+| initial-install   | readyz first failure to recovery (s)           | 13.000 / 13.000 / 13.000    |
+| initial-install   | readyz first-to-last failed probe (s)          | 12.500 / 12.500 / 12.500    |
+| initial-install   | authenticated success (%)                      | 46.94 / 46.94 / 46.94       |
+| initial-install   | authenticated failed requests                  | 26 / 26 / 26                |
+| initial-install   | authenticated longest failed streak            | 26 / 26 / 26                |
+| initial-install   | authenticated action to client recovery (s)    | 13.000 / 13.000 / 13.000    |
+| initial-install   | authenticated first failure to recovery (s)    | 13.000 / 13.000 / 13.000    |
+| initial-install   | authenticated first-to-last failed probe (s)   | 12.500 / 12.500 / 12.500    |
+| healthy-rolling   | Action to readiness (s)                        | 25.189 / 25.262 / 25.657    |
+| healthy-rolling   | Command return (s)                             | 0.577 / 0.580 / 0.659       |
+| healthy-rolling   | backend startup (s)                            | 0.000 / 0.000 / 1.000       |
+| healthy-rolling   | backend pod readiness (s)                      | 11.000 / 12.000 / 12.000    |
+| healthy-rolling   | frontend startup (s)                           | 1.000 / 1.000 / 1.000       |
+| healthy-rolling   | frontend pod readiness (s)                     | 3.000 / 3.000 / 11.000      |
+| healthy-rolling   | readyz success (%)                             | 97.18 / 100.00 / 100.00     |
+| healthy-rolling   | readyz failed requests                         | 0 / 0 / 2                   |
+| healthy-rolling   | readyz longest failed streak                   | 0 / 0 / 2                   |
+| healthy-rolling   | readyz action to client recovery (s)           | 13.500 / 13.500 / 13.500    |
+| healthy-rolling   | readyz first failure to recovery (s)           | 0.997 / 0.997 / 0.997       |
+| healthy-rolling   | readyz first-to-last failed probe (s)          | 0.497 / 0.497 / 0.497       |
+| healthy-rolling   | readyz surrounding-success interval (s)        | 1.500 / 1.500 / 1.500       |
+| healthy-rolling   | authenticated success (%)                      | 98.59 / 100.00 / 100.00     |
+| healthy-rolling   | authenticated failed requests                  | 0 / 0 / 1                   |
+| healthy-rolling   | authenticated longest failed streak            | 0 / 0 / 1                   |
+| healthy-rolling   | authenticated action to client recovery (s)    | 13.500 / 13.500 / 13.500    |
+| healthy-rolling   | authenticated first failure to recovery (s)    | 0.500 / 0.500 / 0.500       |
+| healthy-rolling   | authenticated first-to-last failed probe (s)   | 0.000 / 0.000 / 0.000       |
+| healthy-rolling   | authenticated surrounding-success interval (s) | 0.997 / 0.997 / 0.997       |
+| failed-deployment | Controller failure detection (s)               | 600.834 / 601.501 / 602.270 |
+| failed-deployment | Command return (s)                             | 0.557 / 0.603 / 0.629       |
+| failed-deployment | backend startup (s)                            | 0.000 / 1.000 / 1.000       |
+| failed-deployment | readyz success (%)                             | 100.00 / 100.00 / 100.00    |
+| failed-deployment | readyz failed requests                         | 0 / 0 / 0                   |
+| failed-deployment | readyz longest failed streak                   | 0 / 0 / 0                   |
+| failed-deployment | authenticated success (%)                      | 100.00 / 100.00 / 100.00    |
+| failed-deployment | authenticated failed requests                  | 0 / 0 / 0                   |
+| failed-deployment | authenticated longest failed streak            | 0 / 0 / 0                   |
+| manual-rollback   | Action to readiness (s)                        | 0.330 / 0.364 / 0.373       |
+| manual-rollback   | Command return (s)                             | 0.176 / 0.186 / 0.202       |
+| manual-rollback   | readyz success (%)                             | 100.00 / 100.00 / 100.00    |
+| manual-rollback   | readyz failed requests                         | 0 / 0 / 0                   |
+| manual-rollback   | readyz longest failed streak                   | 0 / 0 / 0                   |
+| manual-rollback   | authenticated success (%)                      | 100.00 / 100.00 / 100.00    |
+| manual-rollback   | authenticated failed requests                  | 0 / 0 / 0                   |
+| manual-rollback   | authenticated longest failed streak            | 0 / 0 / 0                   |
+| pod-replacement   | Action to readiness (s)                        | 12.683 / 12.883 / 13.061    |
+| pod-replacement   | Command return (s)                             | 0.057 / 0.058 / 0.059       |
+| pod-replacement   | backend startup (s)                            | 0.000 / 0.000 / 0.000       |
+| pod-replacement   | backend pod readiness (s)                      | 12.000 / 12.000 / 12.000    |
+| pod-replacement   | readyz success (%)                             | 100.00 / 100.00 / 100.00    |
+| pod-replacement   | readyz failed requests                         | 0 / 0 / 0                   |
+| pod-replacement   | readyz longest failed streak                   | 0 / 0 / 0                   |
+| pod-replacement   | authenticated success (%)                      | 100.00 / 100.00 / 100.00    |
+| pod-replacement   | authenticated failed requests                  | 0 / 0 / 0                   |
+| pod-replacement   | authenticated longest failed streak            | 0 / 0 / 0                   |
+
+### Comparison with the single-replica run
+
+| Case              | Single-replica median readiness / controller detection s | Two-replica median readiness / controller detection s | Single failed probes ready/auth | Two failed probes ready/auth |
+| ----------------- | -------------------------------------------------------- | ----------------------------------------------------- | ------------------------------- | ---------------------------- |
+| healthy-rolling   | 13.183                                                   | 25.262                                                | 6 / 6                           | 2 / 1                        |
+| failed-deployment | 600.979                                                  | 601.501                                               | 0 / 0                           | 0 / 0                        |
+| manual-rollback   | 0.246                                                    | 0.364                                                 | 0 / 0                           | 0 / 0                        |
+| pod-replacement   | 12.692                                                   | 12.883                                                | 70 / 70                         | 0 / 0                        |
+
+These experiments ran on separate hosted runners. The replica count is the only Helm manifest difference, and the source, support images and software versions remain recorded for cross-run comparison. This single-node experiment measures application-pod disruption while the node stays available.
+
+### EndpointSlice observations
+
+Across every sampled rolling-update, failed-deployment and rollback snapshot, two backend endpoints were marked ready. During each pod replacement, the sampled ready count fell from two to one and returned to two. EndpointSlice resource versions changed four times during each rolling update and twice during each replacement. The full snapshots retain endpoint pod identities, addresses, ready/serving/terminating conditions and resource versions.
+
+The third rolling update still recorded one readiness HTTP 502, one readiness transport failure and one authenticated transport failure. Its longest readiness failure streak was two probes, with 0.997 seconds from first failure to observed recovery. Authenticated recovery was 0.500 seconds. The snapshots continued to show two ready endpoints, but their roughly one-second observation cadence cannot resolve every proxy or endpoint transition. This evidence does not establish the cause of that brief interruption.
+
+The failed first two-replica attempt remains preserved separately. The fresh run used the approved null-handling corrections and sanitized exception-location recorder. The original independent probes, pre-action gates, timeout, pinned tooling and safety thresholds were retained.
+
+### Probe timing and cleanup
+
+- readyz observed request start intervals were 0.497 / 0.500 / 0.503 seconds (min / median / max).
+- authenticated observed request start intervals were 0.497 / 0.500 / 0.503 seconds (min / median / max).
+
+A zero failure count means the sampled probes observed no disruption. The sampling interval and this single-run, single-node setup limit what can be inferred about continuous availability.
+
+The safety monitor recorded 359 samples. Minimum available memory 13,643 MiB, minimum free disk 76.11 GiB, maximum swap 0 MiB, and peak sampled host CPU 93.45%. Safety stop none recorded.
+Cluster and image cleanup verified. Run-owned node volumes remaining 0. The retained events contain resource names, reasons and timestamps with free-text messages omitted. No kubeconfig or private logs are in the artifact.
 
 ## Historical GitHub Actions
 

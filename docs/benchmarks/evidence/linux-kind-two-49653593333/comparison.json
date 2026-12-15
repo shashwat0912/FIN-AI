@@ -1,0 +1,327 @@
+{
+  "initial-install": {
+    "deployment_ready_s": {
+      "min": 14.22186,
+      "median": 14.22186,
+      "max": 14.22186
+    },
+    "backend_created_to_running_s": {
+      "min": 0.0,
+      "median": 0.5,
+      "max": 1.0
+    },
+    "frontend_created_to_running_s": {
+      "min": 1.0,
+      "median": 1.0,
+      "max": 1.0
+    },
+    "backend_created_to_ready_s": {
+      "min": 13.0,
+      "median": 13.0,
+      "max": 13.0
+    },
+    "frontend_created_to_ready_s": {
+      "min": 12.0,
+      "median": 12.0,
+      "max": 12.0
+    },
+    "readyz": {
+      "success_fraction": {
+        "min": 0.469388,
+        "median": 0.469388,
+        "max": 0.469388
+      },
+      "failures": {
+        "min": 26,
+        "median": 26,
+        "max": 26
+      },
+      "max_consecutive_failures": {
+        "min": 26,
+        "median": 26,
+        "max": 26
+      },
+      "client_recovery_s": {
+        "min": 13.0,
+        "median": 13.0,
+        "max": 13.0
+      },
+      "recovery_from_first_failure_s": {
+        "min": 13.0,
+        "median": 13.0,
+        "max": 13.0
+      },
+      "failed_probe_span_s": {
+        "min": 12.5,
+        "median": 12.5,
+        "max": 12.5
+      }
+    },
+    "authenticated": {
+      "success_fraction": {
+        "min": 0.469388,
+        "median": 0.469388,
+        "max": 0.469388
+      },
+      "failures": {
+        "min": 26,
+        "median": 26,
+        "max": 26
+      },
+      "max_consecutive_failures": {
+        "min": 26,
+        "median": 26,
+        "max": 26
+      },
+      "client_recovery_s": {
+        "min": 13.0,
+        "median": 13.0,
+        "max": 13.0
+      },
+      "recovery_from_first_failure_s": {
+        "min": 13.0,
+        "median": 13.0,
+        "max": 13.0
+      },
+      "failed_probe_span_s": {
+        "min": 12.5,
+        "median": 12.5,
+        "max": 12.5
+      }
+    }
+  },
+  "healthy-rolling": {
+    "deployment_ready_s": {
+      "min": 25.189091,
+      "median": 25.262231,
+      "max": 25.656752
+    },
+    "backend_created_to_running_s": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    "frontend_created_to_running_s": {
+      "min": 1.0,
+      "median": 1.0,
+      "max": 1.0
+    },
+    "backend_created_to_ready_s": {
+      "min": 11.0,
+      "median": 12.0,
+      "max": 12.0
+    },
+    "frontend_created_to_ready_s": {
+      "min": 3.0,
+      "median": 3.0,
+      "max": 11.0
+    },
+    "readyz": {
+      "success_fraction": {
+        "min": 0.971831,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "failures": {
+        "min": 0,
+        "median": 0,
+        "max": 2
+      },
+      "max_consecutive_failures": {
+        "min": 0,
+        "median": 0,
+        "max": 2
+      },
+      "client_recovery_s": {
+        "min": 13.5,
+        "median": 13.5,
+        "max": 13.5
+      },
+      "recovery_from_first_failure_s": {
+        "min": 0.997,
+        "median": 0.997,
+        "max": 0.997
+      },
+      "failed_probe_span_s": {
+        "min": 0.497,
+        "median": 0.497,
+        "max": 0.497
+      },
+      "success_to_success_span_s": {
+        "min": 1.5,
+        "median": 1.5,
+        "max": 1.5
+      }
+    },
+    "authenticated": {
+      "success_fraction": {
+        "min": 0.985915,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "failures": {
+        "min": 0,
+        "median": 0,
+        "max": 1
+      },
+      "max_consecutive_failures": {
+        "min": 0,
+        "median": 0,
+        "max": 1
+      },
+      "client_recovery_s": {
+        "min": 13.5,
+        "median": 13.5,
+        "max": 13.5
+      },
+      "recovery_from_first_failure_s": {
+        "min": 0.5,
+        "median": 0.5,
+        "max": 0.5
+      },
+      "failed_probe_span_s": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "success_to_success_span_s": {
+        "min": 0.997,
+        "median": 0.997,
+        "max": 0.997
+      }
+    }
+  },
+  "failed-deployment": {
+    "controller_failed_rollout_detection_s": {
+      "min": 600.833821,
+      "median": 601.50073,
+      "max": 602.270272
+    },
+    "readyz": {
+      "success_fraction": {
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "failures": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "max_consecutive_failures": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    },
+    "authenticated": {
+      "success_fraction": {
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "failures": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "max_consecutive_failures": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    }
+  },
+  "manual-rollback": {
+    "deployment_ready_s": {
+      "min": 0.329819,
+      "median": 0.364026,
+      "max": 0.372582
+    },
+    "readyz": {
+      "success_fraction": {
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "failures": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "max_consecutive_failures": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    },
+    "authenticated": {
+      "success_fraction": {
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "failures": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "max_consecutive_failures": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    }
+  },
+  "pod-replacement": {
+    "deployment_ready_s": {
+      "min": 12.683107,
+      "median": 12.882748,
+      "max": 13.060543
+    },
+    "backend_created_to_running_s": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0
+    },
+    "backend_created_to_ready_s": {
+      "min": 12.0,
+      "median": 12.0,
+      "max": 12.0
+    },
+    "readyz": {
+      "success_fraction": {
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "failures": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "max_consecutive_failures": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    },
+    "authenticated": {
+      "success_fraction": {
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "failures": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "max_consecutive_failures": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    }
+  }
+}
