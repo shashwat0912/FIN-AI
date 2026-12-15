@@ -1,0 +1,367 @@
+{
+  "initial-install": {
+    "deployment_ready_s": {
+      "min": 12.79488,
+      "median": 12.79488,
+      "max": 12.79488
+    },
+    "backend_created_to_running_s": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0
+    },
+    "frontend_created_to_running_s": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0
+    },
+    "backend_created_to_ready_s": {
+      "min": 12.0,
+      "median": 12.0,
+      "max": 12.0
+    },
+    "frontend_created_to_ready_s": {
+      "min": 2.0,
+      "median": 2.0,
+      "max": 2.0
+    },
+    "readyz": {
+      "success_fraction": {
+        "min": 0.466667,
+        "median": 0.466667,
+        "max": 0.466667
+      },
+      "failures": {
+        "min": 24,
+        "median": 24,
+        "max": 24
+      },
+      "max_consecutive_failures": {
+        "min": 24,
+        "median": 24,
+        "max": 24
+      },
+      "client_recovery_s": {
+        "min": 12.499,
+        "median": 12.499,
+        "max": 12.499
+      },
+      "recovery_from_first_failure_s": {
+        "min": 12.0,
+        "median": 12.0,
+        "max": 12.0
+      },
+      "failed_probe_span_s": {
+        "min": 11.5,
+        "median": 11.5,
+        "max": 11.5
+      }
+    },
+    "authenticated": {
+      "success_fraction": {
+        "min": 0.466667,
+        "median": 0.466667,
+        "max": 0.466667
+      },
+      "failures": {
+        "min": 24,
+        "median": 24,
+        "max": 24
+      },
+      "max_consecutive_failures": {
+        "min": 24,
+        "median": 24,
+        "max": 24
+      },
+      "client_recovery_s": {
+        "min": 12.499,
+        "median": 12.499,
+        "max": 12.499
+      },
+      "recovery_from_first_failure_s": {
+        "min": 12.0,
+        "median": 12.0,
+        "max": 12.0
+      },
+      "failed_probe_span_s": {
+        "min": 11.5,
+        "median": 11.5,
+        "max": 11.5
+      }
+    }
+  },
+  "healthy-rolling": {
+    "deployment_ready_s": {
+      "min": 13.07836,
+      "median": 13.183481,
+      "max": 14.372652
+    },
+    "backend_created_to_running_s": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0
+    },
+    "frontend_created_to_running_s": {
+      "min": 1.0,
+      "median": 1.0,
+      "max": 1.0
+    },
+    "backend_created_to_ready_s": {
+      "min": 12.0,
+      "median": 12.0,
+      "max": 13.0
+    },
+    "frontend_created_to_ready_s": {
+      "min": 12.0,
+      "median": 12.0,
+      "max": 12.0
+    },
+    "readyz": {
+      "success_fraction": {
+        "min": 0.957447,
+        "median": 0.957447,
+        "max": 0.959184
+      },
+      "failures": {
+        "min": 2,
+        "median": 2,
+        "max": 2
+      },
+      "max_consecutive_failures": {
+        "min": 2,
+        "median": 2,
+        "max": 2
+      },
+      "client_recovery_s": {
+        "min": 13.5,
+        "median": 14.0,
+        "max": 15.0
+      },
+      "recovery_from_first_failure_s": {
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.001
+      },
+      "failed_probe_span_s": {
+        "min": 0.5,
+        "median": 0.5,
+        "max": 0.5
+      },
+      "success_to_success_span_s": {
+        "min": 1.5,
+        "median": 1.5,
+        "max": 1.501
+      }
+    },
+    "authenticated": {
+      "success_fraction": {
+        "min": 0.957447,
+        "median": 0.957447,
+        "max": 0.959184
+      },
+      "failures": {
+        "min": 2,
+        "median": 2,
+        "max": 2
+      },
+      "max_consecutive_failures": {
+        "min": 2,
+        "median": 2,
+        "max": 2
+      },
+      "client_recovery_s": {
+        "min": 13.5,
+        "median": 14.0,
+        "max": 15.0
+      },
+      "recovery_from_first_failure_s": {
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "failed_probe_span_s": {
+        "min": 0.5,
+        "median": 0.5,
+        "max": 0.5
+      },
+      "success_to_success_span_s": {
+        "min": 1.5,
+        "median": 1.5,
+        "max": 1.5
+      }
+    }
+  },
+  "failed-deployment": {
+    "controller_failed_rollout_detection_s": {
+      "min": 600.703245,
+      "median": 600.978562,
+      "max": 601.777973
+    },
+    "readyz": {
+      "success_fraction": {
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "failures": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "max_consecutive_failures": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    },
+    "authenticated": {
+      "success_fraction": {
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "failures": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "max_consecutive_failures": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    }
+  },
+  "manual-rollback": {
+    "deployment_ready_s": {
+      "min": 0.237704,
+      "median": 0.246281,
+      "max": 0.267796
+    },
+    "readyz": {
+      "success_fraction": {
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "failures": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "max_consecutive_failures": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    },
+    "authenticated": {
+      "success_fraction": {
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0
+      },
+      "failures": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "max_consecutive_failures": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    }
+  },
+  "pod-replacement": {
+    "deployment_ready_s": {
+      "min": 11.739123,
+      "median": 12.691508,
+      "max": 12.805359
+    },
+    "backend_created_to_running_s": {
+      "min": 0.0,
+      "median": 1.0,
+      "max": 1.0
+    },
+    "backend_created_to_ready_s": {
+      "min": 11.0,
+      "median": 12.0,
+      "max": 13.0
+    },
+    "readyz": {
+      "success_fraction": {
+        "min": 0.477273,
+        "median": 0.478261,
+        "max": 0.5
+      },
+      "failures": {
+        "min": 23,
+        "median": 23,
+        "max": 24
+      },
+      "max_consecutive_failures": {
+        "min": 23,
+        "median": 23,
+        "max": 24
+      },
+      "client_recovery_s": {
+        "min": 12.0,
+        "median": 12.0,
+        "max": 12.5
+      },
+      "recovery_from_first_failure_s": {
+        "min": 11.5,
+        "median": 11.5,
+        "max": 12.0
+      },
+      "failed_probe_span_s": {
+        "min": 11.0,
+        "median": 11.0,
+        "max": 11.5
+      },
+      "success_to_success_span_s": {
+        "min": 12.0,
+        "median": 12.0,
+        "max": 12.5
+      }
+    },
+    "authenticated": {
+      "success_fraction": {
+        "min": 0.477273,
+        "median": 0.478261,
+        "max": 0.5
+      },
+      "failures": {
+        "min": 23,
+        "median": 23,
+        "max": 24
+      },
+      "max_consecutive_failures": {
+        "min": 23,
+        "median": 23,
+        "max": 24
+      },
+      "client_recovery_s": {
+        "min": 12.0,
+        "median": 12.0,
+        "max": 12.5
+      },
+      "recovery_from_first_failure_s": {
+        "min": 11.5,
+        "median": 11.5,
+        "max": 12.0
+      },
+      "failed_probe_span_s": {
+        "min": 11.0,
+        "median": 11.0,
+        "max": 11.5
+      },
+      "success_to_success_span_s": {
+        "min": 12.0,
+        "median": 12.0,
+        "max": 12.5
+      }
+    }
+  }
+}

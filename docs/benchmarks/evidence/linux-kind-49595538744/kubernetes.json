@@ -1,0 +1,6 @@
+{
+  "client_version": "v1.32.2",
+  "server_version": "v1.32.2",
+  "node_image": "kindest/node:v1.32.2@sha256:f226345927d7e348497136874b6d207e0b32cc52154ad8323129352923a3142f",
+  "probe_target_interval_s": 0.5
+}

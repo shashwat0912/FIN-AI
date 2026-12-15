@@ -1,0 +1,107 @@
+{
+  "kind": "healthy-rolling-3",
+  "target_probe_interval_s": 0.5,
+  "action_at_s": 5.001,
+  "action_at": "2026-12-15T17:24:43.837+00:00",
+  "command_return_s": 0.4887571039998635,
+  "deployment_ready_s": 14.372652252999817,
+  "services": [
+    {
+      "name": "bench-proxy",
+      "uid": "f371f2a5-8074-4b7c-9e9a-caa14189b917",
+      "cluster_ip": "10.96.183.116",
+      "ports": [
+        {
+          "nodePort": 30443,
+          "port": 8443,
+          "protocol": "TCP",
+          "targetPort": 8443
+        }
+      ]
+    },
+    {
+      "name": "finance-ai-local-backend",
+      "uid": "7d3c4b52-4f1e-4c59-a41b-d2f8d70bc809",
+      "cluster_ip": "10.96.123.208",
+      "ports": [
+        {
+          "name": "http",
+          "port": 3000,
+          "protocol": "TCP",
+          "targetPort": "http"
+        }
+      ]
+    }
+  ],
+  "new_pods": [
+    {
+      "service": "backend",
+      "created_to_running_s": 0.0,
+      "created_to_ready_s": 13.0
+    },
+    {
+      "service": "frontend",
+      "created_to_running_s": 1.0,
+      "created_to_ready_s": 12.0
+    }
+  ],
+  "readyz": {
+    "requests": 49,
+    "failures": 2,
+    "max_consecutive_failures": 2,
+    "failure_statuses": {
+      "0": 2
+    },
+    "disruption_intervals": [
+      {
+        "last_success_before": "2026-12-15T17:24:57.336+00:00",
+        "first_failed_probe": "2026-12-15T17:24:57.836+00:00",
+        "last_failed_probe": "2026-12-15T17:24:58.336+00:00",
+        "first_success_after": "2026-12-15T17:24:58.836+00:00",
+        "failures": 2,
+        "failed_probe_span_s": 0.5,
+        "success_to_success_span_s": 1.5
+      }
+    ],
+    "success_fraction": 0.9591836734693877,
+    "probe_interval_s": {
+      "min": 0.5,
+      "median": 0.5,
+      "max": 0.5
+    },
+    "client_recovery_s": 15.0,
+    "pre_action_failures": 0,
+    "pre_action_requests": 10,
+    "recovery_from_first_failure_s": 1.0
+  },
+  "authenticated": {
+    "requests": 49,
+    "failures": 2,
+    "max_consecutive_failures": 2,
+    "failure_statuses": {
+      "0": 2
+    },
+    "disruption_intervals": [
+      {
+        "last_success_before": "2026-12-15T17:24:57.336+00:00",
+        "first_failed_probe": "2026-12-15T17:24:57.837+00:00",
+        "last_failed_probe": "2026-12-15T17:24:58.336+00:00",
+        "first_success_after": "2026-12-15T17:24:58.836+00:00",
+        "failures": 2,
+        "failed_probe_span_s": 0.5,
+        "success_to_success_span_s": 1.5
+      }
+    ],
+    "success_fraction": 0.9591836734693877,
+    "probe_interval_s": {
+      "min": 0.5,
+      "median": 0.5,
+      "max": 0.5
+    },
+    "client_recovery_s": 15.0,
+    "pre_action_failures": 0,
+    "pre_action_requests": 10,
+    "recovery_from_first_failure_s": 1.0
+  },
+  "zero_failed_probes": false
+}
