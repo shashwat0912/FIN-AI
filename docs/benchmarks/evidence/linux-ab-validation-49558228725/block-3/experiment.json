@@ -1,0 +1,39 @@
+{
+  "block": 3,
+  "order": [
+    "A-mixed",
+    "B-mixed",
+    "A-read-heavy",
+    "B-read-heavy",
+    "B-write-heavy",
+    "A-write-heavy"
+  ],
+  "backend_image": "sha256:fabd02a955faafe35b0ffd2bfee9a388b883206b06f8e050cdbef62d0a4c1c72",
+  "experiment_type": "ab-validation",
+  "configs": {
+    "A-mixed": {
+      "cpu": 0.3,
+      "vus": 16
+    },
+    "B-mixed": {
+      "cpu": 0.5,
+      "vus": 16
+    },
+    "A-read-heavy": {
+      "cpu": 0.3,
+      "vus": 16
+    },
+    "B-read-heavy": {
+      "cpu": 0.5,
+      "vus": 16
+    },
+    "B-write-heavy": {
+      "cpu": 0.5,
+      "vus": 16
+    },
+    "A-write-heavy": {
+      "cpu": 0.3,
+      "vus": 16
+    }
+  }
+}

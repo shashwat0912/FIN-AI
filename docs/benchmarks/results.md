@@ -388,6 +388,148 @@ The lowest tested backend CPU allocation that passed all three timed repetitions
 
 I recommend a separately approved 25 RPS validation comparing A (0.3 CPU / 16 VUs) with B (0.5 CPU / 16 VUs) across read-heavy, write-heavy and mixed workloads. Three repetitions per configuration and mix would give 18 timed measurements, with paired comparisons on each runner, the same instrumentation, fresh fixtures and unchanged zero-drop and safety gates. A would validate the lowest passing CPU allocation across more workloads; B would quantify the latency and throttling headroom from its higher quota. Higher stress plateaus would need their own approval after that validation. No additional stress, soak or Kubernetes run was launched.
 
+## Paired CPU allocation validation across workload mixes
+
+I completed the approved 18 timed measurements on December 15, 2026, comparing A (300m backend CPU) with B (500m). Both retained 384 MiB backend memory, 16 k6 VUs, the same application source, fixtures and security controls. This is a separate experiment; I retain the original stress failure, diagnostic attempts and soak measurements unchanged.
+
+[Validation run](https://github.com/shashwat0912/FIN-AI/actions/runs/49558228725). [Preserved sanitized evidence](evidence/linux-ab-validation-49558228725/). [Counterbalanced schedule](ab-validation.md). Sanitized artifacts: [block 1](https://github.com/shashwat0912/FIN-AI/actions/runs/49558228725/artifacts/16889446654), [block 2](https://github.com/shashwat0912/FIN-AI/actions/runs/49558228725/artifacts/16892477611), [block 3](https://github.com/shashwat0912/FIN-AI/actions/runs/49558228725/artifacts/16892559909).
+
+18/18 timed measurements passed. I recorded 27,010 successful responses from 27,010 observed requests against 27,000 nominally scheduled, over 1080.170727 seconds of actual k6 elapsed time. Timed dropped iterations total 0. Unexpected HTTP errors, timed 429 responses, response correctness failures and persistence mismatches were zero. I verified 12,634 final record-stage values after successful writes. All 18 warm-ups passed, and no safety, isolation, cleanup or sanitization failure occurred.
+
+Each case used 25 offered RPS, a 15-second warm-up and a 60-second measurement. The deterministic dataset contained 1,200 synthetic accounts, 120,000 transactions and 1,200 budgets and goals, seed 626 and anchor `2026-12-14`. Read-heavy, write-heavy and mixed used 90/10, 10/90 and 50/50 read/write ratios. Each paired case had fresh fixtures and a fresh backend container. Within each block all six cases used the same backend image. The measured source was `9cee1a3cc22aef7949fe32c95fb8f1da535cfaee`.
+
+### Runner specifications and safety
+
+| Block | Actual CPU model                | Logical CPUs | RAM GiB | Initial free disk GiB | Runner image           |
+| ----- | ------------------------------- | -----------: | ------: | --------------------: | ---------------------- |
+| 1     | AMD EPYC 9V45 96-Core Processor |            4 |   15.61 |                 84.82 | ubuntu24 20261129.29.1 |
+| 2     | INTEL(R) XEON(R) PLATINUM 8573C |            4 |   15.61 |                 84.82 | ubuntu24 20261129.29.1 |
+| 3     | Intel(R) Xeon(R) 6975P-C        |            4 |   15.33 |                 88.02 | ubuntu24 20261129.29.1 |
+
+These are Linux x86-64 measurements on standard free `ubuntu-24.04` GitHub-hosted runners. Per-block environment records retain kernel, distribution, Docker, Compose, Python, Node.js, PostgreSQL, Redis and image versions. I verified effective 300m/500m CPU quotas, 384 MiB backend memory and the 16-VU preallocated/maximum limit before all warm-up and timed stages. Image preparation remained outside timed measurements.
+
+Across the run, minimum sampled available host/Docker memory was 14,181 MiB, minimum free disk was 81.80 GiB, and peak sampled host CPU was 86.36%. Swap use peaked at 0 MiB. No OOM kill or sustained pressure stop occurred. Timed backend cgroup memory peaks were at most 60.39 MiB, below the unchanged 384 MiB allocation.
+
+The original safety gates remained in force: three minutes of normal preflight pressure and stable swap (at most 128 MiB variation), at least 7 GiB RAM, two CPUs, 8 GiB free disk and at least 2,600 MiB planned headroom. The capacity-based available-memory preflight floors were 3,926–3,996 MiB on these runners. Runtime stops include critical memory pressure, warning pressure for 30 seconds, swap growth above 512 MiB in a minute, disk below 4 GiB, host CPU above 90% for a minute, OOM, correctness, isolation, persistence or monitoring failures. Performance verification still requires zero drops, at least 99% delivery, less than 1% unexpected errors, read/write P95 at most 200/300 ms and P99 at most 750 ms. No defaults or security middleware were changed.
+
+### All individual measurements
+
+Latency columns are P50/P95/P99 in milliseconds. Successful RPS divides completed successes by actual k6 elapsed time, including any completion tail. Used CPU is the immediate before/after cgroup usage delta divided by its boundary interval. These intervals were 60.206–60.376 seconds and include Docker start/exit transport overhead. Allocation use divides used CPU by the verified quota. Throttled seconds are cumulative cgroup counter deltas and can aggregate across runqueues.
+
+| Block | Case          | Actual elapsed s | Successful RPS | Drops | Read latency ms | Write latency ms | Used CPU | Allocation use | Throttled periods/total | Throttled s |
+| ----- | ------------- | ---------------: | -------------: | ----: | --------------- | ---------------- | -------: | -------------: | ----------------------- | ----------: |
+| 1     | A-read-heavy  |        60.000368 |      24.999847 |     0 | 4/7/47          | 4/8/50           |   0.1031 |          34.4% | 24/603                  |    1.900411 |
+| 1     | B-read-heavy  |        60.005506 |      25.014371 |     0 | 4/6/9           | 5/8/9            |   0.1139 |          22.8% | 3/602                   |    0.088400 |
+| 1     | B-write-heavy |        60.009414 |      25.012742 |     0 | 4/6/9           | 5/8/10           |   0.1150 |          23.0% | 3/602                   |    0.241601 |
+| 1     | A-write-heavy |        60.005408 |      25.014412 |     0 | 4/8/21          | 5/8/58           |   0.1270 |          42.3% | 29/602                  |    2.058143 |
+| 1     | A-mixed       |        60.103676 |      24.973514 |     0 | 4/7/46          | 5/10/87          |   0.1216 |          40.5% | 34/603                  |    2.967552 |
+| 1     | B-mixed       |        60.000880 |      24.999633 |     0 | 3/6/9           | 4/7/10           |   0.1024 |          20.5% | 5/603                   |    0.325241 |
+| 2     | A-write-heavy |        60.001130 |      24.999529 |     0 | 7/29/107        | 8/50/138         |   0.1762 |          58.7% | 69/603                  |    6.896619 |
+| 2     | B-write-heavy |        60.000903 |      24.999624 |     0 | 6/10/33         | 8/11/33          |   0.1770 |          35.4% | 13/603                  |    0.895296 |
+| 2     | B-mixed       |        60.000403 |      24.999832 |     0 | 6/10/37         | 8/11/49          |   0.1706 |          34.1% | 12/603                  |    1.046859 |
+| 2     | A-mixed       |        60.010109 |      25.012453 |     0 | 6/29/93         | 8/32/75          |   0.1711 |          57.0% | 62/603                  |    5.913256 |
+| 2     | B-read-heavy  |        60.001158 |      24.999517 |     0 | 6/9/20          | 8/13/74          |   0.1652 |          33.0% | 14/603                  |    0.909834 |
+| 2     | A-read-heavy  |        60.009355 |      25.012767 |     0 | 7/35/139        | 8/47/262         |   0.1715 |          57.2% | 61/603                  |    6.714412 |
+| 3     | A-mixed       |        60.000148 |      24.999938 |     0 | 4/5/13          | 4/6/34           |   0.1017 |          33.9% | 22/602                  |    1.405552 |
+| 3     | B-mixed       |        60.004768 |      25.014679 |     0 | 4/5/6           | 4/6/8            |   0.1025 |          20.5% | 4/603                   |    0.210373 |
+| 3     | A-read-heavy  |        60.001167 |      24.999514 |     0 | 4/5/39          | 4/7/76           |   0.0987 |          32.9% | 20/602                  |    1.957694 |
+| 3     | B-read-heavy  |        60.005855 |      25.014226 |     0 | 4/5/7           | 4/6/6            |   0.1002 |          20.0% | 4/602                   |    0.205021 |
+| 3     | B-write-heavy |        60.005298 |      25.014458 |     0 | 4/6/8           | 5/7/8            |   0.1167 |          23.3% | 7/602                   |    0.284722 |
+| 3     | A-write-heavy |        60.005182 |      25.014506 |     0 | 4/7/39          | 5/8/42           |   0.1183 |          39.4% | 22/602                  |    2.087035 |
+
+The nominal schedule is 1,500 arrivals per measurement. The preserved result files retain observed counts and signed count differences; the CSV also retains scheduled and observed counts. An arrival at the scheduling boundary can produce one additional request; completion tails can lower actual throughput below 25 RPS despite full delivery. I report both counts and actual elapsed time rather than treating configured duration as observed time.
+
+### Variation across three repetitions
+
+Each cell below is min / median / max across the three runner blocks, without pooling operation percentiles.
+
+| Case          | Successful RPS                    | Read P50 ms | Read P95 ms | Read P99 ms   | Write P50 ms | Write P95 ms | Write P99 ms  | Used CPU                 | Throttled s           |
+| ------------- | --------------------------------- | ----------- | ----------- | ------------- | ------------ | ------------ | ------------- | ------------------------ | --------------------- |
+| A-read-heavy  | 24.999514 / 24.999847 / 25.012767 | 4 / 4 / 7   | 5 / 7 / 35  | 39 / 47 / 139 | 4 / 4 / 8    | 7 / 8 / 47   | 50 / 76 / 262 | 0.0987 / 0.1031 / 0.1715 | 1.900 / 1.958 / 6.714 |
+| B-read-heavy  | 24.999517 / 25.014226 / 25.014371 | 4 / 4 / 6   | 5 / 6 / 9   | 7 / 9 / 20    | 4 / 5 / 8    | 6 / 8 / 13   | 6 / 9 / 74    | 0.1002 / 0.1139 / 0.1652 | 0.088 / 0.205 / 0.910 |
+| A-write-heavy | 24.999529 / 25.014412 / 25.014506 | 4 / 4 / 7   | 7 / 8 / 29  | 21 / 39 / 107 | 5 / 5 / 8    | 8 / 8 / 50   | 42 / 58 / 138 | 0.1183 / 0.1270 / 0.1762 | 2.058 / 2.087 / 6.897 |
+| B-write-heavy | 24.999624 / 25.012742 / 25.014458 | 4 / 4 / 6   | 6 / 6 / 10  | 8 / 9 / 33    | 5 / 5 / 8    | 7 / 8 / 11   | 8 / 10 / 33   | 0.1150 / 0.1167 / 0.1770 | 0.242 / 0.285 / 0.895 |
+| A-mixed       | 24.973514 / 24.999938 / 25.012453 | 4 / 4 / 6   | 5 / 7 / 29  | 13 / 46 / 93  | 4 / 5 / 8    | 6 / 10 / 32  | 34 / 75 / 87  | 0.1017 / 0.1216 / 0.1711 | 1.406 / 2.968 / 5.913 |
+| B-mixed       | 24.999633 / 24.999832 / 25.014679 | 3 / 4 / 6   | 5 / 6 / 10  | 6 / 9 / 37    | 4 / 4 / 8    | 6 / 7 / 11   | 8 / 10 / 49   | 0.1024 / 0.1025 / 0.1706 | 0.210 / 0.325 / 1.047 |
+
+### Paired differences within each runner
+
+Differences below are B minus A; negative latency and throttling values favor B. Workload position rotates across blocks, with both A-first and B-first pairs for every mix. Nine pairs allow five A-first and four B-first comparisons, so execution order is not perfectly balanced.
+
+| Block | Workload    | Read ΔP50/P95/P99 ms | Write ΔP50/P95/P99 ms | Δ used CPU | Δ throttled periods | Δ throttled s |
+| ----- | ----------- | -------------------- | --------------------- | ---------: | ------------------: | ------------: |
+| 1     | read-heavy  | +0/-1/-38            | +1/+0/-41             |    +0.0108 |                 -21 |     -1.812011 |
+| 1     | write-heavy | +0/-2/-12            | +0/+0/-48             |    -0.0120 |                 -26 |     -1.816542 |
+| 1     | mixed       | -1/-1/-37            | -1/-3/-77             |    -0.0192 |                 -29 |     -2.642311 |
+| 2     | read-heavy  | -1/-26/-119          | +0/-34/-188           |    -0.0063 |                 -47 |     -5.804578 |
+| 2     | write-heavy | -1/-19/-74           | +0/-39/-105           |    +0.0008 |                 -56 |     -6.001323 |
+| 2     | mixed       | +0/-19/-56           | +0/-21/-26            |    -0.0005 |                 -50 |     -4.866397 |
+| 3     | read-heavy  | +0/+0/-32            | +0/-1/-70             |    +0.0015 |                 -16 |     -1.752673 |
+| 3     | write-heavy | +0/-1/-31            | +0/-1/-34             |    -0.0016 |                 -15 |     -1.802313 |
+| 3     | mixed       | +0/+0/-7             | +0/+0/-26             |    +0.0008 |                 -18 |     -1.195179 |
+
+### VU occupancy and scheduling evidence
+
+| Block | Case          | Sampled active VUs min–max | Reconstructed mean / peak HTTP occupancy | Requests ≥100 ms / overlapping throttle interval | Mean host busy | Peak runnable tasks | Peak CPU PSI avg10 |
+| ----- | ------------- | -------------------------- | ---------------------------------------: | ------------------------------------------------ | -------------: | ------------------: | -----------------: |
+| 1     | A-read-heavy  | 0–1                        |                                0.121 / 4 | 2 / 2                                            |          7.23% |                   7 |             19.25% |
+| 1     | B-read-heavy  | 0–0                        |                                0.111 / 1 | 0 / 0                                            |          7.98% |                   7 |              8.76% |
+| 1     | B-write-heavy | 0–1                        |                                0.120 / 2 | 0 / 0                                            |          7.85% |                  10 |              8.92% |
+| 1     | A-write-heavy | 0–2                        |                                0.166 / 6 | 6 / 6                                            |          8.46% |                  12 |             10.25% |
+| 1     | A-mixed       | 0–1                        |                                0.167 / 6 | 10 / 10                                          |          8.12% |                  12 |             10.56% |
+| 1     | B-mixed       | 0–0                        |                                0.102 / 1 | 0 / 0                                            |          6.97% |                  15 |              8.44% |
+| 2     | A-write-heavy | 0–1                        |                                0.313 / 6 | 23 / 23                                          |         11.40% |                  11 |             13.00% |
+| 2     | B-write-heavy | 0–1                        |                                0.200 / 2 | 0 / 0                                            |         11.37% |                  14 |             12.20% |
+| 2     | B-mixed       | 0–1                        |                                0.195 / 3 | 1 / 1                                            |         11.20% |                  11 |             10.89% |
+| 2     | A-mixed       | 0–1                        |                                0.265 / 7 | 11 / 11                                          |         11.19% |                  14 |             14.82% |
+| 2     | B-read-heavy  | 0–0                        |                                0.177 / 4 | 2 / 2                                            |         11.02% |                  11 |             10.15% |
+| 2     | A-read-heavy  | 0–1                        |                                0.301 / 9 | 23 / 23                                          |         11.14% |                  11 |             15.71% |
+| 3     | A-mixed       | 0–0                        |                                0.113 / 3 | 1 / 1                                            |          6.52% |                  10 |              9.14% |
+| 3     | B-mixed       | 0–0                        |                                0.099 / 1 | 0 / 0                                            |          6.78% |                   9 |              9.11% |
+| 3     | A-read-heavy  | 0–1                        |                                0.116 / 4 | 2 / 2                                            |          6.61% |                   9 |             10.60% |
+| 3     | B-read-heavy  | 0–0                        |                                0.096 / 2 | 0 / 0                                            |          6.87% |                   9 |              8.84% |
+| 3     | B-write-heavy | 0–0                        |                                0.118 / 1 | 0 / 0                                            |          7.47% |                  11 |              9.15% |
+| 3     | A-write-heavy | 0–2                        |                                0.144 / 3 | 2 / 2                                            |          7.57% |                  12 |             10.25% |
+
+All timed drop timestamp arrays are empty. One-second VU gauges can miss short concurrency peaks. Reconstructed occupancy uses request-end timestamps and wall durations, has millisecond precision, and excludes other JavaScript work. Roughly 100 ms scheduler intervals retain CPU counters, runnable/blocked tasks, context switches and PSI. A request overlapping an interval with a throttling increment is an association, not proof of a causal stall. All measured mean host steal fractions were zero; this does not exclude short host scheduling delays.
+
+### PostgreSQL, Redis and generator observations
+
+| Block | Case          | PG max connections / active | PG wait types | Redis peak ops/s | Redis evalsha P99 range µs | k6 sampled peak CPU |
+| ----- | ------------- | --------------------------- | ------------- | ---------------: | -------------------------- | ------------------: |
+| 1     | A-read-heavy  | 5 / 0                       | Client        |              177 | 57.087–69.119              |               2.84% |
+| 1     | B-read-heavy  | 3 / 0                       | Client        |              178 | 57.087–63.231              |               3.97% |
+| 1     | B-write-heavy | 2 / 0                       | Client        |              178 | 62.207–62.207              |               2.65% |
+| 1     | A-write-heavy | 5 / 0                       | Client        |              180 | 62.207–63.231              |               2.86% |
+| 1     | A-mixed       | 5 / 0                       | Client        |              184 | 63.231–64.255              |               3.56% |
+| 1     | B-mixed       | 2 / 0                       | Client        |              177 | 63.231–64.255              |               2.31% |
+| 2     | A-write-heavy | 5 / 0                       | Client        |              178 | 76.287–78.335              |               3.45% |
+| 2     | B-write-heavy | 3 / 0                       | Client        |              178 | 76.287–76.287              |               4.04% |
+| 2     | B-mixed       | 4 / 0                       | Client        |              178 | 75.263–75.263              |               4.07% |
+| 2     | A-mixed       | 5 / 1                       | Client        |              178 | 75.263–75.263              |               4.01% |
+| 2     | B-read-heavy  | 4 / 0                       | Client        |              176 | 75.263–75.263              |               3.93% |
+| 2     | A-read-heavy  | 5 / 1                       | Client        |              178 | 75.263–76.287              |               4.04% |
+| 3     | A-mixed       | 4 / 0                       | Client        |              179 | 41.215–44.031              |               2.42% |
+| 3     | B-mixed       | 2 / 0                       | Client        |              178 | 43.007–43.007              |               2.52% |
+| 3     | A-read-heavy  | 5 / 0                       | Client        |              178 | 42.239–43.007              |               2.49% |
+| 3     | B-read-heavy  | 3 / 0                       | Client        |              178 | 42.239–43.007              |               2.52% |
+| 3     | B-write-heavy | 2 / 0                       | Client        |              178 | 44.031–46.079              |               2.94% |
+| 3     | A-write-heavy | 3 / 0                       | Client        |              178 | 47.103–50.175              |               2.56% |
+
+These are coarse samples within each timed boundary, not continuous dependency tracing. PostgreSQL sampled rollback and temporary-byte deltas were zero. Redis reported no blocked clients, evictions or rejected connections. Its evalsha percentiles are cumulative server-side command histograms, not per-request network latency. Container CPU percentages use one CPU as 100%. k6 retained its 1 CPU / 300 MiB limit. The retained resources and boundary snapshots allow these summaries to be checked without exposing private request payloads, tokens or environment files.
+
+Security probes rejected missing/malformed JWTs (401), missing CSRF (403) and foreign-user reads/writes (404); owner operations and persisted values passed. Separate deliberate quota probes reached both shared IP/auth and per-user ledger limits (100 accepted then 429), while another user remained authorized. These expected probe rejections are excluded from timed workload error rates. Every dataset ownership check and post-stage successful-write persistence check passed.
+
+### Resource-sizing conclusion and proposed stress validation
+
+A at 300m was the lowest tested CPU allocation and passed all nine measurements across the three mixes. B at 500m also passed all nine and provided meaningful observed tail-latency and throttling headroom in every paired comparison. Median paired read/write P99 reductions were 82%/82% for read-heavy, 69%/81% for write-heavy and 60%/76% for mixed. Median paired throttled-time reductions were 90%, 87% and 85%, respectively. P50 and P95 sometimes tied, so I do not describe every latency percentile as improved.
+
+The larger allocation is 67% higher, while mean measured backend consumption was 0.132 CPU for A and 0.129 CPU for B. Individual consumption ranged from 0.099–0.176 CPU for A (33–59% of allocation) and 0.100–0.177 CPU for B (20–35%). The evidence supports additional quota available for short bursts rather than a 67% increase in actual CPU consumed. Across A, 80 requests lasted at least 100 ms; B had three. All 83 overlapped a sampled interval with increasing throttling counters. This is consistent with quota-related tail latency, but coarse interval overlap, runner variability and imperfect order balance prevent a sole-root-cause claim. The Intel 8573C block consumed more CPU and had longer tails for both configurations than the other blocks. There were no timed 429s, drops or observed generator-cap exhaustion; the dependency samples did not indicate sustained database or Redis saturation.
+
+I propose a separately approved progressive stress experiment using B at 500m backend CPU, 384 MiB memory and 16 k6 VUs, retaining k6 at 1 CPU / 300 MiB. I would test 25, 50, 75 and 100 RPS sequentially, all three workload mixes and three runner blocks per plateau, with the same fixtures, source, 15-second warm-up, 60-second measurement, instrumentation and zero-drop/latency/error/safety gates. A fixed 16-VU cap preserves the validated generator configuration; any cap exhaustion would remain a failed measurement rather than being corrected during the run. Escalation would stop at the first failed plateau. Passing 100 RPS would establish only the highest verified tested throughput. This proposal requires approval; I have not launched it or any Kubernetes tests.
+
+I preserved all sanitized JSON, CSV, Markdown and environment metadata beyond artifact expiration. Large request, metric and scheduler JSON files use deterministic gzip; the manifest retains original hashes and paths. No previous measurements were overwritten. This experiment covers only short 25 RPS runs on three hosted runners. It does not establish production resource minima, higher-rate capacity, long-term stability or a sole root cause for earlier failures.
+
 ## Historical GitHub Actions
 
 | Workflow cohort       | Successful main pushes | Wall P50 | Wall P95 | Job queue evidence                             |
