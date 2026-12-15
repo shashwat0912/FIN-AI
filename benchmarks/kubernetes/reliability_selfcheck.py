@@ -89,3 +89,15 @@ with tempfile.TemporaryDirectory(dir=Path(tempfile.gettempdir()).resolve()) as d
     export(dest, dest / 'safe')
     assert not (dest / 'safe/kubeconfig').exists()
 print('Install, healthy rollout, fresh controller failure, rollback, pod replacement, probe window and evidence checks passed.')
+
+# A surviving replica alone must not satisfy replacement completion.
+two_before = state(4, 'original')
+two_before['deployments'][0]['desired'] = 2
+two_before['deployments'][0]['status'].update(updatedReplicas=2, readyReplicas=2, replicas=2)
+two_before['pods'].append(dict(two_before['pods'][0], name='survivor'))
+two_after = deepcopy(two_before)
+two_after['pods'][0]['name'] = 'replacement'
+assert reached(two_after, two_before, replaced='original')
+two_after['pods'] = two_after['pods'][1:]
+assert not reached(two_after, two_before, replaced='original')
+print('Two-replica replacement requires a new ready pod alongside the survivor.')

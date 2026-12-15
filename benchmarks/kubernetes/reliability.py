@@ -154,6 +154,14 @@ class Cluster:
         self.broken = self.secret + '-unready'
         self.node = f'{self.name}-control-plane'
         self.on_rolling_image = False
+        self.backend_replicas = int(os.environ.get('FINAI_BENCH_BACKEND_REPLICAS', '1'))
+        if self.backend_replicas not in (1, 2):
+            raise ValueError('Expected one or two benchmark backend replicas')
+        self.overlay_args = []
+        if self.backend_replicas == 2:
+            overlay = fixture.private / 'two-replicas.yaml'
+            overlay.write_text('backend:\n  replicas: 2\n')
+            self.overlay_args = ['-f', overlay]
 
     def k(self, *args, ns=NAMESPACE, capture=True, timeout=15, data=None, check=True):
         return run(['kubectl', '--kubeconfig', self.kubeconfig, '-n', ns, *args],
@@ -288,7 +296,7 @@ class Cluster:
         return max(int(entry['revision']) for entry in entries)
 
     def deploy(self, *, install=False, broken=False):
-        self.helm('install' if install else 'upgrade', RELEASE, self.chart, '-f', self.chart / 'values-local.yaml',
+        self.helm('install' if install else 'upgrade', RELEASE, self.chart, '-f', self.chart / 'values-local.yaml', *self.overlay_args,
                   '--set-string', 'backend.image.repository=finai-bench/backend',
                   '--set-string', 'frontend.image.repository=finai-bench/frontend',
                   '--set-string', f'backend.image.tag={self.name}' + ('-update' if self.on_rolling_image else ''),
@@ -315,15 +323,29 @@ class Cluster:
             })
         return rows
 
+    def endpoints(self):
+        slices = self.kube_json('get', 'endpointslices', '-l', f'kubernetes.io/service-name={BACKEND}')
+        return [{'name': item['metadata']['name'], 'uid': item['metadata']['uid'],
+                 'resource_version': item['metadata']['resourceVersion'],
+                 'endpoints': [{'pod': ep.get('targetRef', {}).get('name'),
+                                'addresses': ep['addresses'], 'conditions': ep.get('conditions', {})}
+                               for ep in item.get('endpoints', [])]}
+                for item in slices.get('items', [])]
+
     def snapshot(self, *, missing=False):
         deployments = self.kube_json('get', 'deployment', BACKEND, FRONTEND, missing=missing)
         pods = self.kube_json('get', 'pods', '-l', f'app.kubernetes.io/instance={RELEASE}')
         return {
-            'at': utc(), 'deployments': [{
+            'at': utc(), 'endpoint_slices': self.endpoints(), 'deployments': [{
                 'name': entry['metadata']['name'], 'generation': entry['metadata']['generation'],
                 'desired': entry['spec']['replicas'], 'progress_deadline_s': entry['spec']['progressDeadlineSeconds'],
                 'resources': entry['spec']['template']['spec']['containers'][0]['resources'],
                 'strategy': entry['spec']['strategy'],
+                'pod_settings': {key: entry['spec']['template']['spec'].get(key) for key in
+                                 ('terminationGracePeriodSeconds', 'securityContext', 'automountServiceAccountToken')},
+                'container_settings': [{key: c.get(key) for key in
+                                        ('readinessProbe', 'livenessProbe', 'lifecycle', 'securityContext')}
+                                       for c in entry['spec']['template']['spec']['containers']],
                 'intentional_unready_config': any(
                     env.get('secretRef', {}).get('name') == self.broken
                     for env in entry['spec']['template']['spec']['containers'][0].get('envFrom', [])),
@@ -400,9 +422,9 @@ def reached(state, before, *, failure=False, rollback=False, replaced=None):
         for p in state['pods'])
 
 
-def verify_resources(state):
+def verify_resources(state, backend_replicas=1):
     for deployment in state['deployments']:
-        if (deployment['resources'] != LOCAL_RESOURCES[deployment['name']] or deployment['desired'] != 1
+        if (deployment['resources'] != LOCAL_RESOURCES[deployment['name']] or deployment['desired'] != (backend_replicas if deployment['name'] == BACKEND else 1)
                 or deployment['progress_deadline_s'] != 600
                 or deployment['strategy'] != {'type': 'RollingUpdate',
                                               'rollingUpdate': {'maxUnavailable': 0, 'maxSurge': 1}}):
@@ -446,7 +468,7 @@ def timed_case(cluster, dest, action, *, failure=False, install=False, rollback=
                 stream.flush()
                 if any(pod['oom_killed'] for pod in state['pods']):
                     raise RuntimeError('A benchmark pod reported OOMKilled')
-                verify_resources(state)
+                verify_resources(state, cluster.backend_replicas)
                 events = cluster.events()
                 dump(dest / 'events.json', events)
                 new_backend_pods = {p['name'] for p in state['pods'] if p['service'] == 'backend'} - existing
@@ -531,8 +553,9 @@ def reliability(cluster, dest, anchor):
         pods = cluster.kube_json('get', 'pods',
                                  '-l', f'app.kubernetes.io/instance={RELEASE},app.kubernetes.io/component=backend')
         selected = [pod['metadata']['name'] for pod in pods['items'] if not pod['metadata'].get('deletionTimestamp')]
-        if len(selected) != 1:
-            raise RuntimeError('Expected a single ready benchmark backend pod')
+        selected.sort()
+        if len(selected) != getattr(cluster, 'backend_replicas', 1):
+            raise RuntimeError('Expected the configured number of backend pods')
         results.append(timed_case(cluster, dest / f'pod-replacement-{rep}',
                                   lambda: cluster.k('delete', 'pod', selected[0], '--wait=false'),
                                   replaced=selected[0]))

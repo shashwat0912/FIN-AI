@@ -105,6 +105,7 @@ def env_metadata(args, id_, anchor):
             'openssl': out('openssl', 'version'),
             'python': '.'.join(str(n) for n in sys.version_info[:3]), 'started_at': utc(),
             'seed': SEED, 'fixture_anchor': anchor,
+            'benchmark_backend_replicas': int(os.environ.get('FINAI_BENCH_BACKEND_REPLICAS', '1')),
             'api_limits': {'window_s': 900, 'shared_ip_auth_limit': 100, 'shared_user_ledger_limit': 100,
                            'generator_cpus': 1, 'generator_memory_mib': 300},
             'status': 'preflight'}
