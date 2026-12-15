@@ -1,0 +1,100 @@
+name: FIN-AI container resource benchmarks
+run-name: ${{ github.event.head_commit.message }}
+
+'on':
+  push:
+    branches: [perf/reproducible-benchmarks]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: >-
+    fin-ai-containers-${{ github.event.head_commit.message == 'chore(benchmarks): run Linux container resources' && 'launch' || github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  reliability:
+    if: >-
+      github.repository == 'shashwat0912/FIN-AI' && github.actor == 'shashwat0912' &&
+      github.run_attempt == 1 && github.event.head_commit.message == 'chore(benchmarks): run Linux container resources'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        id: checkout
+        timeout-minutes: 2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Run isolated container cases
+        id: measurement
+        timeout-minutes: 45
+        run: |
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$(uname -s):$(uname -m)" = Linux:x86_64
+          umask 077
+          if ! python3 benchmarks/scripts/bench.py containers --approved-full --anchor 2026-12-14 \
+              --out "$RUNNER_TEMP/finai-containers-raw" > "$RUNNER_TEMP/finai-containers-private.log" 2>&1; then
+            printf '%s\n' 'The experiment stopped. See sanitized evidence for the last recorded phase.'
+            exit 1
+          fi
+
+      - name: Clean up resources owned by this run
+        id: cleanup
+        if: ${{ always() && steps.checkout.outcome == 'success' }}
+        timeout-minutes: 3
+        run: |
+          metadata="$RUNNER_TEMP/finai-containers-raw/environment.json"
+          if [[ -f "$metadata" ]]; then
+            umask 077
+            if ! (
+              run_id="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["run_id"])' "$metadata")" &&
+              python3 benchmarks/scripts/bench.py cleanup "$run_id"
+            ) > "$RUNNER_TEMP/finai-containers-cleanup.log" 2>&1; then
+              printf '%s\n' 'Scoped benchmark cleanup failed.'
+              exit 1
+            fi
+          fi
+
+      - name: Prepare status report
+        if: ${{ always() }}
+        timeout-minutes: 3
+        env:
+          MEASURE_OUTCOME: ${{ steps.measurement.outcome }}
+          CLEANUP_OUTCOME: ${{ steps.cleanup.outcome }}
+        run: |
+          mkdir "$RUNNER_TEMP/finai-containers-status"
+          printf '# FIN-AI hosted container benchmark\n\nOnly job status is available.\n\nMeasurement step %s. Cleanup step %s.\n' \
+            "$MEASURE_OUTCOME" "$CLEANUP_OUTCOME" > "$RUNNER_TEMP/finai-containers-status/report.md"
+
+      - name: Validate and prepare sanitized evidence
+        id: evidence
+        if: ${{ always() && steps.checkout.outcome == 'success' }}
+        timeout-minutes: 3
+        env:
+          MEASURE_OUTCOME: ${{ steps.measurement.outcome }}
+          CLEANUP_OUTCOME: ${{ steps.cleanup.outcome }}
+        run: |
+          umask 077
+          candidate="$RUNNER_TEMP/finai-containers-candidate"
+          if ! python3 benchmarks/ci/container_artifact.py "$RUNNER_TEMP/finai-containers-raw" "$candidate" \
+              > "$RUNNER_TEMP/finai-containers-sanitizer.log" 2>&1; then
+            printf '%s\n' 'Sanitization failed. Only job status will be uploaded.'
+            exit 1
+          fi
+          mv "$candidate" "$RUNNER_TEMP/finai-containers-share"
+
+      - name: Upload container evidence
+        if: ${{ always() }}
+        timeout-minutes: 3
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fin-ai-containers-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.evidence.outcome == 'success' && format('{0}/finai-containers-share/', runner.temp) || format('{0}/finai-containers-status/', runner.temp) }}
+          retention-days: 7
+          if-no-files-found: error

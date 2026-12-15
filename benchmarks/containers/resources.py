@@ -7,8 +7,10 @@ import tarfile
 import time
 
 from common import dump, out, run, utc, wait_for
-from api_bench import FULL_ACCOUNTS, Stage, k6, reseed
+from api_bench import FULL_ACCOUNTS, Stage, k6, reseed, validate_api, validate_quotas
 from stack import cgroup
+
+LIMITS = {'backend': (300000000, 384), 'frontend': (150000000, 128), 'agent': (500000000, 512)}
 
 MODES = {'backend': 'ledger', 'frontend': 'frontend', 'agent': 'agent'}
 
@@ -112,6 +114,26 @@ def measure(stack, fixture, images, dest, anchor):
             name = inspect_name(container)
             base = dest / f'{service}-{attempt}'
             base.mkdir()
+            effective = json.loads(out('docker', 'inspect', '--format',
+                '{"cpus":{{.HostConfig.NanoCpus}},"memory":{{.HostConfig.Memory}},"image":"{{.Image}}"}', container))
+            cpu, memory = LIMITS[service]
+            quota, period = map(int, out('docker', 'exec', container, 'cat', '/sys/fs/cgroup/cpu.max').split())
+            if effective != {'cpus': cpu, 'memory': memory * 1024**2, 'image': sizes['image_id']} or quota / period != cpu / 1e9:
+                raise RuntimeError('Effective container resources differ from benchmark defaults')
+            if service == 'agent':
+                env = json.loads(out('docker', 'inspect', '--format', '{{json .Config.Env}}', container))
+                if not all(value in env for value in ('AGENT_DATA_MODE=simulation', 'AGENT_LLM_PROVIDER=mock',
+                                                       'AGENT_WRITE_ACTIONS_ENABLED=false')):
+                    raise RuntimeError('Agent mock configuration did not match')
+            dump(base / 'effective.json', effective | {'cpu_quota_us': quota, 'cpu_period_us': period})
+            versions = {'backend': ('node', '--version'), 'frontend': ('nginx', '-v'), 'agent': ('python', '--version')}
+            version = stack.invoke('exec', '-T', service, *versions[service])
+            dump(base / 'version.json', {'version': (version.stdout + version.stderr).strip()})
+            if service == 'backend':
+                fixture.set_csrf()
+                validate_api(stack, fixture, base / 'correctness.json')
+                validate_quotas(stack, fixture, base / 'quota-checks.json')
+                reseed(stack, FULL_ACCOUNTS, anchor)
             idle_start = utc()
             t0 = time.monotonic()
             wait_for(lambda: time.monotonic() - t0 >= 30, seconds=35, guard=monitor)
@@ -126,25 +148,32 @@ def measure(stack, fixture, images, dest, anchor):
             if service == 'backend':
                 fixture.set_csrf()
             rate = {'backend': 15, 'frontend': 20, 'agent': 2}[service]
-            k6(stack, fixture, base / 'warmup', Stage(rate, 15, 8, mode=mode), FULL_ACCOUNTS,
-               warm=True, asset=asset)
+            warmup = k6(stack, fixture, base / 'warmup', Stage(rate, 15, 8, mode=mode), FULL_ACCOUNTS,
+               warm=True, asset=asset, hosted=True)
             cpu_before = cgroup(container)
+            boundary_start = utc()
             loaded = k6(stack, fixture, base / 'load', Stage(rate, 60, 8, mode=mode, offset=rate * 15),
-                        FULL_ACCOUNTS, asset=asset)
+                        FULL_ACCOUNTS, asset=asset, hosted=True)
+            boundary_end = utc()
             cpu_after = cgroup(container)
             cpu_delta = (cpu_after.get('usage_usec', 0) - cpu_before.get('usage_usec', 0)
                          if 'usage_usec' in cpu_after and 'usage_usec' in cpu_before else None)
             success = loaded['successful_requests']
-            resource = {'startup': startup, 'image': sizes,
+            resource = {'startup': startup, 'image': sizes, 'effective': effective,
+                        'boundary_start': boundary_start, 'boundary_end': boundary_end,
                         'idle': sampled(monitor.path, name, idle_start, idle_end),
                         'loaded': sampled(monitor.path, name, loaded['started_at'], loaded['ended_at']),
                         'load': loaded, 'pre_load_cgroup': cpu_before, 'post_load_cgroup': cpu_after,
                         'cpu_time_us_per_success': cpu_delta / success if cpu_delta is not None and success else None}
             results.setdefault(service, []).append(resource)
             dump(base / 'resources.json', resource)
+            if not resource['idle']['samples'] or not resource['loaded']['samples']:
+                raise RuntimeError('Container resource samples were missing')
             stack.stop(service)
             if service == 'frontend':
                 stack.stop('backend')
+            if not warmup['passed'] or not loaded['passed']:
+                raise RuntimeError('Container workload failed verification')
     dump(dest / 'comparison.json', {service: {
         metric: {'median': statistics.median(values), 'min': min(values), 'max': max(values)}
         for metric, vals in {
@@ -153,7 +182,7 @@ def measure(stack, fixture, images, dest, anchor):
             'idle_memory_bytes': [r['idle']['memory_bytes_median'] for r in runs],
             'loaded_cpu_percent': [r['loaded']['cpu_percent_median'] for r in runs],
             'loaded_memory_bytes': [r['loaded']['memory_bytes_median'] for r in runs],
-            'successful_rps': [r['load']['successful_requests_per_second'] for r in runs],
+            'successful_rps': [r['load']['actual_successful_requests_per_second'] for r in runs],
             'cpu_time_us_per_success': [r['cpu_time_us_per_success'] for r in runs],
         }.items() if (values := [value for value in vals if value is not None])
     } for service, runs in results.items()})
