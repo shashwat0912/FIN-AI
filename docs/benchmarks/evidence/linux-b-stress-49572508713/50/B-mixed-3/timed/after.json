@@ -1,0 +1,79 @@
+{
+  "at": "2026-12-15T15:49:05.433+00:00",
+  "backend_cgroup": {
+    "usage_usec": 18499451,
+    "user_usec": 15356533,
+    "system_usec": 3142917,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 807,
+    "nr_throttled": 53,
+    "throttled_usec": 4658610,
+    "nr_bursts": 0,
+    "burst_usec": 0,
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0,
+    "sock_throttled": 0,
+    "memory_peak_bytes_since_start": 62218240
+  },
+  "host": {
+    "cpu_ticks": {
+      "cpu": [37670, 1, 13065, 423510, 5281, 0, 793, 55],
+      "cpu0": [9753, 0, 3337, 105511, 1284, 0, 195, 15],
+      "cpu1": [8843, 0, 3144, 106263, 1574, 0, 203, 4],
+      "cpu2": [9688, 0, 3375, 105656, 1192, 0, 196, 15],
+      "cpu3": [9384, 0, 3207, 106078, 1229, 0, 198, 20]
+    },
+    "scheduler": {
+      "ctxt": 12970064,
+      "procs_running": 1,
+      "procs_blocked": 0
+    },
+    "cpu_psi": {
+      "some": {
+        "avg10": 3.12,
+        "avg60": 6.37,
+        "avg300": 8.3,
+        "total": 88617879.0
+      },
+      "full": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 0.0
+      }
+    },
+    "memory_psi": {
+      "some": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 21021.0
+      },
+      "full": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 20953.0
+      }
+    },
+    "io_psi": {
+      "some": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.13,
+        "total": 22208622.0
+      },
+      "full": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.12,
+        "total": 21000639.0
+      }
+    }
+  }
+}

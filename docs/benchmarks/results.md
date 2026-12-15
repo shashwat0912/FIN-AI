@@ -530,6 +530,114 @@ I propose a separately approved progressive stress experiment using B at 500m ba
 
 I preserved all sanitized JSON, CSV, Markdown and environment metadata beyond artifact expiration. Large request, metric and scheduler JSON files use deterministic gzip; the manifest retains original hashes and paths. No previous measurements were overwritten. This experiment covers only short 25 RPS runs on three hosted runners. It does not establish production resource minima, higher-rate capacity, long-term stability or a sole root cause for earlier failures.
 
+## Configuration B progressive stress benchmark
+
+I tested configuration B at 500m backend CPU, 384 MiB backend memory and 16 preallocated and maximum k6 VUs. I kept the deterministic 1,200 accounts, 120,000 transactions, 1,200 budgets and 1,200 goals, with seed 626 and anchor `2026-12-14`. Each case used fresh fixtures, a 15-second warm-up and a 60-second timed interval. I exercised 90/10 read-heavy, 10/90 write-heavy and 50/50 mixed workloads three times per plateau, subject to the existing safety stops. The source commit was `6e391b61f4ef00869e625ce227618e4a49161a0f`. All runners were standard GitHub-hosted Ubuntu 24.04, Linux x86-64.
+
+[GitHub Actions run](https://github.com/shashwat0912/FIN-AI/actions/runs/49572508713). [Preserved sanitized evidence](evidence/linux-b-stress-49572508713/).
+
+| Offered RPS | Job outcome | Timed passes / completed | Runner CPU               | RAM GiB | Runner image version | Artifact                                                                                        |
+| ----------: | ----------- | ------------------------ | ------------------------ | ------: | -------------------- | ----------------------------------------------------------------------------------------------- |
+|          25 | success     | 9 / 9                    | Intel(R) Xeon(R) 6975P-C |   15.33 | 20261129.29.1        | [25 RPS](https://github.com/shashwat0912/FIN-AI/actions/runs/49572508713/artifacts/16898501949) |
+|          50 | failure     | 7 / 9                    | Intel(R) Xeon(R) 6975P-C |   15.33 | 20261129.29.1        | [50 RPS](https://github.com/shashwat0912/FIN-AI/actions/runs/49572508713/artifacts/16901000250) |
+|          75 | skipped     | 0 / 0                    | —                        |       — | —                    | —                                                                                               |
+|         100 | skipped     | 0 / 0                    | —                        |       — | —                    | —                                                                                               |
+
+The highest verified tested plateau for configuration B was **25 offered RPS across all three workload mixes**.
+
+The launch retained normal-memory preflight and swap checks, runtime CPU, memory, OOM and disk stops, and the original HTTP verification thresholds. Each case verified fixture ownership, JWT and CSRF behavior, the shared IP and per-user ledger limits, and cross-user isolation. The plateau required zero drops, at least 99% delivery, less than 1% unexpected errors, read/write P95 at most 200/300 ms and P99 at most 750 ms. I also required the warm-ups to pass these checks before escalating.
+
+### Individual timed results
+
+Operation latency is P50/P95/P99 in milliseconds. Successful RPS uses successful requests divided by actual k6 elapsed time. The observed and nominal counts are retained because the scheduling boundary can add an arrival. Each stage retains counts by HTTP status and verification outcome.
+
+| RPS | Mix         | Rep | Pass  | Elapsed s | Nominal / observed | Successful RPS | Read latency | Write latency | Drops | Errors / 429 | Persisted records / mismatches |
+| --: | ----------- | --: | ----- | --------: | ------------------ | -------------: | ------------ | ------------- | ----: | ------------ | ------------------------------ |
+|  25 | read-heavy  |   1 | True  | 60.006761 | 1500 / 1501        |      25.013848 | 4/6/8        | 5/7/9         |     0 | 0 / 0        | 150 / 0                        |
+|  25 | write-heavy |   1 | True  | 60.007181 | 1500 / 1501        |      25.013673 | 4/6/7        | 5/7/9         |     0 | 0 / 0        | 1249 / 0                       |
+|  25 | mixed       |   1 | True  | 60.001023 | 1500 / 1500        |      24.999574 | 4/6/11       | 5/7/8         |     0 | 0 / 0        | 707 / 0                        |
+|  25 | read-heavy  |   2 | True  | 60.008148 | 1500 / 1501        |      25.013270 | 5/7/9        | 6/8/10        |     0 | 0 / 0        | 150 / 0                        |
+|  25 | write-heavy |   2 | True  | 60.006670 | 1500 / 1501        |      25.013886 | 5/7/8        | 5/7/10        |     0 | 0 / 0        | 1249 / 0                       |
+|  25 | mixed       |   2 | True  | 60.008133 | 1500 / 1501        |      25.013276 | 5/7/10       | 6/8/15        |     0 | 0 / 0        | 708 / 0                        |
+|  25 | read-heavy  |   3 | True  | 60.000835 | 1500 / 1500        |      24.999652 | 5/7/9        | 6/8/9         |     0 | 0 / 0        | 149 / 0                        |
+|  25 | write-heavy |   3 | True  | 60.000184 | 1500 / 1500        |      24.999923 | 4/5/13       | 4/6/9         |     0 | 0 / 0        | 1248 / 0                       |
+|  25 | mixed       |   3 | True  | 60.000170 | 1500 / 1500        |      24.999929 | 4/6/13       | 5/6/9         |     0 | 0 / 0        | 707 / 0                        |
+|  50 | read-heavy  |   1 | True  | 60.004195 | 3000 / 3001        |      50.013170 | 4/5/23       | 5/7/42        |     0 | 0 / 0        | 300 / 0                        |
+|  50 | write-heavy |   1 | True  | 60.003336 | 3000 / 3001        |      50.013886 | 4/5/40       | 4/6/38        |     0 | 0 / 0        | 2017 / 0                       |
+|  50 | mixed       |   1 | True  | 60.004177 | 3000 / 3001        |      50.013185 | 4/6/13       | 5/7/33        |     0 | 0 / 0        | 1231 / 0                       |
+|  50 | read-heavy  |   2 | True  | 60.003590 | 3000 / 3001        |      50.013675 | 4/6/37       | 5/7/70        |     0 | 0 / 0        | 300 / 0                        |
+|  50 | write-heavy |   2 | True  | 60.000289 | 3000 / 3000        |      49.999759 | 4/6/16       | 5/6/33        |     0 | 0 / 0        | 2017 / 0                       |
+|  50 | mixed       |   2 | False | 60.004952 | 3000 / 2999        |      49.979209 | 4/6/42       | 5/7/49        |     2 | 0 / 0        | 1231 / 0                       |
+|  50 | read-heavy  |   3 | False | 60.005187 | 3000 / 3000        |      49.995678 | 4/6/41       | 5/7/70        |     1 | 0 / 0        | 300 / 0                        |
+|  50 | write-heavy |   3 | True  | 60.005531 | 3000 / 3001        |      50.012056 | 4/6/9        | 5/7/54        |     0 | 0 / 0        | 2017 / 0                       |
+|  50 | mixed       |   3 | True  | 60.004071 | 3000 / 3001        |      50.013274 | 4/6/24       | 5/7/42        |     0 | 0 / 0        | 1231 / 0                       |
+
+### Variation across repetitions
+
+Each range is min / median / max of completed repetitions for the same workload and rate. I include completed failures in these ranges.
+
+| RPS | Mix         | Reps | Successful RPS                    | Read P95 ms | Read P99 ms  | Write P95 ms | Write P99 ms | Drops     |
+| --: | ----------- | ---: | --------------------------------- | ----------- | ------------ | ------------ | ------------ | --------- |
+|  25 | read-heavy  |    3 | 24.999652 / 25.013270 / 25.013848 | 6 / 7 / 7   | 8 / 9 / 9    | 7 / 8 / 8    | 9 / 9 / 10   | 0 / 0 / 0 |
+|  25 | write-heavy |    3 | 24.999923 / 25.013673 / 25.013886 | 5 / 6 / 7   | 7 / 8 / 13   | 6 / 7 / 7    | 9 / 9 / 10   | 0 / 0 / 0 |
+|  25 | mixed       |    3 | 24.999574 / 24.999929 / 25.013276 | 6 / 6 / 7   | 10 / 11 / 13 | 6 / 7 / 8    | 8 / 9 / 15   | 0 / 0 / 0 |
+|  50 | read-heavy  |    3 | 49.995678 / 50.013170 / 50.013675 | 5 / 6 / 6   | 23 / 37 / 41 | 7 / 7 / 7    | 42 / 70 / 70 | 0 / 0 / 1 |
+|  50 | write-heavy |    3 | 49.999759 / 50.012056 / 50.013886 | 5 / 6 / 6   | 9 / 16 / 40  | 6 / 6 / 7    | 33 / 38 / 54 | 0 / 0 / 0 |
+|  50 | mixed       |    3 | 49.979209 / 50.013185 / 50.013274 | 6 / 6 / 6   | 13 / 24 / 42 | 7 / 7 / 7    | 33 / 42 / 49 | 0 / 0 / 2 |
+
+### Resource and dependency observations
+
+Backend CPU use is the cgroup usage delta divided by the time between snapshots. Throttled seconds are cumulative counters that can sum over runqueues. Host busy time excludes idle and I/O wait. Resource samples are coarse, and Redis evalsha percentiles are cumulative server-side statistics. The per-stage JSON retains 100 ms host scheduling samples, one-second VU gauges and reconstructed HTTP timestamps. Reconstructed occupancy estimates simultaneous HTTP requests and omits time k6 spends outside them.
+
+| RPS | Mix and rep   | Actual CPU / quota use | Throttled periods / total | Throttled s | Backend peak MiB | Host busy / CPU PSI peak | VU sample / HTTP peak | PG peak connections / waits | Redis peak ops/s / evalsha P99 µs | k6 CPU peak |
+| --: | ------------- | ---------------------- | ------------------------- | ----------: | ---------------: | ------------------------ | --------------------- | --------------------------- | --------------------------------- | ----------: |
+|  25 | read-heavy 1  | 0.1154 / 23.1%         | 4 / 602                   |       0.309 |            59.98 | 7.66% / 7.85%            | 0 / 2                 | 3 / Client                  | 178 / 57.087                      |       3.02% |
+|  25 | write-heavy 1 | 0.1236 / 24.7%         | 4 / 603                   |       0.260 |            58.86 | 8.00% / 8.50%            | 0 / 2                 | 2 / Client                  | 177 / 60.159                      |       3.32% |
+|  25 | mixed 1       | 0.1191 / 23.8%         | 7 / 603                   |       0.441 |            62.00 | 7.79% / 9.12%            | 0 / 2                 | 2 / Client                  | 178 / 59.135                      |       2.90% |
+|  25 | read-heavy 2  | 0.1233 / 24.7%         | 5 / 602                   |       0.158 |            59.38 | 8.16% / 9.11%            | 0 / 2                 | 3 / Client                  | 178 / 61.183                      |       3.49% |
+|  25 | write-heavy 2 | 0.1308 / 26.2%         | 6 / 603                   |       0.290 |            59.71 | 8.31% / 9.64%            | 0 / 2                 | 2 / Client                  | 177 / 62.207                      |       2.97% |
+|  25 | mixed 2       | 0.1366 / 27.3%         | 8 / 603                   |       0.514 |            59.91 | 8.80% / 8.82%            | 0 / 3                 | 3 / Client                  | 180 / 63.231                      |       3.62% |
+|  25 | read-heavy 3  | 0.1284 / 25.7%         | 6 / 603                   |       0.289 |            58.99 | 8.48% / 9.16%            | 0 / 2                 | 4 / Client                  | 178 / 63.231                      |       3.37% |
+|  25 | write-heavy 3 | 0.1117 / 22.3%         | 5 / 602                   |       0.567 |            58.90 | 7.40% / 9.74%            | 0 / 3                 | 2 / Client                  | 178 / 63.231                      |       2.57% |
+|  25 | mixed 3       | 0.1139 / 22.8%         | 6 / 602                   |       0.310 |            59.38 | 7.52% / 8.38%            | 1 / 2                 | 3 / Client                  | 178 / 62.207                      |       2.87% |
+|  50 | read-heavy 1  | 0.1939 / 38.8%         | 20 / 602                  |       1.746 |            60.41 | 10.71% / 9.50%           | 6 / 10                | 5 / Client                  | 351 / 55.039                      |       4.54% |
+|  50 | write-heavy 1 | 0.2045 / 40.9%         | 26 / 603                  |       2.156 |            60.90 | 10.91% / 10.45%          | 6 / 14                | 5 / Client                  | 350 / 50.175                      |       4.60% |
+|  50 | mixed 1       | 0.2194 / 43.9%         | 22 / 602                  |       1.416 |            58.85 | 11.71% / 10.90%          | 7 / 11                | 5 / Client                  | 352 / 52.223                      |       5.34% |
+|  50 | read-heavy 2  | 0.1979 / 39.6%         | 24 / 602                  |       1.837 |            59.33 | 11.17% / 9.49%           | 7 / 13                | 5 / Client                  | 353 / 52.223                      |       4.68% |
+|  50 | write-heavy 2 | 0.2142 / 42.8%         | 22 / 602                  |       1.667 |            59.10 | 11.20% / 10.44%          | 8 / 13                | 5 / Client                  | 352 / 52.223                      |       4.75% |
+|  50 | mixed 2       | 0.2187 / 43.7%         | 29 / 602                  |       2.558 |            59.61 | 11.55% / 10.78%          | 8 / 16                | 5 / Client                  | 354 / 53.247                      |       5.10% |
+|  50 | read-heavy 3  | 0.2001 / 40.0%         | 24 / 603                  |       1.723 |            59.43 | 11.36% / 9.72%           | 8 / 16                | 5 / Client                  | 353 / 53.247                      |       4.71% |
+|  50 | write-heavy 3 | 0.2321 / 46.4%         | 28 / 603                  |       3.113 |            59.87 | 12.22% / 10.11%          | 8 / 14                | 5 / Client                  | 353 / 54.015                      |       5.60% |
+|  50 | mixed 3       | 0.2156 / 43.1%         | 26 / 602                  |       1.989 |            59.34 | 11.43% / 12.26%          | 8 / 11                | 5 / Client                  | 352 / 54.015                      |       4.95% |
+
+- **25 RPS runner.** Minimum available memory 14,210 MiB, minimum free disk 84.98 GiB, peak sampled host CPU 66.93%, maximum swap 0 MiB. Safety stop none. Scoped cleanup verified.
+- **50 RPS runner.** Minimum available memory 14,148 MiB, minimum free disk 84.97 GiB, peak sampled host CPU 59.09%, maximum swap 0 MiB. Safety stop none. Scoped cleanup verified.
+
+### Delivery failures and comparison at 25 RPS
+
+The original 25 RPS stress run used 300m backend CPU and eight VUs. Its second read-heavy case delivered 24.913736 successful RPS with six dropped iterations, read/write P99 of 164/128 ms, and 6.917 cumulative throttled seconds in the sampled interval. I retain that failure. These runs used different runners and observation windows, so the comparison combines the effects of CPU quota, generator concurrency and host variability.
+
+| Workload    | Original failed stress read/write P99 ms | A/B validation B median read/write P99 ms | New 25 RPS median read/write P99 ms | New timed passes / completed |
+| ----------- | ---------------------------------------- | ----------------------------------------- | ----------------------------------- | ---------------------------- |
+| read-heavy  | 164 / 128                                | 9 / 9                                     | 9 / 9                               | 3 / 3                        |
+| write-heavy | —                                        | 9 / 10                                    | 8 / 9                               | 3 / 3                        |
+| mixed       | —                                        | 9 / 10                                    | 11 / 9                              | 3 / 3                        |
+
+- **25 RPS.** 13,505 successes from 13,505 observed requests and 13,500 scheduled over 540.039104 actual seconds. Error rate 0.000%. HTTP statuses 200 (13,505). Timed/warm-up drops 0/0. Peak reconstructed HTTP occupancy 3.
+- **50 RPS.** 27,005 successes from 27,005 observed requests and 27,000 scheduled over 540.035327 actual seconds. Error rate 0.000%. HTTP statuses 200 (27,005). Timed/warm-up drops 3/0. Peak reconstructed HTTP occupancy 16.
+  - mixed repetition 2: timed signal generator dropped iterations, warm-up signal none. Of 2 timed drop points, 2 had reconstructed HTTP occupancy at or above the 16-VU cap and 2 overlapped a sampled throttle increment.
+  - read-heavy repetition 3: timed signal generator dropped iterations, warm-up signal none. Of 1 timed drop points, 1 had reconstructed HTTP occupancy at or above the 16-VU cap and 1 overlapped a sampled throttle increment.
+
+All three missed arrivals occurred with 16 reconstructed requests in flight and a verified 16-VU maximum. This is evidence that generator concurrency limited delivery at those instants. All three also overlapped a roughly 100 ms sample interval with a backend throttling increment. The two affected cases averaged 200–219m of the 500m backend quota and accumulated 1.723–2.558 throttled seconds. Their mean host CPU was 11.36–11.55%, and k6 sampled CPU peaked at 4.71–5.10% of one CPU. These averages do not resolve short scheduling effects. The overlap supports a relationship between backend stalls and VU occupancy, without establishing what caused every stall. I made no retries or configuration changes.
+
+All 40,510 observed timed requests returned HTTP 200 and passed response checks. I verified 16,961 final record-stage values with zero persistence mismatches. PostgreSQL showed at most five sampled connections and only Client wait events. Redis showed zero sampled evictions, blocked clients or rejected connections. k6 cgroup memory peaked at 28.05 MiB across the timed cases. Both runners recorded four logical CPUs and 88.01 GiB initial free workspace and Docker disk. The preserved environment records contain full tool versions and image identities.
+
+I preserved the two artifacts beyond expiration. The manifest records original checksums and the large telemetry files use deterministic gzip. The original stress, soak and A/B evidence remains intact.
+
+### Proposed Kubernetes benchmark
+
+I propose a separately approved reliability run on a disposable kind cluster with the current Helm resource and rollout defaults. I would exercise a healthy rolling update, an intentionally unready revision, a manual rollback to the recorded healthy revision, and replacement of one benchmark pod. I would repeat each case three times and drive independent readiness and authenticated data probes through a stable Service-backed path. I would capture actual failures, longest consecutive failure streak, disruption intervals, deployment and pod readiness, controller detection time, and time to sustained application recovery. I would preserve sanitized timing and Kubernetes status evidence and clean up the run-owned cluster. Before launch I would wire the existing failed-deployment case to wait for the controller failure condition and confirm the probes remain on the same Service address before and after pod replacement.
+
 ## Historical GitHub Actions
 
 | Workflow cohort       | Successful main pushes | Wall P50 | Wall P95 | Job queue evidence                             |

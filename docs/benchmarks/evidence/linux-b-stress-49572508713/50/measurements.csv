@@ -1,0 +1,10 @@
+configuration,workload,passed,successful_requests,scheduled_requests,requests,k6_elapsed_seconds,actual_successful_requests_per_second,dropped_iterations,unexpected_error_fraction,first_failure_signal
+B-read-heavy-1,read-heavy,True,3001,3000,3001,60.004195354000004,50.013169617479875,0,0.0,
+B-write-heavy-1,write-heavy,True,3001,3000,3001,60.003336105,50.01388580709149,0,0.0,
+B-mixed-1,mixed,True,3001,3000,3001,60.004177032,50.013184888771626,0,0.0,
+B-read-heavy-2,read-heavy,True,3001,3000,3001,60.003589584000004,50.01367452856885,0,0.0,
+B-write-heavy-2,write-heavy,True,3000,3000,3000,60.000289116,49.999759071160945,0,0.0,
+B-mixed-2,mixed,False,2999,3000,2999,60.004951501,49.979208798294266,2,0.0,generator dropped iterations
+B-read-heavy-3,read-heavy,False,3000,3000,3000,60.005186841000004,49.99567800612491,1,0.0,generator dropped iterations
+B-write-heavy-3,write-heavy,True,3001,3000,3001,60.005531352,50.01205609522489,0,0.0,
+B-mixed-3,mixed,True,3001,3000,3001,60.004070527,50.01327366032012,0,0.0,
