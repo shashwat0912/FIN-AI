@@ -322,3 +322,20 @@ class Monitor:
         except (OSError, RuntimeError, TimeoutError, ValueError, IndexError, KeyError, StopIteration) as error:
             if not self.stop.is_set():
                 self.reason = f'resource monitor failed ({type(error).__name__})'
+
+
+def failure_locations(error):
+    """Keep code locations without exception messages, locals or command arguments."""
+    locations = []
+    seen = set()
+    while error is not None and id(error) not in seen:
+        seen.add(id(error))
+        trace = error.__traceback__
+        while trace is not None:
+            code = trace.tb_frame.f_code
+            if Path(code.co_filename).name in ('reliability.py', 'bench.py'):
+                locations.append({'exception_type': type(error).__name__,
+                                  'function': code.co_name, 'line': trace.tb_lineno})
+            trace = trace.tb_next
+        error = error.__cause__ or error.__context__
+    return locations

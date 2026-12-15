@@ -13,7 +13,7 @@ import shutil
 import sys
 import tempfile
 
-from common import BENCH, ROOT, Monitor, disk_free_gib, dump, linux_docker_root, local_docker, out, preflight, run, utc
+from common import failure_locations, BENCH, ROOT, Monitor, disk_free_gib, dump, linux_docker_root, local_docker, out, preflight, run, utc
 sys.path[:0] = [str(BENCH / part) for part in ('datasets', 'containers', 'kubernetes')]
 from api_bench import K6_IMAGE, MIXES, PLATEAUS, full_api, hosted_api, pilot
 from reliability import Cluster, reliability
@@ -188,6 +188,7 @@ def execute(args):
                 status = 'complete'
         except (Exception, KeyboardInterrupt) as error:
             metadata['failure_type'] = type(error).__name__
+            metadata['failure_locations'] = failure_locations(error)
             raise
         finally:
             try:

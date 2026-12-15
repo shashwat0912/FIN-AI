@@ -107,3 +107,28 @@ empty_slice = SimpleNamespace(kube_json=lambda *_: {
     'items': [{'metadata': {'name': 'empty', 'uid': 'id', 'resourceVersion': '1'}, 'endpoints': None}]})
 assert Cluster.endpoints(empty_slice)[0]['endpoints'] == []
 print('An EndpointSlice with null endpoints is recorded as an empty endpoint set.')
+
+for fields in ({}, {'endpoints': None}, {'endpoints': []},
+               {'endpoints': [{'addresses': ['10.0.0.1'], 'targetRef': None, 'conditions': None}]}):
+    observer = SimpleNamespace(kube_json=lambda *_, fields=fields: {
+        'items': [{'metadata': {'name': 'slice', 'uid': 'id', 'resourceVersion': '2'}, **fields}]})
+    result = Cluster.endpoints(observer)[0]['endpoints']
+    assert len(result) == (1 if fields.get('endpoints') else 0)
+    if result:
+        assert result[0]['pod'] is None and result[0]['conditions'] == {}
+for items in ({}, {'items': None}, {'items': []}):
+    observer = SimpleNamespace(kube_json=lambda *_, items=items: items)
+    assert Cluster.endpoints(observer) == []
+    assert Cluster.events(observer) == []
+
+from common import failure_locations
+namespace = {}
+exec(compile("def observer_failure():\n    raise TypeError('fixture credential must stay private')",
+             "reliability.py", "exec"), namespace)
+try:
+    namespace['observer_failure']()
+except TypeError as error:
+    locations = failure_locations(error)
+    assert locations == [{'exception_type': 'TypeError', 'function': 'observer_failure', 'line': 2}]
+    assert 'credential' not in json.dumps(locations)
+print('EndpointSlice missing/null/empty/populated cases and sanitized exception locations passed.')

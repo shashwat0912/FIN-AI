@@ -131,7 +131,7 @@ class Probes:
                     row = future.result()
                     writer.writerow(row)
                     self.rows.append(row)
-        except (OSError, ValueError, RuntimeError) as error:
+        except Exception as error:
             self.error = error
 
     def request(self, kind, index):
@@ -311,15 +311,15 @@ class Cluster:
 
     def events(self):
         rows = []
-        for event in self.kube_json('get', 'events')['items']:
-            obj = event['involvedObject']
+        for event in (self.kube_json('get', 'events').get('items') or []):
+            obj = event.get('involvedObject') or {}
             rows.append({
                 'uid': event['metadata']['uid'], 'object': obj.get('name'), 'object_kind': obj.get('kind'),
                 'reason': event.get('reason'), 'type': event.get('type'), 'count': event.get('count', 1),
                 'first_at': event.get('firstTimestamp') or event.get('eventTime'),
                 'last_at': event.get('lastTimestamp') or event.get('eventTime'),
                 'readiness_failure': event.get('reason') == 'Unhealthy' and
-                event.get('message', '').startswith('Readiness probe failed'),
+                (event.get('message') or '').startswith('Readiness probe failed'),
             })
         return rows
 
@@ -327,10 +327,10 @@ class Cluster:
         slices = self.kube_json('get', 'endpointslices', '-l', f'kubernetes.io/service-name={BACKEND}')
         return [{'name': item['metadata']['name'], 'uid': item['metadata']['uid'],
                  'resource_version': item['metadata']['resourceVersion'],
-                 'endpoints': [{'pod': ep.get('targetRef', {}).get('name'),
-                                'addresses': ep['addresses'], 'conditions': ep.get('conditions', {})}
+                 'endpoints': [{'pod': (ep.get('targetRef') or {}).get('name'),
+                                'addresses': ep['addresses'], 'conditions': ep.get('conditions') or {}}
                                for ep in (item.get('endpoints') or [])]}
-                for item in slices.get('items', [])]
+                for item in (slices.get('items') or [])]
 
     def snapshot(self, *, missing=False):
         deployments = self.kube_json('get', 'deployment', BACKEND, FRONTEND, missing=missing)
@@ -349,28 +349,28 @@ class Cluster:
                 'intentional_unready_config': any(
                     env.get('secretRef', {}).get('name') == self.broken
                     for env in entry['spec']['template']['spec']['containers'][0].get('envFrom', [])),
-                'status': {**{key: entry.get('status', {}).get(key) for key in
+                'status': {**{key: (entry.get('status') or {}).get(key) for key in
                             ('observedGeneration', 'updatedReplicas', 'readyReplicas', 'replicas')},
                            'conditions': [{key: cond.get(key) for key in
                                           ('type', 'status', 'reason', 'lastTransitionTime', 'lastUpdateTime')}
-                                          for cond in entry.get('status', {}).get('conditions', [])]},
-            } for entry in deployments.get('items', [])],
+                                          for cond in ((entry.get('status') or {}).get('conditions') or [])]},
+            } for entry in (deployments.get('items') or [])],
             'pods': [{
                 'name': pod['metadata']['name'],
                 'service': pod['metadata'].get('labels', {}).get('app.kubernetes.io/component'),
                 'created': pod['metadata']['creationTimestamp'],
                 'deleting': pod['metadata'].get('deletionTimestamp'),
                 'resources': [c.get('resources', {}) for c in pod['spec']['containers']],
-                'phase': pod['status'].get('phase'),
-                'ready_at': next((c['lastTransitionTime'] for c in pod['status'].get('conditions', [])
+                'phase': (pod.get('status') or {}).get('phase'),
+                'ready_at': next((c['lastTransitionTime'] for c in (pod.get('status') or {}).get('conditions') or []
                                   if c['type'] == 'Ready' and c['status'] == 'True'), None),
                 'container_started_at': next((s['state']['running']['startedAt']
-                    for s in pod['status'].get('containerStatuses', []) if 'running' in s['state']), None),
-                'container_restarts': sum(s['restartCount'] for s in pod['status'].get('containerStatuses', [])),
-                'oom_killed': any(any(state.get('terminated', {}).get('reason') == 'OOMKilled'
-                                  for state in (s['state'], s.get('lastState', {})))
-                                  for s in pod['status'].get('containerStatuses', [])),
-            } for pod in pods.get('items', [])],
+                    for s in (pod.get('status') or {}).get('containerStatuses') or [] if (s.get('state') or {}).get('running')), None),
+                'container_restarts': sum(s['restartCount'] for s in (pod.get('status') or {}).get('containerStatuses') or []),
+                'oom_killed': any(any((state.get('terminated') or {}).get('reason') == 'OOMKilled'
+                                  for state in (s.get('state') or {}, s.get('lastState') or {}))
+                                  for s in (pod.get('status') or {}).get('containerStatuses') or []),
+            } for pod in (pods.get('items') or [])],
         }
 
     def close(self):
