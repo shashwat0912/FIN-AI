@@ -128,3 +128,55 @@ with tempfile.TemporaryDirectory() as directory:
             raise AssertionError('Inspection did not stop before HTTP execution')
     assert len(rows)==1
 print('The Docker validation path inspects the shared command and prevents HTTP execution.')
+
+for block in (1, 2, 3):
+    calls = []
+    stack = SimpleNamespace(name='project', guard=SimpleNamespace(extra=None, check=lambda: None),
+                            hosted_resource_sample=lambda: {},
+                            invoke=lambda *args, **kwargs: SimpleNamespace(stdout=''),
+                            start=lambda _: None, stop=lambda _: None)
+    with tempfile.TemporaryDirectory(dir=Path(tempfile.gettempdir()).resolve()) as directory:
+        def measure(stack, fixture, target, stage, accounts, **kwargs):
+            target.mkdir()
+            calls.append((target.parent.name, stage.seconds, stage.vus, stage.reads))
+            return {'passed': False, 'outcomes': {}, 'persistence': {'final_values_with_mismatch': 0}}
+        with patch.multiple(diagnostic, out=lambda *args: '[{"Id":"image"}]',
+                            run=lambda *args, **kwargs: None, start_api=lambda *args: None,
+                            backend_settings=lambda *args: {}, reseed=lambda *args: {},
+                            validate_api=lambda *args: None, validate_quotas=lambda *args: None,
+                            k6=measure, telemetry=lambda *args: None), patch('diagnostic_artifact.validate', lambda *args: {}):
+            diagnostic.diagnostic_block(stack, None, Path(directory), '2026-12-14', block, validation=True)
+        timed=[name for name,seconds,_,_ in calls if seconds==60]
+        assert timed==list(diagnostic.VALIDATION_ORDERS[block]) and len(calls)==12
+        assert set(timed)=={f'{c}-{m}' for c in ('A','B') for m in diagnostic.MIXES}
+        for name,seconds,vus,reads in calls:
+            assert vus==16 and reads==diagnostic.MIXES[name.split('-',1)[1]]
+        for index in range(0,6,2):
+            assert timed[index].split('-',1)[1]==timed[index+1].split('-',1)[1]
+orders=diagnostic.VALIDATION_ORDERS
+first=[name[0] for order in orders.values() for name in order[::2]]
+assert first.count('A')==5 and first.count('B')==4
+print('Paired validation covers all 18 measurements with adjacent workload pairs and fixed counterbalanced order.')
+
+from diagnostic_artifact import export
+with tempfile.TemporaryDirectory(dir=Path(tempfile.gettempdir()).resolve()) as directory:
+    root=Path(directory)/'source'
+    root.mkdir()
+    (root/'experiment.json').write_text('{"experiment_type":"ab-validation"}')
+    (root/'results.json').write_text('[{},{},{},{},{},{}]')
+    for case in diagnostic.VALIDATION_ORDERS[1]:
+        path=root/case/'timed'
+        path.mkdir(parents=True)
+        (path/'result.json').write_text('{"requests":1,"passed":false}')
+        (path/'requests.json').write_text('[{"duration_ms":10}]')
+    with patch.dict(os.environ, {'MEASURE_OUTCOME':'success'}):
+        export(root,Path(directory)/'share')
+    assert len((Path(directory)/'share/measurements.csv').read_text().splitlines())==7
+    (root/'B-mixed/timed/requests.json').write_text('[{"csrf_token":"private material"}]')
+    try:
+        export(root,Path(directory)/'rejected')
+    except ValueError:
+        assert not (Path(directory)/'rejected').exists()
+    else:
+        raise AssertionError('Sensitive A/B evidence was accepted')
+print('All six A/B cases export and sanitization rejects sensitive paired evidence before publication.')

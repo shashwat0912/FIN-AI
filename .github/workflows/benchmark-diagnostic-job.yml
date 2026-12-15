@@ -6,6 +6,9 @@ name: FIN-AI diagnostic block
       block:
         type: number
         required: true
+      command:
+        type: string
+        default: diagnostic
 
 permissions:
   contents: read
@@ -17,7 +20,8 @@ jobs:
       github.repository == 'shashwat0912/FIN-AI' && github.actor == 'shashwat0912' &&
       github.event_name == 'push' && github.ref == 'refs/heads/perf/reproducible-benchmarks' &&
       github.run_attempt == 1 &&
-      github.event.head_commit.message == 'chore(benchmarks): run Linux CPU diagnostics'
+      ((inputs.command == 'diagnostic' && github.event.head_commit.message == 'chore(benchmarks): run Linux CPU diagnostics') ||
+      (inputs.command == 'paired-validation' && github.event.head_commit.message == 'chore(benchmarks): run Linux A B validation'))
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     defaults:
@@ -36,11 +40,12 @@ jobs:
         timeout-minutes: 22
         env:
           BLOCK: ${{ inputs.block }}
+          COMMAND: ${{ inputs.command }}
         run: |
           test "$RUNNER_ENVIRONMENT" = github-hosted
           test "$(uname -s):$(uname -m)" = Linux:x86_64
           umask 077
-          if ! python3 benchmarks/scripts/bench.py diagnostic --block "$BLOCK" --anchor 2026-12-14 \
+          if ! python3 benchmarks/scripts/bench.py "$COMMAND" --block "$BLOCK" --anchor 2026-12-14 \
               --out "$RUNNER_TEMP/finai-api-raw" > "$RUNNER_TEMP/finai-api-private.log" 2>&1; then
             printf '%s\n' 'Diagnostic block stopped. See the sanitized evidence.'
             exit 1
@@ -96,7 +101,7 @@ jobs:
         timeout-minutes: 3
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: fin-ai-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}-block-${{ inputs.block }}
+          name: fin-ai-${{ inputs.command == 'diagnostic' && 'diagnostic' || 'ab-validation' }}-${{ github.run_id }}-${{ github.run_attempt }}-block-${{ inputs.block }}
           path: ${{ steps.evidence.outcome == 'success' && format('{0}/finai-api-share/', runner.temp) || format('{0}/finai-api-status/', runner.temp) }}
           retention-days: 7
           if-no-files-found: error

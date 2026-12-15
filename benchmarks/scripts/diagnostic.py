@@ -8,7 +8,7 @@ import sys
 import threading
 import time
 
-from api_bench import (FULL_ACCOUNTS, K6_IMAGE, Stage, k6, reseed, start_api,
+from api_bench import (FULL_ACCOUNTS, K6_IMAGE, MIXES, Stage, k6, reseed, start_api,
                        validate_api, validate_quotas)
 from common import BENCH, dump, out, run, utc
 from stack import cgroup, redis_metrics
@@ -20,6 +20,11 @@ ORDERS = {1: ('control', 'A', 'B', 'C'), 2: ('C', 'B', 'A', 'control'),
           3: ('A', 'control', 'C', 'B')}
 REQUEST = re.compile(r'D\|(\d+)\|(\d+)\|([01])\|(\d+)\|(read|write)\|(budgets|goals)')
 INSPECTION_FLAGS = ('inspect', '--include-system-env-vars', '--execution-requirements')
+VALIDATION_ORDERS = {
+    1: ('A-read-heavy', 'B-read-heavy', 'B-write-heavy', 'A-write-heavy', 'A-mixed', 'B-mixed'),
+    2: ('A-write-heavy', 'B-write-heavy', 'B-mixed', 'A-mixed', 'B-read-heavy', 'A-read-heavy'),
+    3: ('A-mixed', 'B-mixed', 'A-read-heavy', 'B-read-heavy', 'B-write-heavy', 'A-write-heavy'),
+}
 
 
 def inspect_scenario(command, guard=None):
@@ -154,11 +159,15 @@ def telemetry(target, result):
     dump(target / 'metrics.json', points)
 
 
-def diagnostic_block(stack, fixture, dest, anchor, block):
+def diagnostic_block(stack, fixture, dest, anchor, block, *, validation=False):
     from diagnostic_artifact import validate
     image = json.loads(out('docker', 'image', 'inspect', f"finai-bench/backend:{stack.name}"))[0]['Id']
-    dump(dest / 'experiment.json', {'block': block, 'order': ORDERS[block], 'backend_image': image,
-                                    'configs': {name: {'cpu': cpu, 'vus': vus} for name, (cpu, vus) in CONFIGS.items()}})
+    order = VALIDATION_ORDERS[block] if validation else ORDERS[block]
+    configurations = {name: CONFIGS[name.split('-', 1)[0]] for name in order}
+    dump(dest / 'experiment.json', {'block': block, 'order': order, 'backend_image': image,
+                                    'experiment_type': 'ab-validation' if validation else 'diagnostic',
+                                    'configs': {name: {'cpu': cpu, 'vus': vus}
+                                                for name, (cpu, vus) in configurations.items()}})
     results = []
     def resources():
         sample = stack.hosted_resource_sample()
@@ -167,10 +176,11 @@ def diagnostic_block(stack, fixture, dest, anchor, block):
         sample['redis_commands'] = redis_metrics(redis.stdout)
         return sample
 
-    for name in ORDERS[block]:
+    for name in order:
         stack.guard.extra = None
         stack.stop('backend')
-        cpu, vus = CONFIGS[name]
+        cpu, vus = configurations[name]
+        workload = name.split('-', 1)[1] if validation else 'read-heavy'
         stack.start('backend')
         container = stack.invoke('ps', '-q', 'backend').stdout.strip()
         run(['docker', 'update', '--cpus', str(cpu), container], guard=stack.guard)
@@ -187,8 +197,11 @@ def diagnostic_block(stack, fixture, dest, anchor, block):
         for warm, seconds in ((True, 15), (False, 60)):
             target = config / ('warmup' if warm else 'timed')
             observer = Observation(stack, container, cpu, image, vus)
-            result = k6(stack, fixture, target, Stage(25, seconds, vus, 90, offset=0 if warm else 375),
+            result = k6(stack, fixture, target, Stage(25, seconds, vus, MIXES[workload], offset=0 if warm else 375),
                         FULL_ACCOUNTS, warm=warm, hosted=True, diagnostic=observer)
+            if validation:
+                result.update(workload=workload, configuration=name.split('-', 1)[0])
+                dump(target / 'result.json', result)
             telemetry(target, result)
             if result['outcomes'].get('response_correctness'):
                 raise RuntimeError('Diagnostic response correctness failed')

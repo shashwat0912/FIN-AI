@@ -9,7 +9,8 @@ import sys
 
 from pilot_artifact import read, save
 
-CONFIGS = ('control', 'A', 'B', 'C')
+CONFIGS = ('control', 'A', 'B', 'C') + tuple(
+    f'{config}-{mix}' for config in ('A', 'B') for mix in ('read-heavy', 'write-heavy', 'mixed'))
 STAGES = ('warmup', 'timed')
 COMMON = ('environment.json', 'preflight.json', 'experiment.json', 'results.json', 'resources.jsonl')
 CONFIG_FILES = ('dataset.json', 'correctness.json', 'quota-checks.json')
@@ -48,8 +49,9 @@ def export(source, target):
     selected = validate(source)
     stages = [selected[f'{name}/timed/result.json'] | {'configuration': name}
               for name in CONFIGS if f'{name}/timed/result.json' in selected]
+    expected = 6 if selected.get('experiment.json', {}).get('experiment_type') == 'ab-validation' else 4
     if os.environ.get('MEASURE_OUTCOME') == 'success' and (
-            len(stages) != 4 or len(selected.get('results.json', [])) != 4):
+            len(stages) != expected or len(selected.get('results.json', [])) != expected):
         raise ValueError('Incomplete diagnostic block')
     for stage in stages:
         name = stage['configuration']
@@ -60,7 +62,7 @@ def export(source, target):
         path = target / name
         path.parent.mkdir(parents=True, exist_ok=True)
         save(path, value)
-    columns = ('configuration', 'passed', 'successful_requests', 'scheduled_requests', 'requests',
+    columns = ('configuration', 'workload', 'passed', 'successful_requests', 'scheduled_requests', 'requests',
                'k6_elapsed_seconds', 'actual_successful_requests_per_second', 'dropped_iterations',
                'unexpected_error_fraction', 'first_failure_signal')
     with (target / 'measurements.csv').open('w', newline='') as stream:
@@ -70,7 +72,7 @@ def export(source, target):
             writer.writerow({key: stage.get(key) for key in columns})
     (target / 'report.md').write_text(
         '# FIN-AI CPU and VU diagnostic block\n\n'
-        f'I recorded {len(stages)} of four timed measurements. '
+        f'I recorded {len(stages)} of {expected} timed measurements. '
         f'{sum(stage["passed"] for stage in stages)} passed verification.\n'
         '\nThe selected JSON includes quotas, timing, scheduling, cgroup and correctness evidence.\n')
 
