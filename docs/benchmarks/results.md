@@ -13,7 +13,8 @@ The planned pilot load is nine minutes of authenticated measurements plus two mi
 | Mac pilot latency, throughput, errors, correctness and persistence | Unmeasured. The safety stop occurred before k6 sent traffic. |
 | Mac pilot PostgreSQL, Redis and container resources under load     | Unmeasured. The run ended before the isolated stack started. |
 | Hosted API baseline and load                                       | Measured at 2 and 15 requests/s on Linux                     |
-| Stress, soak and observed saturation                               | Pending separate approval                                    |
+| Hosted stress                                                      | 10 RPS passed, 25 RPS stopped on dropped iterations          |
+| Soak and observed saturation                                       | Pending separate approval                                    |
 | Container startup, image sizes and resource consumption            | Pending approved local execution                             |
 | Kubernetes rollout, rollback and service disruption                | Pending approved local kind execution                        |
 | Historical cloud billing and deployment projections                | No billing export or approved API retrieval in this phase    |
@@ -115,7 +116,91 @@ Baseline recorded 9 of 9 measurements. The monitor recorded no safety stop. Scop
 
 Load recorded 9 of 9 measurements. The monitor recorded no safety stop. Scoped cleanup was verified.
 
-Container sampling includes the monitoring workload and can miss short spikes. Node.js event-loop delay and utilization were unavailable. I verified 15 offered RPS for all three workload mixes on the reported load runner. The benchmark does not establish a saturation point. Stress, soak and Kubernetes reliability remain unmeasured.
+Container sampling includes the monitoring workload and can miss short spikes. Node.js event-loop delay and utilization were unavailable. I verified 15 offered RPS for all three workload mixes on the reported load runner. The benchmark does not establish a saturation point. Soak and Kubernetes reliability remain unmeasured.
+
+## Hosted stress benchmark
+
+I ran the stress launch once on December 15, 2026, at commit `50b12f2fd4b30d1f928ab2fc669c5055ef407f46`. The 10 RPS plateau passed all nine measurements. The 25 RPS job stopped after its second read-heavy repetition recorded six dropped iterations. The dependent 50, 75 and 100 RPS jobs were skipped. I retained the zero-drop verification requirement and made no benchmark parameter changes during execution.
+
+The highest verified stress plateau across all three mixes is 10 offered RPS. The earlier load run separately verified 15 offered RPS. These measurements leave the stress capacity above 10 RPS unresolved.
+
+[Actions run](https://github.com/shashwat0912/FIN-AI/actions/runs/49403855377). The successful and failed job artifacts are preserved below.
+
+| Plateau | Job outcome | Measurements | Artifact                                                                                          | Preserved evidence                                                |
+| ------: | ----------- | ------------ | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+|      10 | success     | 9/9 passing  | [Artifact](https://github.com/shashwat0912/FIN-AI/actions/runs/49403855377/artifacts/16815343858) | [JSON, CSV and report](evidence/linux-api-stress-49403855377-10/) |
+|      25 | failure     | 1/2 passing  | [Artifact](https://github.com/shashwat0912/FIN-AI/actions/runs/49403855377/artifacts/16817486187) | [JSON, CSV and report](evidence/linux-api-stress-49403855377-25/) |
+
+### Runner and fixture
+
+Both jobs reported four logical CPUs on an AMD EPYC 9V74 80-Core Processor, x86-64, 15.61 GiB RAM, and 84.75 GiB initial free space on both workspace and Docker storage. Both used Ubuntu 24.04.5 LTS, kernel `7.0.0-1020-azure`, runner image `ubuntu24 20261129.29.1`, Docker 28.0.4, Compose 2.38.2, Python 3.12.3, Node 22.24.0, PostgreSQL 15.20, Redis 7.4.12, and `grafana/k6:2.1.0`. The per-job environment records retain all image IDs and support-image digests.
+
+I used 1,200 accounts, 120,000 transactions, 1,200 budgets and 1,200 goals, seed 626 and anchor `2026-12-14`. Both jobs passed fixture ownership, JWT, CSRF, cross-user isolation and shared IP and per-user limiter checks. Each measured stage followed a 15-second warm-up and fresh deterministic fixtures. The 10 RPS job used four VUs and the 25 RPS job used eight VUs, as configured.
+
+### Individual measurements
+
+Successful throughput uses observed successful requests divided by k6 elapsed time. Each row is one 60-second repetition. Latency values are milliseconds.
+
+| RPS | Workload    | Repetition | Pass  | Elapsed s | Nominal / observed | Successful RPS | Read P50/P95/P99 | Write P50/P95/P99 | Drops |
+| --: | ----------- | ---------: | ----- | --------: | -----------------: | -------------: | ---------------- | ----------------- | ----: |
+|  10 | read-heavy  |          1 | True  | 60.005388 |          600 / 601 |      10.015767 | 6/8/49           | 7/10/54           |     0 |
+|  10 | read-heavy  |          2 | True  | 60.004817 |          600 / 601 |      10.015863 | 5/7/58           | 6/8/12            |     0 |
+|  10 | read-heavy  |          3 | True  | 60.005067 |          600 / 601 |      10.015821 | 5/7/33           | 6/8/36            |     0 |
+|  10 | write-heavy |          1 | True  | 60.006399 |          600 / 601 |      10.015598 | 5/7/17           | 6/8/79            |     0 |
+|  10 | write-heavy |          2 | True  | 60.005598 |          600 / 601 |      10.015732 | 5/7/140          | 6/8/37            |     0 |
+|  10 | write-heavy |          3 | True  | 60.001100 |          600 / 600 |       9.999817 | 5/6/18           | 6/8/23            |     0 |
+|  10 | mixed       |          1 | True  | 60.000992 |          600 / 600 |       9.999835 | 5/7/19           | 6/8/23            |     0 |
+|  10 | mixed       |          2 | True  | 60.000982 |          600 / 600 |       9.999836 | 5/6/8            | 6/8/13            |     0 |
+|  10 | mixed       |          3 | True  | 60.005404 |          600 / 601 |      10.015765 | 5/6/8            | 6/8/37            |     0 |
+|  25 | read-heavy  |          1 | True  | 60.009096 |        1500 / 1501 |      25.012875 | 5/8/58           | 6/14/98           |     0 |
+|  25 | read-heavy  |          2 | False | 60.007059 |        1500 / 1495 |      24.913736 | 4/10/164         | 5/50/128          |     6 |
+
+### Variation across repetitions
+
+Values below are min / median / max. The 25 RPS summaries cover only two completed read-heavy repetitions, including the failed repetition. The remaining 25 RPS repetitions and workloads are unmeasured.
+
+| RPS | Workload    |   n | Successful RPS                    | Read P50        | Read P95         | Read P99             | Write P50       | Write P95          | Write P99            |
+| --: | ----------- | --: | --------------------------------- | --------------- | ---------------- | -------------------- | --------------- | ------------------ | -------------------- |
+|  10 | read-heavy  |   3 | 10.015767 / 10.015821 / 10.015863 | 5.0 / 5.0 / 6.0 | 7.0 / 7.0 / 8.0  | 33.0 / 49.0 / 58.0   | 6.0 / 6.0 / 7.0 | 8.0 / 8.0 / 10.0   | 12.0 / 36.0 / 54.0   |
+|  10 | write-heavy |   3 | 9.999817 / 10.015598 / 10.015732  | 5.0 / 5.0 / 5.0 | 6.0 / 7.0 / 7.0  | 17.0 / 18.0 / 140.0  | 6.0 / 6.0 / 6.0 | 8.0 / 8.0 / 8.0    | 23.0 / 37.0 / 79.0   |
+|  10 | mixed       |   3 | 9.999835 / 9.999836 / 10.015765   | 5.0 / 5.0 / 5.0 | 6.0 / 6.0 / 7.0  | 8.0 / 8.0 / 19.0     | 6.0 / 6.0 / 6.0 | 8.0 / 8.0 / 8.0    | 13.0 / 23.0 / 37.0   |
+|  25 | read-heavy  |   2 | 24.913736 / 24.963305 / 25.012875 | 4.0 / 4.5 / 5.0 | 8.0 / 9.0 / 10.0 | 58.0 / 111.0 / 164.0 | 5.0 / 5.5 / 6.0 | 14.0 / 32.0 / 50.0 | 98.0 / 113.0 / 128.0 |
+
+All 8,402 completed timed requests returned correct HTTP 200 responses. There were zero timed 429s, other HTTP errors or transport errors. PostgreSQL final values matched 3,002 successful record-stage write checks. All eleven completed warm-ups had zero response errors, dropped iterations and persistence mismatches.
+
+At 10 RPS, 5,406 requests were observed against 5,400 nominally scheduled, with no dropped iterations. At 25 RPS, the two repetitions observed 1,501 and 1,495 requests against 1,500 nominally scheduled each. The second delivered 99.667% of nominal requests and k6 exited 0, while the hosted verification gate failed on six dropped iterations. The k6 counter and correctness log agreed in every completed measurement. The preserved CSV includes elapsed time and the observed-minus-scheduled count.
+
+### P99 and resource correlation
+
+Each resource window below includes samples whose host timestamp fell within the repetition start and end timestamps. The monitoring commands run sequentially, so the samples are not instantaneous. There were seven or eight samples per timed repetition.
+
+| RPS | Workload    | Rep | Read / write P99 ms | Host CPU peak | Backend CPU peak | Throttled periods / periods | Throttled time s | PG connections / active | Redis ops/s peak | k6 CPU peak |
+| --: | ----------- | --: | ------------------- | ------------: | ---------------: | --------------------------- | ---------------: | ----------------------- | ---------------: | ----------: |
+|  10 | read-heavy  |   1 | 49 / 54             |         5.56% |           14.18% | 12 / 487                    |            1.161 | 2 / 0                   |               74 |       1.56% |
+|  10 | read-heavy  |   2 | 58 / 12             |        17.56% |            6.79% | 14 / 567                    |            1.022 | 2 / 0                   |               73 |       1.57% |
+|  10 | read-heavy  |   3 | 33 / 36             |         5.03% |            4.84% | 8 / 486                     |            0.410 | 2 / 0                   |               74 |       1.73% |
+|  10 | write-heavy |   1 | 17 / 79             |         8.06% |            5.07% | 15 / 486                    |            2.054 | 2 / 1                   |               74 |       1.64% |
+|  10 | write-heavy |   2 | 140 / 37            |        17.90% |           13.96% | 17 / 567                    |            1.461 | 2 / 0                   |               74 |       1.61% |
+|  10 | write-heavy |   3 | 18 / 23             |         4.51% |           11.35% | 15 / 539                    |            0.680 | 3 / 1                   |               72 |       1.30% |
+|  10 | mixed       |   1 | 19 / 23             |         3.77% |            4.50% | 12 / 486                    |            0.618 | 2 / 0                   |               74 |       1.59% |
+|  10 | mixed       |   2 | 8 / 13              |         3.51% |            6.13% | 13 / 561                    |            0.834 | 3 / 1                   |               74 |       1.50% |
+|  10 | mixed       |   3 | 8 / 37              |         2.26% |            7.65% | 10 / 486                    |            0.785 | 2 / 0                   |               72 |       1.31% |
+|  25 | read-heavy  |   1 | 58 / 98             |         8.04% |           13.85% | 32 / 490                    |            3.053 | 5 / 0                   |              181 |       3.37% |
+|  25 | read-heavy  |   2 | 164 / 128           |        19.85% |           15.32% | 48 / 570                    |            6.917 | 5 / 0                   |              178 |       3.23% |
+
+In the two 25 RPS read-heavy repetitions, read P99 rose from 58 to 164 ms and write P99 from 98 to 128 ms. Backend throttling rose from 32/490 sampled cgroup periods to 48/570, with throttled time increasing from 3.053 to 6.917 seconds. Backend sampled CPU peaked at 13.85% and 15.32% of one CPU against its 0.3 CPU quota. This associates the longer tail with greater backend throttling in that repetition. The samples cannot establish a request-level causal relationship.
+
+The failed repetition had a 19.85% sampled host CPU peak and at least 14,683 MiB available RAM. PostgreSQL showed at most five connections, zero sampled active benchmark connections and only Client wait samples. Block read time increased by 0.066 ms across those samples, with zero rollback increase. Redis reached 178 ops/s with zero evictions or rejected connections. Its INFO output supplied no command-latency or percentile fields in these runs, so Redis latency cannot be correlated directly.
+
+k6 had eight configured VUs, six dropped iterations, a sampled CPU peak of 3.23%, about 18.95 MiB sampled memory, and zero sampled cgroup throttling. Dropped iterations show that k6 could not start all arrivals. The artifact has no active-VU time series or per-request timing points, so I cannot establish whether all eight VUs were occupied at the drop times. Backend stalls, runner scheduling and the fixed generator limits remain possible contributors. There is no timed rate-limit response, sampled host memory pressure or sustained host CPU safety breach to explain the stop. The evidence verifies a workload delivery failure and backend throttling without establishing application or hardware saturation.
+
+At 10 RPS, write-heavy repetition two already showed a 140 ms read P99 with only 60 read responses. Its host CPU peaked at 17.90%, and backend throttling was 17/567 sampled periods. The same mix in repetition one had a 17 ms read P99 despite greater cumulative throttled time. P99 therefore varied within a plateau as well as between plateaus. I have not attributed all tail growth to one resource.
+
+The 10 RPS monitor recorded a brief 96.74% host CPU sample during setup and traffic sampling, with no sustained-CPU stop. Minimum available RAM was 14,377 MiB and minimum disk was 81.96 GiB. At 25 RPS, those figures were 54.94%, 14,360 MiB and 82.23 GiB. Both jobs kept zero swap, normal memory pressure, and zero host OOM counter increases. Scoped cleanup was verified for both jobs. The failure was the dropped-iteration performance gate, and the safety monitor recorded no stop.
+
+### Stress-to-soak evidence
+
+I retained this report and both job artifacts under the results file and evidence directory accepted by the soak source check. The stress run has a successful 10 RPS predecessor and a failed 25 RPS job. Its highest contiguous passing plateau is therefore 10 RPS, which would select 7 RPS for a separately approved soak. Soak, container and Kubernetes measurements remain unmeasured.
 
 ## Historical GitHub Actions
 

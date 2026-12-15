@@ -1,0 +1,3137 @@
+[
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 15115,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:23:57.499+00:00",
+    "cpu_busy_percent": 2.01,
+    "disk_gib_free": 84.75,
+    "docker_disk_gib_free": 84.75,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 15115
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 15004,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:24:02.500+00:00",
+    "cpu_busy_percent": 3.78,
+    "disk_gib_free": 84.46,
+    "docker_disk_gib_free": 84.46,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 15004
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 15031,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:24:07.501+00:00",
+    "cpu_busy_percent": 21.24,
+    "disk_gib_free": 84.28,
+    "docker_disk_gib_free": 84.28,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 15031
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14882,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:24:12.502+00:00",
+    "cpu_busy_percent": 38.11,
+    "disk_gib_free": 84.01,
+    "docker_disk_gib_free": 84.01,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14882
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14681,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:24:17.503+00:00",
+    "cpu_busy_percent": 51.95,
+    "disk_gib_free": 83.71,
+    "docker_disk_gib_free": 83.71,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14681
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14360,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:24:22.503+00:00",
+    "cpu_busy_percent": 37.12,
+    "disk_gib_free": 83.29,
+    "docker_disk_gib_free": 83.29,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14360
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14650,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:24:27.504+00:00",
+    "cpu_busy_percent": 38.99,
+    "disk_gib_free": 83.23,
+    "docker_disk_gib_free": 83.23,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14650
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14554,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:24:32.506+00:00",
+    "cpu_busy_percent": 54.94,
+    "disk_gib_free": 83.23,
+    "docker_disk_gib_free": 83.23,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14554
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14846,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:24:37.507+00:00",
+    "cpu_busy_percent": 42.28,
+    "disk_gib_free": 83.01,
+    "docker_disk_gib_free": 83.01,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14846
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14877,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:24:42.508+00:00",
+    "cpu_busy_percent": 10.0,
+    "disk_gib_free": 82.7,
+    "docker_disk_gib_free": 82.7,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14877
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14894,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:24:47.509+00:00",
+    "cpu_busy_percent": 9.79,
+    "disk_gib_free": 82.48,
+    "docker_disk_gib_free": 82.48,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14894
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14556,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:24:52.510+00:00",
+    "cpu_busy_percent": 34.03,
+    "disk_gib_free": 82.48,
+    "docker_disk_gib_free": 82.48,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14556
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14729,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:24:57.511+00:00",
+    "cpu_busy_percent": 13.49,
+    "disk_gib_free": 82.43,
+    "docker_disk_gib_free": 82.43,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14729
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14743,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:25:02.512+00:00",
+    "cpu_busy_percent": 32.04,
+    "disk_gib_free": 82.43,
+    "docker_disk_gib_free": 82.43,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14743
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14681,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:25:07.513+00:00",
+    "cpu_busy_percent": 15.79,
+    "disk_gib_free": 82.35,
+    "docker_disk_gib_free": 82.35,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14681
+    },
+    "containers": [
+      {
+        "name": "finai-bench-afe6d9d825-backend-1",
+        "cpu_percent": "0.00%",
+        "memory": "39.32MiB / 384MiB",
+        "memory_percent": "10.24%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-postgres-1",
+        "cpu_percent": "50.06%",
+        "memory": "68.99MiB / 512MiB",
+        "memory_percent": "13.47%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-proxy-1",
+        "cpu_percent": "0.00%",
+        "memory": "6.195MiB / 64MiB",
+        "memory_percent": "9.68%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-redis-1",
+        "cpu_percent": "2.55%",
+        "memory": "3.754MiB / 256MiB",
+        "memory_percent": "1.47%",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    ],
+    "postgres": {
+      "max_connections": 100,
+      "connections": 2,
+      "active_benchmark_connections": 1,
+      "waits": {
+        "Client": 1
+      },
+      "db": {
+        "commits": 42,
+        "rollbacks": 0,
+        "block_reads": 307,
+        "block_hits": 14734,
+        "temp_bytes": 0,
+        "block_read_ms": 2.118,
+        "block_write_ms": 0
+      }
+    },
+    "redis": {
+      "blocked_clients": 0,
+      "used_memory": 1196376,
+      "used_memory_peak": 1215136,
+      "total_commands_processed": 60,
+      "instantaneous_ops_per_sec": 1,
+      "rejected_connections": 0,
+      "evicted_keys": 0,
+      "keyspace_hits": 0,
+      "keyspace_misses": 2
+    },
+    "backend_cgroup": {
+      "usage_usec": 838284,
+      "user_usec": 581566,
+      "system_usec": 256718,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 30,
+      "nr_throttled": 25,
+      "throttled_usec": 2469943,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 51937280
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14686,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:25:15.668+00:00",
+    "cpu_busy_percent": 29.46,
+    "disk_gib_free": 82.35,
+    "docker_disk_gib_free": 82.35,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14686
+    },
+    "containers": [
+      {
+        "name": "finai-bench-afe6d9d825-backend-1",
+        "cpu_percent": "22.85%",
+        "memory": "43.95MiB / 384MiB",
+        "memory_percent": "11.45%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-postgres-1",
+        "cpu_percent": "12.06%",
+        "memory": "71.58MiB / 512MiB",
+        "memory_percent": "13.98%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-proxy-1",
+        "cpu_percent": "5.44%",
+        "memory": "6.449MiB / 64MiB",
+        "memory_percent": "10.08%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-redis-1",
+        "cpu_percent": "1.32%",
+        "memory": "4.504MiB / 256MiB",
+        "memory_percent": "1.76%",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    ],
+    "postgres": {
+      "max_connections": 100,
+      "connections": 3,
+      "active_benchmark_connections": 1,
+      "waits": {
+        "Client": 2
+      },
+      "db": {
+        "commits": 327,
+        "rollbacks": 0,
+        "block_reads": 4810,
+        "block_hits": 1447258,
+        "temp_bytes": 0,
+        "block_read_ms": 2.77,
+        "block_write_ms": 0
+      }
+    },
+    "redis": {
+      "blocked_clients": 0,
+      "used_memory": 1291568,
+      "used_memory_peak": 1295360,
+      "total_commands_processed": 1138,
+      "instantaneous_ops_per_sec": 162,
+      "rejected_connections": 0,
+      "evicted_keys": 0,
+      "keyspace_hits": 312,
+      "keyspace_misses": 9
+    },
+    "backend_cgroup": {
+      "usage_usec": 1692275,
+      "user_usec": 1201716,
+      "system_usec": 490558,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 71,
+      "nr_throttled": 48,
+      "throttled_usec": 4644782,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 51937280
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14659,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:25:23.768+00:00",
+    "cpu_busy_percent": 14.54,
+    "disk_gib_free": 82.27,
+    "docker_disk_gib_free": 82.27,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14659
+    },
+    "containers": [
+      {
+        "name": "finai-bench-afe6d9d825-backend-1",
+        "cpu_percent": "0.00%",
+        "memory": "43.58MiB / 384MiB",
+        "memory_percent": "11.35%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-postgres-1",
+        "cpu_percent": "51.91%",
+        "memory": "110.5MiB / 512MiB",
+        "memory_percent": "21.58%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-proxy-1",
+        "cpu_percent": "0.00%",
+        "memory": "6.066MiB / 64MiB",
+        "memory_percent": "9.48%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-redis-1",
+        "cpu_percent": "2.59%",
+        "memory": "4.34MiB / 256MiB",
+        "memory_percent": "1.70%",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    ],
+    "postgres": {
+      "max_connections": 100,
+      "connections": 3,
+      "active_benchmark_connections": 1,
+      "waits": {
+        "Client": 2
+      },
+      "db": {
+        "commits": 356,
+        "rollbacks": 0,
+        "block_reads": 9346,
+        "block_hits": 2878614,
+        "temp_bytes": 0,
+        "block_read_ms": 3.275,
+        "block_write_ms": 0
+      }
+    },
+    "redis": {
+      "blocked_clients": 0,
+      "used_memory": 1271096,
+      "used_memory_peak": 1295360,
+      "total_commands_processed": 1150,
+      "instantaneous_ops_per_sec": 1,
+      "rejected_connections": 0,
+      "evicted_keys": 0,
+      "keyspace_hits": 312,
+      "keyspace_misses": 9
+    },
+    "backend_cgroup": {
+      "usage_usec": 1735189,
+      "user_usec": 1229050,
+      "system_usec": 506138,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 74,
+      "nr_throttled": 49,
+      "throttled_usec": 4662940,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 51937280
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14684,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:25:31.869+00:00",
+    "cpu_busy_percent": 6.27,
+    "disk_gib_free": 82.29,
+    "docker_disk_gib_free": 82.29,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14684
+    },
+    "containers": [
+      {
+        "name": "finai-bench-afe6d9d825-backend-1",
+        "cpu_percent": "13.16%",
+        "memory": "47MiB / 384MiB",
+        "memory_percent": "12.24%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-postgres-1",
+        "cpu_percent": "1.94%",
+        "memory": "105.2MiB / 512MiB",
+        "memory_percent": "20.55%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-proxy-1",
+        "cpu_percent": "0.66%",
+        "memory": "7.188MiB / 64MiB",
+        "memory_percent": "11.23%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-redis-1",
+        "cpu_percent": "3.13%",
+        "memory": "3.965MiB / 256MiB",
+        "memory_percent": "1.55%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-k6",
+        "cpu_percent": "2.78%",
+        "memory": "14.27MiB / 300MiB",
+        "memory_percent": "4.76%",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    ],
+    "postgres": {
+      "max_connections": 100,
+      "connections": 2,
+      "active_benchmark_connections": 1,
+      "waits": {
+        "Client": 1
+      },
+      "db": {
+        "commits": 1182,
+        "rollbacks": 0,
+        "block_reads": 9346,
+        "block_hits": 2899325,
+        "temp_bytes": 0,
+        "block_read_ms": 3.275,
+        "block_write_ms": 0
+      }
+    },
+    "redis": {
+      "blocked_clients": 0,
+      "used_memory": 1320280,
+      "used_memory_peak": 1327848,
+      "total_commands_processed": 2329,
+      "instantaneous_ops_per_sec": 176,
+      "rejected_connections": 0,
+      "evicted_keys": 0,
+      "keyspace_hits": 478,
+      "keyspace_misses": 177
+    },
+    "backend_cgroup": {
+      "usage_usec": 2687924,
+      "user_usec": 1933969,
+      "system_usec": 753954,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 146,
+      "nr_throttled": 52,
+      "throttled_usec": 4784103,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 53911552
+    },
+    "generator_cgroup": {
+      "usage_usec": 262076,
+      "user_usec": 178212,
+      "system_usec": 83864,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 70,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 19755008
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14690,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:25:40.054+00:00",
+    "cpu_busy_percent": 6.03,
+    "disk_gib_free": 82.29,
+    "docker_disk_gib_free": 82.29,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14690
+    },
+    "containers": [
+      {
+        "name": "finai-bench-afe6d9d825-backend-1",
+        "cpu_percent": "11.45%",
+        "memory": "47.54MiB / 384MiB",
+        "memory_percent": "12.38%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-postgres-1",
+        "cpu_percent": "2.02%",
+        "memory": "109.5MiB / 512MiB",
+        "memory_percent": "21.39%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-proxy-1",
+        "cpu_percent": "0.67%",
+        "memory": "7.449MiB / 64MiB",
+        "memory_percent": "11.64%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-redis-1",
+        "cpu_percent": "2.99%",
+        "memory": "3.973MiB / 256MiB",
+        "memory_percent": "1.55%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-k6",
+        "cpu_percent": "2.84%",
+        "memory": "16.12MiB / 300MiB",
+        "memory_percent": "5.37%",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    ],
+    "postgres": {
+      "max_connections": 100,
+      "connections": 4,
+      "active_benchmark_connections": 0,
+      "waits": {
+        "Client": 4
+      },
+      "db": {
+        "commits": 1985,
+        "rollbacks": 0,
+        "block_reads": 9346,
+        "block_hits": 2911401,
+        "temp_bytes": 0,
+        "block_read_ms": 3.275,
+        "block_write_ms": 0
+      }
+    },
+    "redis": {
+      "blocked_clients": 0,
+      "used_memory": 1361320,
+      "used_memory_peak": 1367808,
+      "total_commands_processed": 3770,
+      "instantaneous_ops_per_sec": 174,
+      "rejected_connections": 0,
+      "evicted_keys": 0,
+      "keyspace_hits": 682,
+      "keyspace_misses": 382
+    },
+    "backend_cgroup": {
+      "usage_usec": 3825484,
+      "user_usec": 2774716,
+      "system_usec": 1050768,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 227,
+      "nr_throttled": 58,
+      "throttled_usec": 5494777,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 60420096
+    },
+    "generator_cgroup": {},
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14684,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:25:48.186+00:00",
+    "cpu_busy_percent": 5.54,
+    "disk_gib_free": 82.29,
+    "docker_disk_gib_free": 82.29,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14684
+    },
+    "containers": [
+      {
+        "name": "finai-bench-afe6d9d825-backend-1",
+        "cpu_percent": "12.69%",
+        "memory": "49.11MiB / 384MiB",
+        "memory_percent": "12.79%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-postgres-1",
+        "cpu_percent": "4.85%",
+        "memory": "109.5MiB / 512MiB",
+        "memory_percent": "21.38%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-proxy-1",
+        "cpu_percent": "0.88%",
+        "memory": "7.375MiB / 64MiB",
+        "memory_percent": "11.52%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-redis-1",
+        "cpu_percent": "0.79%",
+        "memory": "4.539MiB / 256MiB",
+        "memory_percent": "1.77%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-k6",
+        "cpu_percent": "3.12%",
+        "memory": "14.32MiB / 300MiB",
+        "memory_percent": "4.77%",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    ],
+    "postgres": {
+      "max_connections": 100,
+      "connections": 4,
+      "active_benchmark_connections": 0,
+      "waits": {
+        "Client": 4
+      },
+      "db": {
+        "commits": 2857,
+        "rollbacks": 0,
+        "block_reads": 9347,
+        "block_hits": 2924967,
+        "temp_bytes": 0,
+        "block_read_ms": 3.292,
+        "block_write_ms": 0
+      }
+    },
+    "redis": {
+      "blocked_clients": 0,
+      "used_memory": 1393792,
+      "used_memory_peak": 1400280,
+      "total_commands_processed": 5131,
+      "instantaneous_ops_per_sec": 174,
+      "rejected_connections": 0,
+      "evicted_keys": 0,
+      "keyspace_hits": 876,
+      "keyspace_misses": 574
+    },
+    "backend_cgroup": {
+      "usage_usec": 4876428,
+      "user_usec": 3594224,
+      "system_usec": 1282203,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 308,
+      "nr_throttled": 62,
+      "throttled_usec": 5759011,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 60420096
+    },
+    "generator_cgroup": {
+      "usage_usec": 301544,
+      "user_usec": 221052,
+      "system_usec": 80491,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 79,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 19771392
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14679,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:25:56.365+00:00",
+    "cpu_busy_percent": 6.3,
+    "disk_gib_free": 82.29,
+    "docker_disk_gib_free": 82.29,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14679
+    },
+    "containers": [
+      {
+        "name": "finai-bench-afe6d9d825-backend-1",
+        "cpu_percent": "11.96%",
+        "memory": "49.21MiB / 384MiB",
+        "memory_percent": "12.81%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-postgres-1",
+        "cpu_percent": "2.30%",
+        "memory": "112.4MiB / 512MiB",
+        "memory_percent": "21.95%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-proxy-1",
+        "cpu_percent": "0.94%",
+        "memory": "7.492MiB / 64MiB",
+        "memory_percent": "11.71%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-redis-1",
+        "cpu_percent": "3.16%",
+        "memory": "4.75MiB / 256MiB",
+        "memory_percent": "1.86%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-k6",
+        "cpu_percent": "3.37%",
+        "memory": "15.39MiB / 300MiB",
+        "memory_percent": "5.13%",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    ],
+    "postgres": {
+      "max_connections": 100,
+      "connections": 5,
+      "active_benchmark_connections": 0,
+      "waits": {
+        "Client": 5
+      },
+      "db": {
+        "commits": 3707,
+        "rollbacks": 0,
+        "block_reads": 9347,
+        "block_hits": 2937599,
+        "temp_bytes": 0,
+        "block_read_ms": 3.292,
+        "block_write_ms": 0
+      }
+    },
+    "redis": {
+      "blocked_clients": 0,
+      "used_memory": 1431192,
+      "used_memory_peak": 1435520,
+      "total_commands_processed": 6576,
+      "instantaneous_ops_per_sec": 178,
+      "rejected_connections": 0,
+      "evicted_keys": 0,
+      "keyspace_hits": 1081,
+      "keyspace_misses": 779
+    },
+    "backend_cgroup": {
+      "usage_usec": 6122615,
+      "user_usec": 4514666,
+      "system_usec": 1607949,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 390,
+      "nr_throttled": 69,
+      "throttled_usec": 6560167,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 60420096
+    },
+    "generator_cgroup": {
+      "usage_usec": 594702,
+      "user_usec": 439808,
+      "system_usec": 154893,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 161,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 20930560
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14694,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:26:04.557+00:00",
+    "cpu_busy_percent": 6.05,
+    "disk_gib_free": 82.29,
+    "docker_disk_gib_free": 82.29,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14694
+    },
+    "containers": [
+      {
+        "name": "finai-bench-afe6d9d825-backend-1",
+        "cpu_percent": "12.88%",
+        "memory": "48.85MiB / 384MiB",
+        "memory_percent": "12.72%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-postgres-1",
+        "cpu_percent": "2.26%",
+        "memory": "112.2MiB / 512MiB",
+        "memory_percent": "21.91%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-proxy-1",
+        "cpu_percent": "0.93%",
+        "memory": "7.23MiB / 64MiB",
+        "memory_percent": "11.30%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-redis-1",
+        "cpu_percent": "3.11%",
+        "memory": "4.195MiB / 256MiB",
+        "memory_percent": "1.64%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-k6",
+        "cpu_percent": "2.71%",
+        "memory": "16.84MiB / 300MiB",
+        "memory_percent": "5.61%",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    ],
+    "postgres": {
+      "max_connections": 100,
+      "connections": 5,
+      "active_benchmark_connections": 0,
+      "waits": {
+        "Client": 5
+      },
+      "db": {
+        "commits": 4475,
+        "rollbacks": 0,
+        "block_reads": 9347,
+        "block_hits": 2948651,
+        "temp_bytes": 0,
+        "block_read_ms": 3.292,
+        "block_write_ms": 0
+      }
+    },
+    "redis": {
+      "blocked_clients": 0,
+      "used_memory": 1544600,
+      "used_memory_peak": 1546768,
+      "total_commands_processed": 8024,
+      "instantaneous_ops_per_sec": 178,
+      "rejected_connections": 0,
+      "evicted_keys": 0,
+      "keyspace_hits": 1287,
+      "keyspace_misses": 984
+    },
+    "backend_cgroup": {
+      "usage_usec": 7312183,
+      "user_usec": 5444100,
+      "system_usec": 1868083,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 472,
+      "nr_throttled": 74,
+      "throttled_usec": 7225746,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 60420096
+    },
+    "generator_cgroup": {
+      "usage_usec": 872818,
+      "user_usec": 652280,
+      "system_usec": 220538,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 243,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 21962752
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14698,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:26:12.754+00:00",
+    "cpu_busy_percent": 5.32,
+    "disk_gib_free": 82.29,
+    "docker_disk_gib_free": 82.29,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14698
+    },
+    "containers": [
+      {
+        "name": "finai-bench-afe6d9d825-backend-1",
+        "cpu_percent": "11.83%",
+        "memory": "49.5MiB / 384MiB",
+        "memory_percent": "12.89%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-postgres-1",
+        "cpu_percent": "4.95%",
+        "memory": "112.2MiB / 512MiB",
+        "memory_percent": "21.91%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-proxy-1",
+        "cpu_percent": "0.85%",
+        "memory": "7.754MiB / 64MiB",
+        "memory_percent": "12.12%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-redis-1",
+        "cpu_percent": "3.04%",
+        "memory": "4.457MiB / 256MiB",
+        "memory_percent": "1.74%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-k6",
+        "cpu_percent": "2.82%",
+        "memory": "16.71MiB / 300MiB",
+        "memory_percent": "5.57%",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    ],
+    "postgres": {
+      "max_connections": 100,
+      "connections": 5,
+      "active_benchmark_connections": 0,
+      "waits": {
+        "Client": 5
+      },
+      "db": {
+        "commits": 5468,
+        "rollbacks": 0,
+        "block_reads": 9350,
+        "block_hits": 2962686,
+        "temp_bytes": 0,
+        "block_read_ms": 3.336,
+        "block_write_ms": 0
+      }
+    },
+    "redis": {
+      "blocked_clients": 0,
+      "used_memory": 1598824,
+      "used_memory_peak": 1598824,
+      "total_commands_processed": 9473,
+      "instantaneous_ops_per_sec": 174,
+      "rejected_connections": 0,
+      "evicted_keys": 0,
+      "keyspace_hits": 1493,
+      "keyspace_misses": 1189
+    },
+    "backend_cgroup": {
+      "usage_usec": 8447960,
+      "user_usec": 6300858,
+      "system_usec": 2147101,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 554,
+      "nr_throttled": 82,
+      "throttled_usec": 7867147,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 62545920
+    },
+    "generator_cgroup": {
+      "usage_usec": 1144420,
+      "user_usec": 858900,
+      "system_usec": 285519,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 325,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 22364160
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14695,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:26:20.951+00:00",
+    "cpu_busy_percent": 8.04,
+    "disk_gib_free": 82.29,
+    "docker_disk_gib_free": 82.29,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14695
+    },
+    "containers": [
+      {
+        "name": "finai-bench-afe6d9d825-backend-1",
+        "cpu_percent": "10.69%",
+        "memory": "48.98MiB / 384MiB",
+        "memory_percent": "12.75%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-postgres-1",
+        "cpu_percent": "1.80%",
+        "memory": "112.2MiB / 512MiB",
+        "memory_percent": "21.91%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-proxy-1",
+        "cpu_percent": "0.78%",
+        "memory": "7.527MiB / 64MiB",
+        "memory_percent": "11.76%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-redis-1",
+        "cpu_percent": "3.03%",
+        "memory": "4.465MiB / 256MiB",
+        "memory_percent": "1.74%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-k6",
+        "cpu_percent": "2.27%",
+        "memory": "17.56MiB / 300MiB",
+        "memory_percent": "5.85%",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    ],
+    "postgres": {
+      "max_connections": 100,
+      "connections": 5,
+      "active_benchmark_connections": 0,
+      "waits": {
+        "Client": 5
+      },
+      "db": {
+        "commits": 6320,
+        "rollbacks": 0,
+        "block_reads": 9350,
+        "block_hits": 2974807,
+        "temp_bytes": 0,
+        "block_read_ms": 3.336,
+        "block_write_ms": 0
+      }
+    },
+    "redis": {
+      "blocked_clients": 0,
+      "used_memory": 1604192,
+      "used_memory_peak": 1622984,
+      "total_commands_processed": 10917,
+      "instantaneous_ops_per_sec": 174,
+      "rejected_connections": 0,
+      "evicted_keys": 0,
+      "keyspace_hits": 1881,
+      "keyspace_misses": 1211
+    },
+    "backend_cgroup": {
+      "usage_usec": 9526509,
+      "user_usec": 7115616,
+      "system_usec": 2410893,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 635,
+      "nr_throttled": 84,
+      "throttled_usec": 7928466,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 62545920
+    },
+    "generator_cgroup": {
+      "usage_usec": 1410597,
+      "user_usec": 1061172,
+      "system_usec": 349424,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 406,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 22970368
+    },
+    "recent_error_fraction": 0.0,
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14694,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:26:29.062+00:00",
+    "cpu_busy_percent": 5.56,
+    "disk_gib_free": 82.29,
+    "docker_disk_gib_free": 82.29,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14694
+    },
+    "containers": [
+      {
+        "name": "finai-bench-afe6d9d825-backend-1",
+        "cpu_percent": "9.70%",
+        "memory": "49.27MiB / 384MiB",
+        "memory_percent": "12.83%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-postgres-1",
+        "cpu_percent": "4.47%",
+        "memory": "112.1MiB / 512MiB",
+        "memory_percent": "21.88%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-proxy-1",
+        "cpu_percent": "0.80%",
+        "memory": "7.41MiB / 64MiB",
+        "memory_percent": "11.58%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-redis-1",
+        "cpu_percent": "2.95%",
+        "memory": "4.234MiB / 256MiB",
+        "memory_percent": "1.65%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-k6",
+        "cpu_percent": "2.41%",
+        "memory": "18.42MiB / 300MiB",
+        "memory_percent": "6.14%",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    ],
+    "postgres": {
+      "max_connections": 100,
+      "connections": 5,
+      "active_benchmark_connections": 0,
+      "waits": {
+        "Client": 5
+      },
+      "db": {
+        "commits": 7073,
+        "rollbacks": 0,
+        "block_reads": 9350,
+        "block_hits": 2985569,
+        "temp_bytes": 0,
+        "block_read_ms": 3.336,
+        "block_write_ms": 0
+      }
+    },
+    "redis": {
+      "blocked_clients": 0,
+      "used_memory": 1605792,
+      "used_memory_peak": 1622984,
+      "total_commands_processed": 12342,
+      "instantaneous_ops_per_sec": 172,
+      "rejected_connections": 0,
+      "evicted_keys": 0,
+      "keyspace_hits": 2285,
+      "keyspace_misses": 1211
+    },
+    "backend_cgroup": {
+      "usage_usec": 10456740,
+      "user_usec": 7800932,
+      "system_usec": 2655808,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 716,
+      "nr_throttled": 87,
+      "throttled_usec": 8094277,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 62545920
+    },
+    "generator_cgroup": {
+      "usage_usec": 1663548,
+      "user_usec": 1250561,
+      "system_usec": 412986,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 488,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 23441408
+    },
+    "recent_error_fraction": 0.0,
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14695,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:26:37.256+00:00",
+    "cpu_busy_percent": 6.08,
+    "disk_gib_free": 82.29,
+    "docker_disk_gib_free": 82.29,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14695
+    },
+    "containers": [
+      {
+        "name": "finai-bench-afe6d9d825-backend-1",
+        "cpu_percent": "13.85%",
+        "memory": "53.87MiB / 384MiB",
+        "memory_percent": "14.03%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-postgres-1",
+        "cpu_percent": "4.99%",
+        "memory": "112.1MiB / 512MiB",
+        "memory_percent": "21.89%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-proxy-1",
+        "cpu_percent": "0.84%",
+        "memory": "7.211MiB / 64MiB",
+        "memory_percent": "11.27%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-redis-1",
+        "cpu_percent": "1.53%",
+        "memory": "4.355MiB / 256MiB",
+        "memory_percent": "1.70%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-k6",
+        "cpu_percent": "2.75%",
+        "memory": "18.38MiB / 300MiB",
+        "memory_percent": "6.13%",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    ],
+    "postgres": {
+      "max_connections": 100,
+      "connections": 5,
+      "active_benchmark_connections": 0,
+      "waits": {
+        "Client": 5
+      },
+      "db": {
+        "commits": 7959,
+        "rollbacks": 0,
+        "block_reads": 9350,
+        "block_hits": 2998141,
+        "temp_bytes": 0,
+        "block_read_ms": 3.336,
+        "block_write_ms": 0
+      }
+    },
+    "redis": {
+      "blocked_clients": 0,
+      "used_memory": 1590272,
+      "used_memory_peak": 1622984,
+      "total_commands_processed": 13790,
+      "instantaneous_ops_per_sec": 181,
+      "rejected_connections": 0,
+      "evicted_keys": 0,
+      "keyspace_hits": 2696,
+      "keyspace_misses": 1211
+    },
+    "backend_cgroup": {
+      "usage_usec": 11551776,
+      "user_usec": 8580656,
+      "system_usec": 2971119,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 798,
+      "nr_throttled": 94,
+      "throttled_usec": 8812115,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 62607360
+    },
+    "generator_cgroup": {
+      "usage_usec": 1913059,
+      "user_usec": 1435949,
+      "system_usec": 477109,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 569,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 23973888
+    },
+    "recent_error_fraction": 0.0,
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14698,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:26:45.365+00:00",
+    "cpu_busy_percent": 13.5,
+    "disk_gib_free": 82.23,
+    "docker_disk_gib_free": 82.23,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14698
+    },
+    "containers": [
+      {
+        "name": "finai-bench-afe6d9d825-backend-1",
+        "cpu_percent": "0.00%",
+        "memory": "48.47MiB / 384MiB",
+        "memory_percent": "12.62%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-postgres-1",
+        "cpu_percent": "49.96%",
+        "memory": "121.8MiB / 512MiB",
+        "memory_percent": "23.78%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-proxy-1",
+        "cpu_percent": "0.00%",
+        "memory": "6.539MiB / 64MiB",
+        "memory_percent": "10.22%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-redis-1",
+        "cpu_percent": "3.15%",
+        "memory": "4.348MiB / 256MiB",
+        "memory_percent": "1.70%",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    ],
+    "postgres": {
+      "max_connections": 100,
+      "connections": 6,
+      "active_benchmark_connections": 1,
+      "waits": {
+        "Client": 5
+      },
+      "db": {
+        "commits": 8407,
+        "rollbacks": 0,
+        "block_reads": 9350,
+        "block_hits": 3005438,
+        "temp_bytes": 0,
+        "block_read_ms": 3.336,
+        "block_write_ms": 0
+      }
+    },
+    "redis": {
+      "blocked_clients": 0,
+      "used_memory": 1578600,
+      "used_memory_peak": 1622984,
+      "total_commands_processed": 14402,
+      "instantaneous_ops_per_sec": 1,
+      "rejected_connections": 0,
+      "evicted_keys": 0,
+      "keyspace_hits": 2868,
+      "keyspace_misses": 1211
+    },
+    "backend_cgroup": {
+      "usage_usec": 11977596,
+      "user_usec": 8896951,
+      "system_usec": 3080645,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 833,
+      "nr_throttled": 96,
+      "throttled_usec": 8881384,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 62607360
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14687,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:26:53.468+00:00",
+    "cpu_busy_percent": 14.25,
+    "disk_gib_free": 82.24,
+    "docker_disk_gib_free": 82.24,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14687
+    },
+    "containers": [
+      {
+        "name": "finai-bench-afe6d9d825-backend-1",
+        "cpu_percent": "9.38%",
+        "memory": "49.17MiB / 384MiB",
+        "memory_percent": "12.80%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-postgres-1",
+        "cpu_percent": "1.93%",
+        "memory": "116.6MiB / 512MiB",
+        "memory_percent": "22.78%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-proxy-1",
+        "cpu_percent": "0.68%",
+        "memory": "7.023MiB / 64MiB",
+        "memory_percent": "10.97%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-redis-1",
+        "cpu_percent": "0.54%",
+        "memory": "4.582MiB / 256MiB",
+        "memory_percent": "1.79%",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    ],
+    "postgres": {
+      "max_connections": 100,
+      "connections": 5,
+      "active_benchmark_connections": 0,
+      "waits": {
+        "Client": 5
+      },
+      "db": {
+        "commits": 8580,
+        "rollbacks": 0,
+        "block_reads": 13811,
+        "block_hits": 4436044,
+        "temp_bytes": 0,
+        "block_read_ms": 3.509,
+        "block_write_ms": 0
+      }
+    },
+    "redis": {
+      "blocked_clients": 0,
+      "used_memory": 1390496,
+      "used_memory_peak": 1622984,
+      "total_commands_processed": 14799,
+      "instantaneous_ops_per_sec": 174,
+      "rejected_connections": 0,
+      "evicted_keys": 0,
+      "keyspace_hits": 2922,
+      "keyspace_misses": 1267
+    },
+    "backend_cgroup": {
+      "usage_usec": 12257617,
+      "user_usec": 9107936,
+      "system_usec": 3149681,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 860,
+      "nr_throttled": 98,
+      "throttled_usec": 8966942,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 62607360
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14692,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:27:01.501+00:00",
+    "cpu_busy_percent": 5.03,
+    "disk_gib_free": 82.24,
+    "docker_disk_gib_free": 82.24,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14692
+    },
+    "containers": [
+      {
+        "name": "finai-bench-afe6d9d825-backend-1",
+        "cpu_percent": "9.68%",
+        "memory": "49MiB / 384MiB",
+        "memory_percent": "12.76%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-postgres-1",
+        "cpu_percent": "1.81%",
+        "memory": "116.9MiB / 512MiB",
+        "memory_percent": "22.83%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-proxy-1",
+        "cpu_percent": "0.67%",
+        "memory": "7.738MiB / 64MiB",
+        "memory_percent": "12.09%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-redis-1",
+        "cpu_percent": "3.08%",
+        "memory": "4.258MiB / 256MiB",
+        "memory_percent": "1.66%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-k6",
+        "cpu_percent": "2.36%",
+        "memory": "15.35MiB / 300MiB",
+        "memory_percent": "5.12%",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    ],
+    "postgres": {
+      "max_connections": 100,
+      "connections": 5,
+      "active_benchmark_connections": 0,
+      "waits": {
+        "Client": 5
+      },
+      "db": {
+        "commits": 9432,
+        "rollbacks": 0,
+        "block_reads": 13814,
+        "block_hits": 4448457,
+        "temp_bytes": 0,
+        "block_read_ms": 3.526,
+        "block_write_ms": 0
+      }
+    },
+    "redis": {
+      "blocked_clients": 0,
+      "used_memory": 1431184,
+      "used_memory_peak": 1622984,
+      "total_commands_processed": 16220,
+      "instantaneous_ops_per_sec": 176,
+      "rejected_connections": 0,
+      "evicted_keys": 0,
+      "keyspace_hits": 3124,
+      "keyspace_misses": 1468
+    },
+    "backend_cgroup": {
+      "usage_usec": 13166449,
+      "user_usec": 9795329,
+      "system_usec": 3371119,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 940,
+      "nr_throttled": 102,
+      "throttled_usec": 9122612,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 62607360
+    },
+    "generator_cgroup": {
+      "usage_usec": 344749,
+      "user_usec": 245434,
+      "system_usec": 99315,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 105,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 21143552
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14701,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:27:09.645+00:00",
+    "cpu_busy_percent": 19.85,
+    "disk_gib_free": 82.24,
+    "docker_disk_gib_free": 82.24,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14701
+    },
+    "containers": [
+      {
+        "name": "finai-bench-afe6d9d825-backend-1",
+        "cpu_percent": "10.50%",
+        "memory": "48.78MiB / 384MiB",
+        "memory_percent": "12.70%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-postgres-1",
+        "cpu_percent": "2.13%",
+        "memory": "116.7MiB / 512MiB",
+        "memory_percent": "22.79%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-proxy-1",
+        "cpu_percent": "0.85%",
+        "memory": "7.492MiB / 64MiB",
+        "memory_percent": "11.71%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-redis-1",
+        "cpu_percent": "3.03%",
+        "memory": "4.574MiB / 256MiB",
+        "memory_percent": "1.79%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-k6",
+        "cpu_percent": "3.23%",
+        "memory": "12.98MiB / 300MiB",
+        "memory_percent": "4.33%",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    ],
+    "postgres": {
+      "max_connections": 100,
+      "connections": 5,
+      "active_benchmark_connections": 0,
+      "waits": {
+        "Client": 5
+      },
+      "db": {
+        "commits": 10255,
+        "rollbacks": 0,
+        "block_reads": 13814,
+        "block_hits": 4460685,
+        "temp_bytes": 0,
+        "block_read_ms": 3.526,
+        "block_write_ms": 0
+      }
+    },
+    "redis": {
+      "blocked_clients": 0,
+      "used_memory": 1456088,
+      "used_memory_peak": 1622984,
+      "total_commands_processed": 17584,
+      "instantaneous_ops_per_sec": 174,
+      "rejected_connections": 0,
+      "evicted_keys": 0,
+      "keyspace_hits": 3318,
+      "keyspace_misses": 1661
+    },
+    "backend_cgroup": {
+      "usage_usec": 14060047,
+      "user_usec": 10473063,
+      "system_usec": 3586983,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 1019,
+      "nr_throttled": 107,
+      "throttled_usec": 9724602,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 62607360
+    },
+    "generator_cgroup": {
+      "usage_usec": 164105,
+      "user_usec": 125087,
+      "system_usec": 39018,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 33,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 18608128
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14701,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:27:17.847+00:00",
+    "cpu_busy_percent": 5.28,
+    "disk_gib_free": 82.24,
+    "docker_disk_gib_free": 82.24,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14701
+    },
+    "containers": [
+      {
+        "name": "finai-bench-afe6d9d825-backend-1",
+        "cpu_percent": "9.53%",
+        "memory": "49.27MiB / 384MiB",
+        "memory_percent": "12.83%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-postgres-1",
+        "cpu_percent": "1.92%",
+        "memory": "116.9MiB / 512MiB",
+        "memory_percent": "22.84%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-proxy-1",
+        "cpu_percent": "0.76%",
+        "memory": "7.652MiB / 64MiB",
+        "memory_percent": "11.96%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-redis-1",
+        "cpu_percent": "2.96%",
+        "memory": "4.375MiB / 256MiB",
+        "memory_percent": "1.71%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-k6",
+        "cpu_percent": "2.33%",
+        "memory": "15.01MiB / 300MiB",
+        "memory_percent": "5.00%",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    ],
+    "postgres": {
+      "max_connections": 100,
+      "connections": 5,
+      "active_benchmark_connections": 0,
+      "waits": {
+        "Client": 5
+      },
+      "db": {
+        "commits": 11112,
+        "rollbacks": 0,
+        "block_reads": 13814,
+        "block_hits": 4472841,
+        "temp_bytes": 0,
+        "block_read_ms": 3.526,
+        "block_write_ms": 0
+      }
+    },
+    "redis": {
+      "blocked_clients": 0,
+      "used_memory": 1501680,
+      "used_memory_peak": 1622984,
+      "total_commands_processed": 19028,
+      "instantaneous_ops_per_sec": 174,
+      "rejected_connections": 0,
+      "evicted_keys": 0,
+      "keyspace_hits": 3523,
+      "keyspace_misses": 1866
+    },
+    "backend_cgroup": {
+      "usage_usec": 14937597,
+      "user_usec": 11153702,
+      "system_usec": 3783895,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 1100,
+      "nr_throttled": 110,
+      "throttled_usec": 10053526,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 62607360
+    },
+    "generator_cgroup": {
+      "usage_usec": 419189,
+      "user_usec": 310898,
+      "system_usec": 108290,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 115,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 20217856
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14693,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:27:26.047+00:00",
+    "cpu_busy_percent": 7.32,
+    "disk_gib_free": 82.24,
+    "docker_disk_gib_free": 82.24,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14693
+    },
+    "containers": [
+      {
+        "name": "finai-bench-afe6d9d825-backend-1",
+        "cpu_percent": "10.05%",
+        "memory": "49.55MiB / 384MiB",
+        "memory_percent": "12.90%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-postgres-1",
+        "cpu_percent": "2.06%",
+        "memory": "116.8MiB / 512MiB",
+        "memory_percent": "22.81%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-proxy-1",
+        "cpu_percent": "0.86%",
+        "memory": "7.449MiB / 64MiB",
+        "memory_percent": "11.64%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-redis-1",
+        "cpu_percent": "3.03%",
+        "memory": "4.184MiB / 256MiB",
+        "memory_percent": "1.63%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-k6",
+        "cpu_percent": "2.71%",
+        "memory": "16.39MiB / 300MiB",
+        "memory_percent": "5.46%",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    ],
+    "postgres": {
+      "max_connections": 100,
+      "connections": 5,
+      "active_benchmark_connections": 0,
+      "waits": {
+        "Client": 5
+      },
+      "db": {
+        "commits": 11879,
+        "rollbacks": 0,
+        "block_reads": 13824,
+        "block_hits": 4494705,
+        "temp_bytes": 0,
+        "block_read_ms": 3.592,
+        "block_write_ms": 0
+      }
+    },
+    "redis": {
+      "blocked_clients": 0,
+      "used_memory": 1514560,
+      "used_memory_peak": 1622984,
+      "total_commands_processed": 20467,
+      "instantaneous_ops_per_sec": 174,
+      "rejected_connections": 0,
+      "evicted_keys": 0,
+      "keyspace_hits": 3727,
+      "keyspace_misses": 2070
+    },
+    "backend_cgroup": {
+      "usage_usec": 15826299,
+      "user_usec": 11876798,
+      "system_usec": 3949500,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 1182,
+      "nr_throttled": 114,
+      "throttled_usec": 10463362,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 62607360
+    },
+    "generator_cgroup": {
+      "usage_usec": 666590,
+      "user_usec": 496698,
+      "system_usec": 169892,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 196,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 21827584
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14696,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:27:34.167+00:00",
+    "cpu_busy_percent": 5.54,
+    "disk_gib_free": 82.24,
+    "docker_disk_gib_free": 82.24,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14696
+    },
+    "containers": [
+      {
+        "name": "finai-bench-afe6d9d825-backend-1",
+        "cpu_percent": "15.32%",
+        "memory": "49.75MiB / 384MiB",
+        "memory_percent": "12.95%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-postgres-1",
+        "cpu_percent": "2.30%",
+        "memory": "117.4MiB / 512MiB",
+        "memory_percent": "22.94%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-proxy-1",
+        "cpu_percent": "0.92%",
+        "memory": "7.574MiB / 64MiB",
+        "memory_percent": "11.83%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-redis-1",
+        "cpu_percent": "3.18%",
+        "memory": "4.395MiB / 256MiB",
+        "memory_percent": "1.72%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-k6",
+        "cpu_percent": "2.55%",
+        "memory": "16.91MiB / 300MiB",
+        "memory_percent": "5.64%",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    ],
+    "postgres": {
+      "max_connections": 100,
+      "connections": 5,
+      "active_benchmark_connections": 0,
+      "waits": {
+        "Client": 5
+      },
+      "db": {
+        "commits": 12786,
+        "rollbacks": 0,
+        "block_reads": 13824,
+        "block_hits": 4508183,
+        "temp_bytes": 0,
+        "block_read_ms": 3.592,
+        "block_write_ms": 0
+      }
+    },
+    "redis": {
+      "blocked_clients": 0,
+      "used_memory": 1583504,
+      "used_memory_peak": 1622984,
+      "total_commands_processed": 21859,
+      "instantaneous_ops_per_sec": 178,
+      "rejected_connections": 0,
+      "evicted_keys": 0,
+      "keyspace_hits": 3925,
+      "keyspace_misses": 2267
+    },
+    "backend_cgroup": {
+      "usage_usec": 17049848,
+      "user_usec": 12820201,
+      "system_usec": 4229646,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 1263,
+      "nr_throttled": 131,
+      "throttled_usec": 13442011,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 62607360
+    },
+    "generator_cgroup": {
+      "usage_usec": 919639,
+      "user_usec": 698310,
+      "system_usec": 221328,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 277,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 22011904
+    },
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14688,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:27:42.262+00:00",
+    "cpu_busy_percent": 5.04,
+    "disk_gib_free": 82.24,
+    "docker_disk_gib_free": 82.24,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14688
+    },
+    "containers": [
+      {
+        "name": "finai-bench-afe6d9d825-backend-1",
+        "cpu_percent": "10.62%",
+        "memory": "50.25MiB / 384MiB",
+        "memory_percent": "13.08%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-postgres-1",
+        "cpu_percent": "4.91%",
+        "memory": "117.4MiB / 512MiB",
+        "memory_percent": "22.94%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-proxy-1",
+        "cpu_percent": "0.92%",
+        "memory": "7.512MiB / 64MiB",
+        "memory_percent": "11.74%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-redis-1",
+        "cpu_percent": "3.08%",
+        "memory": "4.473MiB / 256MiB",
+        "memory_percent": "1.75%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-k6",
+        "cpu_percent": "2.91%",
+        "memory": "17.41MiB / 300MiB",
+        "memory_percent": "5.80%",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    ],
+    "postgres": {
+      "max_connections": 100,
+      "connections": 5,
+      "active_benchmark_connections": 0,
+      "waits": {
+        "Client": 5
+      },
+      "db": {
+        "commits": 13572,
+        "rollbacks": 0,
+        "block_reads": 13824,
+        "block_hits": 4519589,
+        "temp_bytes": 0,
+        "block_read_ms": 3.592,
+        "block_write_ms": 0
+      }
+    },
+    "redis": {
+      "blocked_clients": 0,
+      "used_memory": 1586592,
+      "used_memory_peak": 1622984,
+      "total_commands_processed": 23290,
+      "instantaneous_ops_per_sec": 174,
+      "rejected_connections": 0,
+      "evicted_keys": 0,
+      "keyspace_hits": 4185,
+      "keyspace_misses": 2413
+    },
+    "backend_cgroup": {
+      "usage_usec": 18065038,
+      "user_usec": 13586387,
+      "system_usec": 4478651,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 1345,
+      "nr_throttled": 138,
+      "throttled_usec": 14168429,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 63369216
+    },
+    "generator_cgroup": {
+      "usage_usec": 1175339,
+      "user_usec": 896344,
+      "system_usec": 278994,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 360,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 22511616
+    },
+    "recent_error_fraction": 0.0,
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14684,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:27:50.563+00:00",
+    "cpu_busy_percent": 4.56,
+    "disk_gib_free": 82.24,
+    "docker_disk_gib_free": 82.24,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14684
+    },
+    "containers": [
+      {
+        "name": "finai-bench-afe6d9d825-backend-1",
+        "cpu_percent": "11.08%",
+        "memory": "49.73MiB / 384MiB",
+        "memory_percent": "12.95%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-postgres-1",
+        "cpu_percent": "1.81%",
+        "memory": "117.6MiB / 512MiB",
+        "memory_percent": "22.96%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-proxy-1",
+        "cpu_percent": "0.74%",
+        "memory": "7.574MiB / 64MiB",
+        "memory_percent": "11.83%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-redis-1",
+        "cpu_percent": "0.68%",
+        "memory": "4.445MiB / 256MiB",
+        "memory_percent": "1.74%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-k6",
+        "cpu_percent": "2.73%",
+        "memory": "17.61MiB / 300MiB",
+        "memory_percent": "5.87%",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    ],
+    "postgres": {
+      "max_connections": 100,
+      "connections": 5,
+      "active_benchmark_connections": 0,
+      "waits": {
+        "Client": 5
+      },
+      "db": {
+        "commits": 14493,
+        "rollbacks": 0,
+        "block_reads": 13824,
+        "block_hits": 4532567,
+        "temp_bytes": 0,
+        "block_read_ms": 3.592,
+        "block_write_ms": 0
+      }
+    },
+    "redis": {
+      "blocked_clients": 0,
+      "used_memory": 1592992,
+      "used_memory_peak": 1622984,
+      "total_commands_processed": 24755,
+      "instantaneous_ops_per_sec": 176,
+      "rejected_connections": 0,
+      "evicted_keys": 0,
+      "keyspace_hits": 4601,
+      "keyspace_misses": 2413
+    },
+    "backend_cgroup": {
+      "usage_usec": 19003234,
+      "user_usec": 14297585,
+      "system_usec": 4705649,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 1427,
+      "nr_throttled": 143,
+      "throttled_usec": 15019322,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 63369216
+    },
+    "generator_cgroup": {
+      "usage_usec": 1424525,
+      "user_usec": 1090949,
+      "system_usec": 333576,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 441,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 23097344
+    },
+    "recent_error_fraction": 0.0,
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14683,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:27:58.666+00:00",
+    "cpu_busy_percent": 5.04,
+    "disk_gib_free": 82.24,
+    "docker_disk_gib_free": 82.24,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14683
+    },
+    "containers": [
+      {
+        "name": "finai-bench-afe6d9d825-backend-1",
+        "cpu_percent": "11.36%",
+        "memory": "49.91MiB / 384MiB",
+        "memory_percent": "13.00%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-postgres-1",
+        "cpu_percent": "1.83%",
+        "memory": "117.4MiB / 512MiB",
+        "memory_percent": "22.94%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-proxy-1",
+        "cpu_percent": "0.76%",
+        "memory": "7.328MiB / 64MiB",
+        "memory_percent": "11.45%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-redis-1",
+        "cpu_percent": "2.75%",
+        "memory": "4.48MiB / 256MiB",
+        "memory_percent": "1.75%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-k6",
+        "cpu_percent": "2.17%",
+        "memory": "17.92MiB / 300MiB",
+        "memory_percent": "5.97%",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    ],
+    "postgres": {
+      "max_connections": 100,
+      "connections": 5,
+      "active_benchmark_connections": 0,
+      "waits": {
+        "Client": 5
+      },
+      "db": {
+        "commits": 15379,
+        "rollbacks": 0,
+        "block_reads": 13824,
+        "block_hits": 4545106,
+        "temp_bytes": 0,
+        "block_read_ms": 3.592,
+        "block_write_ms": 0
+      }
+    },
+    "redis": {
+      "blocked_clients": 0,
+      "used_memory": 1595072,
+      "used_memory_peak": 1622984,
+      "total_commands_processed": 26184,
+      "instantaneous_ops_per_sec": 176,
+      "rejected_connections": 0,
+      "evicted_keys": 0,
+      "keyspace_hits": 5006,
+      "keyspace_misses": 2413
+    },
+    "backend_cgroup": {
+      "usage_usec": 19867791,
+      "user_usec": 14945772,
+      "system_usec": 4922018,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 1508,
+      "nr_throttled": 146,
+      "throttled_usec": 15103420,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 63369216
+    },
+    "generator_cgroup": {
+      "usage_usec": 1662354,
+      "user_usec": 1279009,
+      "system_usec": 383344,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 522,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 23711744
+    },
+    "recent_error_fraction": 0.0,
+    "stop_reason": null
+  },
+  {
+    "pressure": 1,
+    "memory_total_mib": 15983,
+    "memory_available_mib": 14684,
+    "memory_psi_full_avg10_percent": 0.0,
+    "memory_warning_floor_mib": 2398,
+    "memory_critical_floor_mib": 1279,
+    "swap_mib": 0,
+    "swap_in_pages_since_boot": 0,
+    "swap_out_pages_since_boot": 0,
+    "oom_kills_since_boot": 0,
+    "at": "2026-12-14T22:28:06.761+00:00",
+    "cpu_busy_percent": 4.79,
+    "disk_gib_free": 82.24,
+    "docker_disk_gib_free": 82.24,
+    "docker": {
+      "allocation_mib": 15983,
+      "available_mib": 14684
+    },
+    "containers": [
+      {
+        "name": "finai-bench-afe6d9d825-backend-1",
+        "cpu_percent": "9.59%",
+        "memory": "50.16MiB / 384MiB",
+        "memory_percent": "13.06%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-postgres-1",
+        "cpu_percent": "4.61%",
+        "memory": "117.1MiB / 512MiB",
+        "memory_percent": "22.87%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-proxy-1",
+        "cpu_percent": "0.76%",
+        "memory": "7.512MiB / 64MiB",
+        "memory_percent": "11.74%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-redis-1",
+        "cpu_percent": "2.95%",
+        "memory": "4.824MiB / 256MiB",
+        "memory_percent": "1.88%",
+        "oom_killed": false,
+        "restart_count": 0
+      },
+      {
+        "name": "finai-bench-afe6d9d825-k6",
+        "cpu_percent": "2.24%",
+        "memory": "18.95MiB / 300MiB",
+        "memory_percent": "6.32%",
+        "oom_killed": false,
+        "restart_count": 0
+      }
+    ],
+    "postgres": {
+      "max_connections": 100,
+      "connections": 5,
+      "active_benchmark_connections": 0,
+      "waits": {
+        "Client": 5
+      },
+      "db": {
+        "commits": 16216,
+        "rollbacks": 0,
+        "block_reads": 13824,
+        "block_hits": 4557018,
+        "temp_bytes": 0,
+        "block_read_ms": 3.592,
+        "block_write_ms": 0
+      }
+    },
+    "redis": {
+      "blocked_clients": 0,
+      "used_memory": 1597120,
+      "used_memory_peak": 1622984,
+      "total_commands_processed": 27611,
+      "instantaneous_ops_per_sec": 177,
+      "rejected_connections": 0,
+      "evicted_keys": 0,
+      "keyspace_hits": 5411,
+      "keyspace_misses": 2413
+    },
+    "backend_cgroup": {
+      "usage_usec": 20859195,
+      "user_usec": 15703999,
+      "system_usec": 5155195,
+      "nice_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 1589,
+      "nr_throttled": 155,
+      "throttled_usec": 16641503,
+      "nr_bursts": 0,
+      "burst_usec": 0,
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 0,
+      "memory_peak_bytes_since_start": 63418368
+    },
+    "generator_cgroup": {},
+    "stop_reason": null
+  }
+]
