@@ -1,0 +1,750 @@
+{
+  "status": "passed",
+  "samples": [
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15096,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:18:04.696+00:00",
+      "cpu_busy_percent": 11.78,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15096
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15101,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:18:10.697+00:00",
+      "cpu_busy_percent": 0.25,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15101
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15103,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:18:16.698+00:00",
+      "cpu_busy_percent": 0.5,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15103
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15114,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:18:22.700+00:00",
+      "cpu_busy_percent": 0.0,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15114
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15114,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:18:28.701+00:00",
+      "cpu_busy_percent": 0.0,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15114
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15114,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:18:34.702+00:00",
+      "cpu_busy_percent": 0.25,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15114
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15126,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:18:40.703+00:00",
+      "cpu_busy_percent": 0.25,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15126
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15125,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:18:46.705+00:00",
+      "cpu_busy_percent": 0.5,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15125
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15125,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:18:52.706+00:00",
+      "cpu_busy_percent": 0.0,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15125
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15125,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:18:58.708+00:00",
+      "cpu_busy_percent": 0.25,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15125
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15124,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:19:04.709+00:00",
+      "cpu_busy_percent": 0.25,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15124
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15124,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:19:10.711+00:00",
+      "cpu_busy_percent": 0.0,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15124
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15123,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:19:16.712+00:00",
+      "cpu_busy_percent": 1.0,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15123
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15123,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:19:22.714+00:00",
+      "cpu_busy_percent": 0.25,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15123
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15123,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:19:28.715+00:00",
+      "cpu_busy_percent": 0.0,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15123
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15123,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:19:34.717+00:00",
+      "cpu_busy_percent": 0.25,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15123
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15123,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:19:40.719+00:00",
+      "cpu_busy_percent": 0.5,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15123
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15123,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:19:46.720+00:00",
+      "cpu_busy_percent": 0.5,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15123
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15124,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:19:52.722+00:00",
+      "cpu_busy_percent": 0.25,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15124
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15124,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:19:58.723+00:00",
+      "cpu_busy_percent": 0.0,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15124
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15124,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:20:04.725+00:00",
+      "cpu_busy_percent": 0.5,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15124
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15124,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:20:10.727+00:00",
+      "cpu_busy_percent": 0.5,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15124
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15124,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:20:16.728+00:00",
+      "cpu_busy_percent": 0.5,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15124
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15124,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:20:22.730+00:00",
+      "cpu_busy_percent": 0.25,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15124
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15124,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:20:28.731+00:00",
+      "cpu_busy_percent": 0.25,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15124
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15124,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:20:34.733+00:00",
+      "cpu_busy_percent": 0.0,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15124
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15123,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:20:40.735+00:00",
+      "cpu_busy_percent": 0.25,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15123
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15122,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:20:46.736+00:00",
+      "cpu_busy_percent": 0.25,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15122
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15122,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:20:52.738+00:00",
+      "cpu_busy_percent": 0.25,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15122
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15122,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:20:58.740+00:00",
+      "cpu_busy_percent": 0.5,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15122
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15122,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:21:04.741+00:00",
+      "cpu_busy_percent": 0.25,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15122
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15122,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:21:10.743+00:00",
+      "cpu_busy_percent": 0.5,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15122
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15122,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:21:16.745+00:00",
+      "cpu_busy_percent": 0.25,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15122
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15122,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:21:22.747+00:00",
+      "cpu_busy_percent": 0.25,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15122
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15122,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:21:28.748+00:00",
+      "cpu_busy_percent": 0.25,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15122
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15122,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:21:34.750+00:00",
+      "cpu_busy_percent": 0.25,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15122
+      }
+    },
+    {
+      "pressure": 1,
+      "memory_total_mib": 15983,
+      "memory_available_mib": 15122,
+      "memory_psi_full_avg10_percent": 0.0,
+      "memory_warning_floor_mib": 2398,
+      "memory_critical_floor_mib": 1279,
+      "swap_mib": 0,
+      "swap_in_pages_since_boot": 0,
+      "swap_out_pages_since_boot": 0,
+      "oom_kills_since_boot": 0,
+      "at": "2026-12-15T11:21:40.752+00:00",
+      "cpu_busy_percent": 0.25,
+      "disk_gib_free": 84.83,
+      "docker_disk_gib_free": 84.83,
+      "docker": {
+        "allocation_mib": 15983,
+        "available_mib": 15122
+      }
+    }
+  ],
+  "limits": {
+    "minimum_free_disk_gib": 8,
+    "maximum_swap_variation_mib": 128,
+    "minimum_memory_available_mib": 3996
+  }
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "workload": "write-heavy",
+    "offered_rps": 7.0,
+    "passing": 1,
+    "repetitions": 1,
+    "metrics": {
+      "requests_per_second": {
+        "median": 7.001111111111111,
+        "min": 7.001111111111111,
+        "max": 7.001111111111111
+      },
+      "successful_requests_per_second": {
+        "median": 7.001111111111111,
+        "min": 7.001111111111111,
+        "max": 7.001111111111111
+      },
+      "unexpected_error_fraction": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "actual_requests_per_second": {
+        "median": 7.001057441409271,
+        "min": 7.001057441409271,
+        "max": 7.001057441409271
+      },
+      "actual_successful_requests_per_second": {
+        "median": 7.001057441409271,
+        "min": 7.001057441409271,
+        "max": 7.001057441409271
+      },
+      "read_p50_ms": {
+        "median": 5,
+        "min": 5,
+        "max": 5
+      },
+      "read_p95_ms": {
+        "median": 7,
+        "min": 7,
+        "max": 7
+      },
+      "read_p99_ms": {
+        "median": 24,
+        "min": 24,
+        "max": 24
+      },
+      "write_p50_ms": {
+        "median": 6,
+        "min": 6,
+        "max": 6
+      },
+      "write_p95_ms": {
+        "median": 9,
+        "min": 9,
+        "max": 9
+      },
+      "write_p99_ms": {
+        "median": 48,
+        "min": 48,
+        "max": 48
+      }
+    }
+  }
+]

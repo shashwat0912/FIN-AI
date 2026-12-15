@@ -1,0 +1,52 @@
+{
+  "run_id": 49523943243,
+  "source_sha": "62467fa8233948d69b0feea657e403e6bf08bf91",
+  "selected_rate": 7,
+  "artifacts": [
+    {
+      "name": "fin-ai-linux-api-49523943243-1-soak-7-read-heavy-1",
+      "artifact_id": 16872485950,
+      "artifact_link": "https://github.com/shashwat0912/FIN-AI/actions/runs/49523943243/artifacts/16872485950"
+    },
+    {
+      "name": "fin-ai-linux-api-49523943243-1-soak-7-read-heavy-2",
+      "artifact_id": 16872815474,
+      "artifact_link": "https://github.com/shashwat0912/FIN-AI/actions/runs/49523943243/artifacts/16872815474"
+    },
+    {
+      "name": "fin-ai-linux-api-49523943243-1-soak-7-read-heavy-3",
+      "artifact_id": 16871916487,
+      "artifact_link": "https://github.com/shashwat0912/FIN-AI/actions/runs/49523943243/artifacts/16871916487"
+    },
+    {
+      "name": "fin-ai-linux-api-49523943243-1-soak-7-write-heavy-1",
+      "artifact_id": 16874160895,
+      "artifact_link": "https://github.com/shashwat0912/FIN-AI/actions/runs/49523943243/artifacts/16874160895"
+    },
+    {
+      "name": "fin-ai-linux-api-49523943243-1-soak-7-write-heavy-2",
+      "artifact_id": 16874645026,
+      "artifact_link": "https://github.com/shashwat0912/FIN-AI/actions/runs/49523943243/artifacts/16874645026"
+    },
+    {
+      "name": "fin-ai-linux-api-49523943243-1-soak-7-write-heavy-3",
+      "artifact_id": 16873348671,
+      "artifact_link": "https://github.com/shashwat0912/FIN-AI/actions/runs/49523943243/artifacts/16873348671"
+    },
+    {
+      "name": "fin-ai-linux-api-49523943243-1-soak-7-mixed-1",
+      "artifact_id": 16875738079,
+      "artifact_link": "https://github.com/shashwat0912/FIN-AI/actions/runs/49523943243/artifacts/16875738079"
+    },
+    {
+      "name": "fin-ai-linux-api-49523943243-1-soak-7-mixed-2",
+      "artifact_id": 16877552267,
+      "artifact_link": "https://github.com/shashwat0912/FIN-AI/actions/runs/49523943243/artifacts/16877552267"
+    },
+    {
+      "name": "fin-ai-linux-api-49523943243-1-soak-7-mixed-3",
+      "artifact_id": 16876962341,
+      "artifact_link": "https://github.com/shashwat0912/FIN-AI/actions/runs/49523943243/artifacts/16876962341"
+    }
+  ]
+}

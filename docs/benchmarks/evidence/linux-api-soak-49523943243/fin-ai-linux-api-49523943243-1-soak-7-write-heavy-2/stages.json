@@ -1,0 +1,170 @@
+[
+  {
+    "mode": "ledger",
+    "duration_seconds": 900,
+    "configured_vus": 12,
+    "configured_read_percent": 10,
+    "offered_rps": 7.0,
+    "scheduled_requests": 6300,
+    "requests": 6301,
+    "k6_http_requests": 6301,
+    "successful_requests": 6301,
+    "successes_by_operation": {
+      "write": 5671,
+      "read": 630
+    },
+    "requests_per_second": 7.001111111111111,
+    "successful_requests_per_second": 7.001111111111111,
+    "dropped_iterations": 0,
+    "delivery_fraction": 1.0001587301587302,
+    "unexpected_error_fraction": 0.0,
+    "http_status_counts": {
+      "200": 6301
+    },
+    "outcomes": {
+      "successful": 6301
+    },
+    "histograms": {
+      "budgets:read": {
+        "n": 360,
+        "p50_ms": 6,
+        "p95_ms": 8,
+        "p99_ms": 17
+      },
+      "budgets:write": {
+        "n": 3241,
+        "p50_ms": 6,
+        "p95_ms": 9,
+        "p99_ms": 103
+      },
+      "goals:read": {
+        "n": 270,
+        "p50_ms": 4,
+        "p95_ms": 6,
+        "p99_ms": 29
+      },
+      "goals:write": {
+        "n": 2430,
+        "p50_ms": 5,
+        "p95_ms": 11,
+        "p99_ms": 80
+      }
+    },
+    "latency_by_operation": {
+      "write": {
+        "n": 5671,
+        "p50_ms": 6,
+        "p95_ms": 9,
+        "p99_ms": 89
+      },
+      "read": {
+        "n": 630,
+        "p50_ms": 5,
+        "p95_ms": 7,
+        "p99_ms": 27
+      }
+    },
+    "request_counter_matches": true,
+    "passed": true,
+    "first_failure_signal": null,
+    "k6_elapsed_seconds": 900.0068564620001,
+    "process_wall_seconds": 900.214450097,
+    "observed_minus_scheduled": 1,
+    "actual_requests_per_second": 7.001057775014894,
+    "actual_successful_requests_per_second": 7.001057775014894,
+    "persistence": {
+      "records_with_successful_updates": 2388,
+      "final_values_with_mismatch": 0
+    },
+    "started_at": "2026-12-15T11:23:22.124+00:00",
+    "ended_at": "2026-12-15T11:38:22.352+00:00",
+    "k6_exit": 0,
+    "warmup": false,
+    "workload": "write-heavy",
+    "repetition": 2
+  },
+  {
+    "mode": "ledger",
+    "duration_seconds": 15,
+    "configured_vus": 12,
+    "configured_read_percent": 10,
+    "offered_rps": 7.0,
+    "scheduled_requests": 105,
+    "requests": 106,
+    "k6_http_requests": 106,
+    "successful_requests": 106,
+    "successes_by_operation": {
+      "read": 11,
+      "write": 95
+    },
+    "requests_per_second": 7.066666666666666,
+    "successful_requests_per_second": 7.066666666666666,
+    "dropped_iterations": 0,
+    "delivery_fraction": 1.0095238095238095,
+    "unexpected_error_fraction": 0.0,
+    "http_status_counts": {
+      "200": 106
+    },
+    "outcomes": {
+      "successful": 106
+    },
+    "histograms": {
+      "budgets:read": {
+        "n": 6,
+        "p50_ms": 6,
+        "p95_ms": 18,
+        "p99_ms": 18
+      },
+      "budgets:write": {
+        "n": 55,
+        "p50_ms": 7,
+        "p95_ms": 97,
+        "p99_ms": 384
+      },
+      "goals:read": {
+        "n": 5,
+        "p50_ms": 5,
+        "p95_ms": 8,
+        "p99_ms": 8
+      },
+      "goals:write": {
+        "n": 40,
+        "p50_ms": 5,
+        "p95_ms": 118,
+        "p99_ms": 238
+      }
+    },
+    "latency_by_operation": {
+      "read": {
+        "n": 11,
+        "p50_ms": 6,
+        "p95_ms": 18,
+        "p99_ms": 18
+      },
+      "write": {
+        "n": 95,
+        "p50_ms": 7,
+        "p95_ms": 118,
+        "p99_ms": 384
+      }
+    },
+    "request_counter_matches": true,
+    "passed": true,
+    "first_failure_signal": null,
+    "k6_elapsed_seconds": 15.007787394000001,
+    "process_wall_seconds": 15.217336925999973,
+    "observed_minus_scheduled": 1,
+    "actual_requests_per_second": 7.062999842493637,
+    "actual_successful_requests_per_second": 7.062999842493637,
+    "persistence": {
+      "records_with_successful_updates": 95,
+      "final_values_with_mismatch": 0
+    },
+    "started_at": "2026-12-15T11:23:06.688+00:00",
+    "ended_at": "2026-12-15T11:23:21.922+00:00",
+    "k6_exit": 0,
+    "warmup": true,
+    "workload": "write-heavy",
+    "repetition": 2
+  }
+]

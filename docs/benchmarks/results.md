@@ -14,7 +14,7 @@ The planned pilot load is nine minutes of authenticated measurements plus two mi
 | Mac pilot PostgreSQL, Redis and container resources under load     | Unmeasured. The run ended before the isolated stack started. |
 | Hosted API baseline and load                                       | Measured at 2 and 15 requests/s on Linux                     |
 | Hosted stress                                                      | 10 RPS passed, 25 RPS stopped on dropped iterations          |
-| Soak and observed saturation                                       | Pending separate approval                                    |
+| Hosted soak                                                        | Measured at 7 RPS across nine 15-minute stages               |
 | Container startup, image sizes and resource consumption            | Pending approved local execution                             |
 | Kubernetes rollout, rollback and service disruption                | Pending approved local kind execution                        |
 | Historical cloud billing and deployment projections                | No billing export or approved API retrieval in this phase    |
@@ -116,7 +116,7 @@ Baseline recorded 9 of 9 measurements. The monitor recorded no safety stop. Scop
 
 Load recorded 9 of 9 measurements. The monitor recorded no safety stop. Scoped cleanup was verified.
 
-Container sampling includes the monitoring workload and can miss short spikes. Node.js event-loop delay and utilization were unavailable. I verified 15 offered RPS for all three workload mixes on the reported load runner. The benchmark does not establish a saturation point. Soak and Kubernetes reliability remain unmeasured.
+Container sampling includes the monitoring workload and can miss short spikes. Node.js event-loop delay and utilization were unavailable. I verified 15 offered RPS for all three workload mixes on the reported load runner. The benchmark does not establish a saturation point. Kubernetes reliability remains unmeasured.
 
 ## Hosted stress benchmark
 
@@ -200,7 +200,67 @@ The 10 RPS monitor recorded a brief 96.74% host CPU sample during setup and traf
 
 ### Stress-to-soak evidence
 
-I retained this report and both job artifacts under the results file and evidence directory accepted by the soak source check. The stress run has a successful 10 RPS predecessor and a failed 25 RPS job. Its highest contiguous passing plateau is therefore 10 RPS, which would select 7 RPS for a separately approved soak. Soak, container and Kubernetes measurements remain unmeasured.
+I retained this report and both job artifacts under the results file and evidence directory accepted by the soak source check. The stress run has a successful 10 RPS predecessor and a failed 25 RPS job. Its highest contiguous passing plateau is therefore 10 RPS, which would select 7 RPS for a separately approved soak. Container and Kubernetes measurements remain unmeasured.
+
+## Hosted soak benchmark
+
+I ran the existing soak workflow once on December 15, 2026, at source commit `62467fa8233948d69b0feea657e403e6bf08bf91`. Its eligibility check selected 7 RPS from the highest passing 10 RPS stress plateau in run 49403855377. All nine 15-minute measurements passed, covering three repetitions of each workload. The original failed 25 RPS stress measurements remain valid and preserved.
+
+[Soak Actions run](https://github.com/shashwat0912/FIN-AI/actions/runs/49523943243). [Preserved per-job artifacts](evidence/linux-api-soak-49523943243/).
+
+I retained seed 626, fixture date `2026-12-14`, 1,200 synthetic accounts, 120,000 transactions, deterministic budgets and goals, 12 k6 VUs, and a 15-second warm-up before every 900-second measurement. The application, security middleware, resource limits and safety thresholds were the reviewed values. Every job verified dataset ownership, JWT authentication, CSRF, cross-user read and write isolation and both limiter scopes.
+
+### Individual jobs
+
+Latency values are milliseconds. Successful throughput uses actual k6 elapsed time. Each job used a standard `ubuntu-24.04` x86-64 GitHub-hosted runner.
+
+| Workload    | Rep | CPU model                       | Logical CPUs | RAM GiB | Initial workspace / Docker free GiB | Runner image  | Successful requests / nominal |  Elapsed s | Successful RPS | Read P50/P95/P99 | Write P50/P95/P99 |
+| ----------- | --: | ------------------------------- | -----------: | ------: | ----------------------------------- | ------------- | ----------------------------- | ---------: | -------------: | ---------------- | ----------------- |
+| mixed       |   1 | AMD EPYC 9V45 96-Core Processor |            4 |   15.61 | 84.75 / 84.75                       | 20261129.29.1 | 6300 / 6300                   | 900.000695 |       6.999995 | 5/7/20           | 6/8/18            |
+| mixed       |   2 | AMD EPYC 9V45 96-Core Processor |            4 |   15.61 | 84.75 / 84.75                       | 20261129.29.1 | 6301 / 6300                   | 900.004384 |       7.001077 | 4/6/11           | 4/7/12            |
+| mixed       |   3 | AMD EPYC 7763 64-Core Processor |            4 |   15.61 | 84.75 / 84.75                       | 20261129.29.1 | 6300 / 6300                   | 900.000394 |       6.999997 | 6/9/58           | 7/10/60           |
+| read-heavy  |   1 | AMD EPYC 7763 64-Core Processor |            4 |   15.61 | 84.83 / 84.83                       | 20261129.29.1 | 6301 / 6300                   | 900.008300 |       7.001047 | 6/11/58          | 7/11/57           |
+| read-heavy  |   2 | INTEL(R) XEON(R) PLATINUM 8573C |            4 |   15.61 | 84.75 / 84.75                       | 20261129.29.1 | 6301 / 6300                   | 900.007876 |       7.001050 | 7/10/49          | 8/11/51           |
+| read-heavy  |   3 | AMD EPYC 7763 64-Core Processor |            4 |   15.61 | 84.75 / 84.75                       | 20261129.29.1 | 6301 / 6300                   | 900.008107 |       7.001048 | 6/11/65          | 8/12/59           |
+| write-heavy |   1 | Intel(R) Xeon(R) 6975P-C        |            4 |   15.33 | 87.95 / 87.95                       | 20261129.29.1 | 6301 / 6300                   | 900.009405 |       7.001038 | 5/7/26           | 6/8/15            |
+| write-heavy |   2 | AMD EPYC 9V74 80-Core Processor |            4 |   15.61 | 84.75 / 84.75                       | 20261129.29.1 | 6301 / 6300                   | 900.006856 |       7.001058 | 5/7/27           | 6/9/89            |
+| write-heavy |   3 | AMD EPYC 9V74 80-Core Processor |            4 |   15.61 | 84.83 / 84.83                       | 20261129.29.1 | 6301 / 6300                   | 900.006899 |       7.001057 | 5/7/24           | 6/9/48            |
+
+The environment JSON for every job records its kernel, Ubuntu, Docker, Compose, Python, OpenSSL, backend Node.js, PostgreSQL and Redis versions, source commit and all measured image IDs and digests. CPU models varied between jobs, which limits attribution of cross-run latency differences.
+
+### Variation across repetitions
+
+Values are min / median / max across three repetitions.
+
+| Workload    | Successful RPS                 | Read P50 ms | Read P95 ms  | Read P99 ms  | Write P50 ms | Write P95 ms | Write P99 ms |
+| ----------- | ------------------------------ | ----------- | ------------ | ------------ | ------------ | ------------ | ------------ |
+| read-heavy  | 7.001047 / 7.001048 / 7.001050 | 6 / 6 / 7   | 10 / 11 / 11 | 49 / 58 / 65 | 7 / 8 / 8    | 11 / 11 / 12 | 51 / 57 / 59 |
+| write-heavy | 7.001038 / 7.001057 / 7.001058 | 5 / 5 / 5   | 7 / 7 / 7    | 24 / 26 / 27 | 6 / 6 / 6    | 8 / 9 / 9    | 15 / 48 / 89 |
+| mixed       | 6.999995 / 6.999997 / 7.001077 | 4 / 5 / 6   | 6 / 7 / 9    | 11 / 20 / 58 | 4 / 6 / 7    | 7 / 8 / 10   | 12 / 18 / 60 |
+
+I observed 56,707 timed requests against 56,700 nominally scheduled, across 8,100.052917 seconds of actual k6 elapsed time. All completed requests passed the response checks. Timed HTTP 429, other HTTP errors, transport errors, dropped iterations and persistence mismatches were all zero. I checked 15,480 final record-stage values. All nine warm-ups also had zero response errors, dropped iterations and persistence mismatches.
+
+### Resource and safety observations
+
+These are periodic samples within each measurement window. Backend memory start and end are the first and last Docker samples, which can miss short-lived peaks.
+
+| Workload    | Rep | Samples | Host CPU peak | Host available RAM minimum MiB | Backend CPU peak | Backend memory start / end | Backend throttled periods / total | PG connections peak | Redis ops/s peak | k6 CPU peak |
+| ----------- | --: | ------: | ------------: | -----------------------------: | ---------------: | -------------------------- | --------------------------------- | ------------------: | ---------------: | ----------: |
+| mixed       |   1 |     112 |         5.54% |                          14681 |            9.48% | 48.18MiB / 51.41MiB        | 150 / 8893                        |                   2 |               55 |       1.99% |
+| mixed       |   2 |     113 |         5.03% |                          14680 |            8.59% | 44.3MiB / 50.1MiB          | 177 / 8926                        |                   3 |               55 |       1.14% |
+| mixed       |   3 |     109 |         9.85% |                          14673 |           12.53% | 46.48MiB / 50.09MiB        | 284 / 8895                        |                   3 |               53 |       1.87% |
+| read-heavy  |   1 |     108 |         9.52% |                          14667 |           14.46% | 46.95MiB / 50.36MiB        | 294 / 8905                        |                   4 |               55 |       2.19% |
+| read-heavy  |   2 |     110 |         7.29% |                          14671 |           13.18% | 46.54MiB / 49.92MiB        | 242 / 8956                        |                   3 |               54 |       2.02% |
+| read-heavy  |   3 |     108 |         8.82% |                          14666 |           23.73% | 46.98MiB / 50.16MiB        | 343 / 8916                        |                   4 |               55 |       2.16% |
+| write-heavy |   1 |     113 |         5.53% |                          14440 |           10.17% | 42.84MiB / 50.36MiB        | 183 / 8955                        |                   2 |               54 |       1.78% |
+| write-heavy |   2 |     111 |         6.77% |                          14666 |           10.17% | 46.97MiB / 50.07MiB        | 219 / 8916                        |                   4 |               55 |       1.71% |
+| write-heavy |   3 |     111 |         6.31% |                          14672 |           13.70% | 46.81MiB / 50.2MiB         | 221 / 8919                        |                   2 |               54 |       1.64% |
+
+Across setup and traffic samples, host CPU peaked at 96.98%, available memory stayed at or above 14,247 MiB, and free workspace disk stayed at or above 82.27 GiB. All jobs passed preflight, recorded no safety stop, and verified cleanup. Maximum sampled swap use was 0 MiB. PostgreSQL peak sampled connections were 4, and Redis reported no evictions or rejected connections.
+
+The 15-minute stages passed the existing performance and correctness gates on these runners. Periodic resource samples and three repetitions limit conclusions about rare stalls, memory leaks or longer-term stability. Direct event-loop metrics, active-VU time series and Redis latency distributions were unavailable in the approved soak methodology. The proposed 25 RPS diagnostic plan describes the additional instrumentation and controlled configurations for approval.
+
+[Proposed diagnostic experiment](diagnostic-25rps.md).
 
 ## Historical GitHub Actions
 
