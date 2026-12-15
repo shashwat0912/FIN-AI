@@ -1,0 +1,36 @@
+name: FIN-AI CPU and VU diagnostics
+run-name: ${{ github.event.head_commit.message }}
+
+'on':
+  push:
+    branches: [perf/reproducible-benchmarks]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: >-
+    fin-ai-cpu-diagnostics-${{ github.event.head_commit.message == 'chore(benchmarks): run Linux CPU diagnostics' && 'launch' || github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  block_1:
+    if: >-
+      github.repository == 'shashwat0912/FIN-AI' && github.actor == 'shashwat0912' &&
+      github.run_attempt == 1 &&
+      github.event.head_commit.message == 'chore(benchmarks): run Linux CPU diagnostics'
+    uses: ./.github/workflows/benchmark-diagnostic-job.yml
+    with:
+      block: 1
+
+  block_2:
+    needs: block_1
+    uses: ./.github/workflows/benchmark-diagnostic-job.yml
+    with:
+      block: 2
+
+  block_3:
+    needs: block_2
+    uses: ./.github/workflows/benchmark-diagnostic-job.yml
+    with:
+      block: 3

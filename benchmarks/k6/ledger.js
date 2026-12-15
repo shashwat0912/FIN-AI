@@ -80,6 +80,9 @@ function record(response, ok, elapsed, operation, endpoint, evidence) {
   failures.add(Number(!ok), { ...labels, reason: status >= 200 && status < 300 ? "correctness" : bucket });
   // Compact evidence supports the rolling safety limit and database persistence checks.
   console.log("B|" + Number(ok) + "|" + status + "|" + operation + "|" + elapsed + "|" + evidence);
+  if (__ENV.FINAI_DIAGNOSTIC === "1") {
+    console.log("D|" + Date.now() + "|" + elapsed + "|" + Number(ok) + "|" + status + "|" + operation + "|" + endpoint);
+  }
 }
 
 export default function () {

@@ -208,7 +208,7 @@ def summarize(stage, log, raw):
     return result, writes
 
 
-def k6(stack, fixture, target, stage, accounts, *, warm=False, asset=None, hosted=False):
+def k6(stack, fixture, target, stage, accounts, *, warm=False, asset=None, hosted=False, diagnostic=None):
     target.mkdir()
     if stage.mode == 'ledger':
         # Per-user limit is shared by the two collections. Reserve room for setup/probes.
@@ -225,6 +225,8 @@ def k6(stack, fixture, target, stage, accounts, *, warm=False, asset=None, hoste
         'FINAI_THRESHOLDS': int(not warm), 'FINAI_SUMMARY': '/output/k6-summary.json',
         'SSL_CERT_FILE': '/tls.crt', 'K6_NO_USAGE_REPORT': 'true',
     }
+    if diagnostic:
+        settings['FINAI_DIAGNOSTIC'] = '1'
     command = [
         'docker', 'run', '--rm', '--name', f'{stack.name}-k6',
         '--label', f'finai.bench.generator={stack.name}', '--network', f'{stack.name}_private',
@@ -244,6 +246,8 @@ def k6(stack, fixture, target, stage, accounts, *, warm=False, asset=None, hoste
     started = utc()
     started_monotonic = time.monotonic()
     try:
+        if diagnostic:
+            command = diagnostic.prepare(command, stage, target)
         proc = run(command, timeout=stage.seconds + 35, guard=stack.guard, check=False)
         wall_seconds = time.monotonic() - started_monotonic
     except (TimeoutError, RuntimeError):
@@ -251,7 +255,11 @@ def k6(stack, fixture, target, stage, accounts, *, warm=False, asset=None, hoste
         raise
     finally:
         stack.guard.console = None
-        remove_generator(stack.name)
+        try:
+            if diagnostic:
+                diagnostic.finish(target)
+        finally:
+            remove_generator(stack.name)
     ended = utc()
     if proc.returncode not in (0, 99):
         if hosted:

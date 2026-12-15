@@ -121,7 +121,7 @@ def execute(args):
     metadata_file = dest / 'environment.json'
     dump(metadata_file, metadata)
     print(f'Run ID {id_}. Evidence in {dest}', flush=True)
-    planned_headroom = 2600 if args.command in ('pilot', 'preflight', 'api', 'hosted-api') else 3000
+    planned_headroom = 2600 if args.command in ('pilot', 'preflight', 'api', 'hosted-api', 'diagnostic') else 3000
     try:
         preflight_rows = preflight(dest / 'preflight.json', planned_headroom)
     except (OSError, RuntimeError, TimeoutError, ValueError, KeyError, StopIteration) as error:
@@ -176,6 +176,9 @@ def execute(args):
                     elif args.command == 'hosted-api':
                         hosted_api(stack, fixture, dest, anchor, args.scenario,
                                    rate=args.rate, mix=args.mix, repetition=args.repetition)
+                    elif args.command == 'diagnostic':
+                        from diagnostic import diagnostic_block
+                        diagnostic_block(stack, fixture, dest, anchor, args.block)
                     else:
                         measure(stack, fixture, images, dest, anchor)
                 guard.check()
@@ -217,6 +220,10 @@ def main():
             command.add_argument('--soak-rps', type=int, choices=range(1, 16), metavar='1-15')
     cleaner = sub.add_parser('cleanup')
     cleaner.add_argument('run_id')
+    diagnostic = sub.add_parser('diagnostic')
+    diagnostic.add_argument('--out', type=Path, required=True)
+    diagnostic.add_argument('--anchor', type=date.fromisoformat, required=True)
+    diagnostic.add_argument('--block', type=int, choices=(1, 2, 3), required=True)
     hosted = sub.add_parser('hosted-api')
     hosted.add_argument('--approved-full', action='store_true', required=True)
     hosted.add_argument('--out', type=Path, required=True)
