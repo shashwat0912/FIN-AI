@@ -1,0 +1,3 @@
+workload,repetition,offered_rps,duration_seconds,k6_elapsed_seconds,process_wall_seconds,scheduled_requests,k6_http_requests,observed_minus_scheduled,successful_requests,actual_requests_per_second,actual_successful_requests_per_second,unexpected_error_fraction,rate_limited_429,unexpected_http,transport,response_correctness,dropped_iterations,operation,n,p50_ms,p95_ms,p99_ms,records_with_successful_updates,final_values_with_mismatch,passed,first_failure_signal
+mixed,1,7.0,900,900.0006949660001,900.183904025,6300,6300,0,6300,6.999994594713062,6.999994594713062,0.0,,,,,0,write,3151,6,8,18,2143,0,True,
+mixed,1,7.0,900,900.0006949660001,900.183904025,6300,6300,0,6300,6.999994594713062,6.999994594713062,0.0,,,,,0,read,3149,5,7,20,2143,0,True,

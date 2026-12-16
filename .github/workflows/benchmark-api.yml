@@ -1,0 +1,106 @@
+name: FIN-AI Linux API benchmarks
+run-name: ${{ github.event.head_commit.message }}
+
+'on':
+  push:
+    branches: [perf/reproducible-benchmarks]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: >-
+    ${{ startsWith(github.event.head_commit.message, 'chore(benchmarks): run Linux API ') && 'fin-ai-linux-api' || github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  baseline:
+    if: >-
+      github.repository == 'shashwat0912/FIN-AI' && github.actor == 'shashwat0912' &&
+      github.run_attempt == 1 && github.event.head_commit.message == 'chore(benchmarks): run Linux API baseline'
+    uses: ./.github/workflows/benchmark-api-job.yml
+    with:
+      scenario: baseline
+
+  load:
+    if: >-
+      github.repository == 'shashwat0912/FIN-AI' && github.actor == 'shashwat0912' &&
+      github.run_attempt == 1 && github.event.head_commit.message == 'chore(benchmarks): run Linux API load'
+    uses: ./.github/workflows/benchmark-api-job.yml
+    with:
+      scenario: load
+
+  stress_10:
+    name: Stress 10
+    if: >-
+      github.repository == 'shashwat0912/FIN-AI' && github.actor == 'shashwat0912' &&
+      github.run_attempt == 1 && github.event.head_commit.message == 'chore(benchmarks): run Linux API stress'
+    uses: ./.github/workflows/benchmark-api-job.yml
+    with:
+      scenario: stress
+      rate: 10
+
+  stress_25:
+    name: Stress 25
+    needs: stress_10
+    uses: ./.github/workflows/benchmark-api-job.yml
+    with:
+      scenario: stress
+      rate: 25
+
+  stress_50:
+    name: Stress 50
+    needs: stress_25
+    uses: ./.github/workflows/benchmark-api-job.yml
+    with:
+      scenario: stress
+      rate: 50
+
+  stress_75:
+    name: Stress 75
+    needs: stress_50
+    uses: ./.github/workflows/benchmark-api-job.yml
+    with:
+      scenario: stress
+      rate: 75
+
+  stress_100:
+    name: Stress 100
+    needs: stress_75
+    uses: ./.github/workflows/benchmark-api-job.yml
+    with:
+      scenario: stress
+      rate: 100
+
+  soak_plan:
+    if: >-
+      github.repository == 'shashwat0912/FIN-AI' && github.actor == 'shashwat0912' &&
+      github.run_attempt == 1 && github.event.head_commit.message == 'chore(benchmarks): run Linux API soak'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      rate: ${{ steps.plan.outputs.rate }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify stress evidence and select the soak rate
+        id: plan
+        run: python3 benchmarks/ci/soak_plan.py
+
+  soak:
+    needs: soak_plan
+    strategy:
+      max-parallel: 3
+      fail-fast: false
+      matrix:
+        mix: [read-heavy, write-heavy, mixed]
+        repetition: [1, 2, 3]
+    uses: ./.github/workflows/benchmark-api-job.yml
+    with:
+      scenario: soak
+      rate: ${{ fromJSON(needs.soak_plan.outputs.rate) }}
+      mix: ${{ matrix.mix }}
+      repetition: ${{ matrix.repetition }}

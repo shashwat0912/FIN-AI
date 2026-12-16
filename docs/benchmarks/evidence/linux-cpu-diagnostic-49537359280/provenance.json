@@ -1,0 +1,8 @@
+{
+  "run_id": 49537359280,
+  "artifact_id": 16879585605,
+  "source_sha": "57518538bc5c57591a8c5646d94664a73953dc5d",
+  "timed_measurements": 0,
+  "status": "preparation_failed",
+  "blocks_skipped": [2, 3]
+}

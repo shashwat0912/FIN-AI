@@ -1,0 +1,16 @@
+id,commit,queue_seconds,first_job_wait_seconds,workflow_wall_seconds,workflow_execution_seconds,critical_path,cohort,url
+48825647333,e92e0944956d65f18dfcd72b28f61b82f74e338b,0,2,173,173,Backend -> Docker Build -> ECR Publish,six_jobs,https://github.com/shashwat0912/FIN-AI/actions/runs/48825647333
+48818778084,b3b5363ed335cac38af42fd8134de9498aed9860,0,2,399,399,Backend -> Docker Build -> ECR Publish,six_jobs,https://github.com/shashwat0912/FIN-AI/actions/runs/48818778084
+47350149822,394e7a90cff58a821703641dcccde4ae8a91c469,0,2,248,248,Backend -> Browser smoke -> ECR Publish,six_jobs,https://github.com/shashwat0912/FIN-AI/actions/runs/47350149822
+47319160816,29d0e94d4847b531b43cb3cd711b75b93df68e01,0,2,454,454,Backend -> Docker Build -> ECR Publish,six_jobs,https://github.com/shashwat0912/FIN-AI/actions/runs/47319160816
+43482378931,69d85bd99600c90fa532c3f99037407644b74b28,0,3,538,538,Backend -> Docker Build -> ECR Publish,six_jobs,https://github.com/shashwat0912/FIN-AI/actions/runs/43482378931
+42998832647,420112967854a241aa2d5f7b136750a1e0a9786a,0,3,296,296,Backend -> Browser smoke -> ECR Publish,six_jobs,https://github.com/shashwat0912/FIN-AI/actions/runs/42998832647
+42204417711,5eecb30197152e796d04e2d6cfdff94c082c9f4d,0,3,503,503,Backend -> Docker Build -> ECR Publish,six_jobs,https://github.com/shashwat0912/FIN-AI/actions/runs/42204417711
+41664280603,8227be2791f98d3a2d2bbfd708b793dd74cbb5a2,0,3,489,489,Backend -> Docker Build -> ECR Publish,six_jobs,https://github.com/shashwat0912/FIN-AI/actions/runs/41664280603
+38179556362,36285429c3f998ea5ec7fff31d9d10c202403c6c,0,2,449,449,Frontend -> Docker Build -> ECR Publish,six_jobs,https://github.com/shashwat0912/FIN-AI/actions/runs/38179556362
+33549478660,275adfd21754b74f2696b04e2f3f457cc4e6b8e5,0,3,440,440,Backend -> Docker Build -> ECR Publish,earlier_four_jobs,https://github.com/shashwat0912/FIN-AI/actions/runs/33549478660
+33509071204,f3abdfb864da55c7f89ea7f63369c70c1eb5fafc,0,3,408,408,Backend -> Docker Build -> ECR Publish,earlier_four_jobs,https://github.com/shashwat0912/FIN-AI/actions/runs/33509071204
+32709776549,5c8426ec88b41f5fc8a2c8ee1622ad0812d1615d,0,2,247,247,Backend -> Docker Build -> ECR Publish,earlier_four_jobs,https://github.com/shashwat0912/FIN-AI/actions/runs/32709776549
+32458069194,0f181d191eee3fa2aedb279a88325f9eaf550078,0,3,235,235,Backend -> Docker Build -> ECR Publish,earlier_four_jobs,https://github.com/shashwat0912/FIN-AI/actions/runs/32458069194
+32382704485,53fdcbb2b181bbaa7f50700bacf561220c483698,0,2,271,271,Backend -> Docker Build -> ECR Publish,earlier_four_jobs,https://github.com/shashwat0912/FIN-AI/actions/runs/32382704485
+32278513195,abced4b56ac534eae09f101478ab7bc2d6511f3b,0,2,368,368,Backend -> Docker Build -> ECR Publish,earlier_four_jobs,https://github.com/shashwat0912/FIN-AI/actions/runs/32278513195

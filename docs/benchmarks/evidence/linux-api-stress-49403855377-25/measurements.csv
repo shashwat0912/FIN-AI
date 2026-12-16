@@ -1,0 +1,5 @@
+workload,repetition,offered_rps,duration_seconds,k6_elapsed_seconds,process_wall_seconds,scheduled_requests,k6_http_requests,observed_minus_scheduled,successful_requests,actual_requests_per_second,actual_successful_requests_per_second,unexpected_error_fraction,rate_limited_429,unexpected_http,transport,response_correctness,dropped_iterations,operation,n,p50_ms,p95_ms,p99_ms,records_with_successful_updates,final_values_with_mismatch,passed,first_failure_signal
+read-heavy,1,25.0,60,60.009095531999996,60.217067000999975,1500,1501,1,1501,25.012874909930748,25.012874909930748,0.0,,,,,0,read,1351,5,8,58,150,0,True,
+read-heavy,1,25.0,60,60.009095531999996,60.217067000999975,1500,1501,1,1501,25.012874909930748,25.012874909930748,0.0,,,,,0,write,150,6,14,98,150,0,True,
+read-heavy,2,25.0,60,60.007058692,60.263106323000045,1500,1495,-5,1495,24.91373569355283,24.91373569355283,0.0,,,,,6,read,1346,4,10,164,149,0,False,generator dropped iterations
+read-heavy,2,25.0,60,60.007058692,60.263106323000045,1500,1495,-5,1495,24.91373569355283,24.91373569355283,0.0,,,,,6,write,149,5,50,128,149,0,False,generator dropped iterations

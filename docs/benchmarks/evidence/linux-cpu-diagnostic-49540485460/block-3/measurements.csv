@@ -1,0 +1,5 @@
+configuration,passed,successful_requests,scheduled_requests,requests,k6_elapsed_seconds,actual_successful_requests_per_second,dropped_iterations,unexpected_error_fraction,first_failure_signal
+control,True,1501,1500,1501,60.006265778,25.014054458131426,0,0.0,
+A,True,1501,1500,1501,60.006852382,25.013809930318036,0,0.0,
+B,True,1501,1500,1501,60.007011725999995,25.013743508071453,0,0.0,
+C,True,1501,1500,1501,60.00764968,25.013477581680217,0,0.0,

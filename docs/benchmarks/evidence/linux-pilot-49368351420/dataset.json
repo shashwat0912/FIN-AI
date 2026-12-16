@@ -1,0 +1,10 @@
+{
+  "accounts": 100,
+  "transactions": 10000,
+  "budgets": 100,
+  "goals": 100,
+  "bad_ownership": 0,
+  "accounts_with_wrong_transaction_count": 0,
+  "seed": 626,
+  "anchor": "2026-12-14"
+}

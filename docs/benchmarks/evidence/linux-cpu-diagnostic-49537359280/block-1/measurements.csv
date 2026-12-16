@@ -1,0 +1,1 @@
+configuration,passed,successful_requests,scheduled_requests,requests,k6_elapsed_seconds,actual_successful_requests_per_second,dropped_iterations,unexpected_error_fraction,first_failure_signal

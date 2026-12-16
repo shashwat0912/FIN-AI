@@ -1,0 +1,20 @@
+{
+  "run_id": 49558228725,
+  "run_url": "https://github.com/shashwat0912/FIN-AI/actions/runs/49558228725",
+  "source_sha": "9cee1a3cc22aef7949fe32c95fb8f1da535cfaee",
+  "run_attempt": 1,
+  "conclusion": "success",
+  "created_at": "2026-12-15T14:04:11Z",
+  "updated_at": "2026-12-15T14:48:27Z",
+  "artifact_ids": {
+    "block-1": 16889446654,
+    "block-2": 16892477611,
+    "block-3": 16892559909
+  },
+  "derived_files": ["paired-analysis.json", "paired-measurements.csv"],
+  "cpu_formula": "cgroup usage_usec delta / 1e6 / boundary elapsed seconds",
+  "throttle_formula": "after minus before cumulative cgroup counters",
+  "mean_http_occupancy_formula": "sum(request duration_ms) / (k6 elapsed seconds * 1000)",
+  "request_timing_precision": "integer milliseconds",
+  "scheduler_interval_target_seconds": 0.1
+}

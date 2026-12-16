@@ -1,0 +1,125 @@
+{
+  "workflow_run": 49572508713,
+  "run_attempt": 1,
+  "launch_commit": "6e391b61f4ef00869e625ce227618e4a49161a0f",
+  "jobs": [
+    {
+      "completed_at": "2026-12-15T15:30:14Z",
+      "conclusion": "success",
+      "name": "Configuration B at 25 RPS / Measure API",
+      "started_at": "2026-12-15T15:11:24Z",
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run the isolated API measurement"
+        },
+        {
+          "conclusion": "success",
+          "name": "Clean up resources owned by this run"
+        },
+        {
+          "conclusion": "success",
+          "name": "Prepare status report"
+        },
+        {
+          "conclusion": "success",
+          "name": "Validate and prepare sanitized evidence"
+        },
+        {
+          "conclusion": "success",
+          "name": "Upload API evidence"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job"
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-12-15T15:49:16Z",
+      "conclusion": "failure",
+      "name": "Configuration B at 50 RPS / Measure API",
+      "started_at": "2026-12-15T15:30:17Z",
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        },
+        {
+          "conclusion": "failure",
+          "name": "Run the isolated API measurement"
+        },
+        {
+          "conclusion": "success",
+          "name": "Clean up resources owned by this run"
+        },
+        {
+          "conclusion": "success",
+          "name": "Prepare status report"
+        },
+        {
+          "conclusion": "success",
+          "name": "Validate and prepare sanitized evidence"
+        },
+        {
+          "conclusion": "success",
+          "name": "Upload API evidence"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job"
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-12-15T15:49:16Z",
+      "conclusion": "skipped",
+      "name": "Configuration B at 75 RPS",
+      "started_at": "2026-12-15T15:49:17Z",
+      "status": "completed",
+      "steps": []
+    },
+    {
+      "completed_at": "2026-12-15T15:49:16Z",
+      "conclusion": "skipped",
+      "name": "Configuration B at 100 RPS",
+      "started_at": "2026-12-15T15:49:17Z",
+      "status": "completed",
+      "steps": []
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16901000250,
+      "name": "fin-ai-b-stress-49572508713-1-50rps",
+      "size_in_bytes": 2411126
+    },
+    {
+      "id": 16898501949,
+      "name": "fin-ai-b-stress-49572508713-1-25rps",
+      "size_in_bytes": 1588883
+    }
+  ]
+}

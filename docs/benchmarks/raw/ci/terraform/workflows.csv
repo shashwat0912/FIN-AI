@@ -1,0 +1,11 @@
+id,commit,queue_seconds,first_job_wait_seconds,workflow_wall_seconds,workflow_execution_seconds,critical_path,cohort,url
+41664281168,8227be2791f98d3a2d2bbfd708b793dd74cbb5a2,0,3,88,88,Format and validate,terraform,https://github.com/shashwat0912/FIN-AI/actions/runs/41664281168
+38179556372,36285429c3f998ea5ec7fff31d9d10c202403c6c,0,2,75,75,Format and validate,terraform,https://github.com/shashwat0912/FIN-AI/actions/runs/38179556372
+32278513242,abced4b56ac534eae09f101478ab7bc2d6511f3b,0,2,78,78,Format and validate,terraform,https://github.com/shashwat0912/FIN-AI/actions/runs/32278513242
+32236786763,10706da69e0b2874b319c2c184a2cd7be27383e0,0,9,71,71,Format and validate,terraform,https://github.com/shashwat0912/FIN-AI/actions/runs/32236786763
+32163019223,85e1ed3d16f74066513d0a3b23337fe6cb4bf3aa,0,2,49,49,Format and validate,terraform,https://github.com/shashwat0912/FIN-AI/actions/runs/32163019223
+31212661776,67560d0c917a0cbcaf5d505fcf4cd1226d5b6ed0,0,10,56,56,Format and validate,terraform,https://github.com/shashwat0912/FIN-AI/actions/runs/31212661776
+31206098774,b5e58ec8e72b4d4b2dff0b86c745dcc0a8497310,0,3,56,56,Format and validate,terraform,https://github.com/shashwat0912/FIN-AI/actions/runs/31206098774
+31183408203,2e1779eb61eadd6b8d35908a09c7b364ee820b61,0,3,52,52,Format and validate,terraform,https://github.com/shashwat0912/FIN-AI/actions/runs/31183408203
+31104755055,23dd7690bcd0420e93766d75ad971c77f630d200,0,4,42,42,Format and validate,terraform,https://github.com/shashwat0912/FIN-AI/actions/runs/31104755055
+31015264850,d5ea0b2838fbbd37c5273f85f20338264fe345f7,0,3,41,41,Format and validate,terraform,https://github.com/shashwat0912/FIN-AI/actions/runs/31015264850
