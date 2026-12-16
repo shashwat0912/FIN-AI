@@ -1,7 +1,0 @@
-{
-  "cpus": 300000000,
-  "memory": 402653184,
-  "image": "sha256:fc4898dd9eca9af7233559743a3cc3a196e22936ddb274fe9cf6239050940c67",
-  "cpu_quota_us": 30000,
-  "cpu_period_us": 100000
-}

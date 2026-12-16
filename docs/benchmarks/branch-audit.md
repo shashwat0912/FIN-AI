@@ -22,6 +22,10 @@ The final two-replica experiment (run `49653593333`) completed initial installat
 
 I validated missing, null, empty and populated EndpointSlice collections and reviewed nullable pod status, container state and event fields. Failure metadata retains exception type, function name and line number, with messages and local values omitted. Existing regression checks and actionlint passed. The fresh run passed measurement, cleanup, fail-closed export and artifact upload.
 
-I checked 1,264 retained JSON and decompressed gzip documents with zero content-policy rejections. The reviewed file set contains 1,391 files totaling 22.08 MiB, with a largest file of 0.76 MiB. This includes the newly retained successful artifact and the preserved failed attempt. Individual requests, scheduler samples and Kubernetes object snapshots use deterministic gzip where large. Artifact manifests verify the original evidence.
+I checked 1,264 retained JSON and decompressed gzip documents with zero content-policy rejections. Before compaction the reviewed file set contained 1,391 files totaling 22.08 MiB, with a largest file of 0.76 MiB. This included the newly retained successful artifact and the preserved failed attempt. Individual requests, scheduler samples and Kubernetes object snapshots use deterministic gzip where large. Artifact manifests verify the original evidence.
 
-The branch is prepared for PR review. The final documentation commit uses no launch marker.
+## Evidence storage for PR #35
+
+I published the [evidence-only release](https://github.com/shashwat0912/FIN-AI/releases/tag/benchmark-evidence-2026-12) from the sanitized files at `72e220b`. The tag points to `e92e094` on main. I downloaded all three assets without credentials, checked their hashes and compared all 1,344 extracted files byte for byte with the originals. Gitleaks found no leaks in the extracted evidence.
+
+I then removed the 1,303 archive-only files from the branch and kept 41 compact evidence files, the raw data ignore rules and the [restoration guide](evidence-guide.md). The release inventory records both sets of paths. Earlier commits still contain the original evidence.

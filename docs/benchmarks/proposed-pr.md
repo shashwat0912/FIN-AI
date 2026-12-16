@@ -13,3 +13,5 @@ The final API stress run verified 25 RPS across all workload mixes and stopped e
 Validation includes offline fixture, sanitizer, rollout-state and effective-quota checks, actionlint, TypeScript/backend checks, 67 application tests, Gitleaks, and direct reconciliation of retained evidence with the downloaded artifacts.
 
 The evidence and branch audit document the retained files, storage footprint and measurement limits. Production application and deployment defaults are unchanged.
+
+I published all 1,344 sanitized files in a separate [evidence release](https://github.com/shashwat0912/FIN-AI/releases/tag/benchmark-evidence-2026-12). I verified the public downloads byte for byte and kept 41 compact evidence files in Git.

@@ -1,5 +1,7 @@
 # FIN-AI benchmark results
 
+I preserved the [complete evidence](https://github.com/shashwat0912/FIN-AI/releases/tag/benchmark-evidence-2026-12) and [restoration instructions](evidence-guide.md). I include the original Actions artifact IDs for traceability because those downloads expire.
+
 ## Mac pilot status
 
 I retried the pilot on December 14, 2026, against application commit `e92e0944956d65f18dfcd72b28f61b82f74e338b`. Preflight passed all 37 samples over 3m40s. Memory pressure stayed normal, swap stayed at 48 MiB, and disk had 42.77 GiB free. The four Docker VM samples showed 3,450–3,486 MiB available out of 3,916 MiB.
@@ -22,9 +24,9 @@ The planned pilot load is nine minutes of authenticated measurements plus two mi
 
 ## GitHub-hosted Linux pilot
 
-The [preserved pilot JSON and CSV](evidence/linux-pilot-49368351420/) retain the measured values and environment metadata after the Actions artifact expires. The [hosted API results](#hosted-api-baseline-and-load) are below.
+The [preserved pilot JSON and CSV](evidence-guide.md#linux-pilot-49368351420) retain the measured values and environment metadata after the Actions artifact expires. The [hosted API results](#hosted-api-baseline-and-load) are below.
 
-I ran the approved pilot on a standard Linux x86-64 GitHub-hosted `ubuntu-24.04` runner on December 15, 2026, local time. The [Actions run](https://github.com/shashwat0912/FIN-AI/actions/runs/49368351420) completed successfully at source commit `8a842a191ada25509a7da531d8caddd547331748`. The [seven-day sanitized artifact](https://github.com/shashwat0912/FIN-AI/actions/runs/49368351420/artifacts/16800755713) contains the structured JSON, measurement CSV and Markdown report. The local copy under `raw/linux-pilot-49368351420/` remains ignored by Git.
+I ran the approved pilot on a standard Linux x86-64 GitHub-hosted `ubuntu-24.04` runner on December 15, 2026, local time. The [Actions run](https://github.com/shashwat0912/FIN-AI/actions/runs/49368351420) completed successfully at source commit `8a842a191ada25509a7da531d8caddd547331748`. The original seven-day sanitized artifact `16800755713` contained the structured JSON, measurement CSV and Markdown report. The local copy under `raw/linux-pilot-49368351420/` remains ignored by Git.
 
 The runner reported an AMD EPYC 9V45 processor, four logical CPUs, 15.61 GiB RAM and x86-64 architecture. It used Ubuntu 24.04.5 LTS, runner image `ubuntu24` version `20261129.29.1`, Docker 28.0.4, Compose 2.38.2, Python 3.12.3, Node 22.24.0, PostgreSQL 15.20, Redis 7.4.12 and k6 image `grafana/k6:2.1.0`. Both workspace and Docker storage had 84.75 GiB free at the start. Application image preparation finished before the timed traffic.
 
@@ -50,10 +52,10 @@ This runner's four CPUs, 15.61 GiB RAM and at least 82.40 GiB observed free disk
 
 On December 15, 2026, I tested authenticated budget and goal reads and writes with 1,200 synthetic accounts, 120,000 transactions, 1,200 budgets and 1,200 goals. I used seed 626 and the fixed fixture anchor `2026-12-14`. Each workload had three 60-second repetitions at 2 RPS and three 180-second repetitions at 15 RPS. I used a 15-second warm-up and a fresh dataset for each pair. Both launch commits used the same source tree.
 
-| Job      | Actions run                                                                        | Sanitized artifact                                                                                | Preserved evidence                                      |
-| -------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Baseline | [Run 49385132607](https://github.com/shashwat0912/FIN-AI/actions/runs/49385132607) | [Artifact](https://github.com/shashwat0912/FIN-AI/actions/runs/49385132607/artifacts/16805874401) | [JSON and CSV](evidence/linux-api-baseline-49385132607) |
-| Load     | [Run 49389577097](https://github.com/shashwat0912/FIN-AI/actions/runs/49389577097) | [Artifact](https://github.com/shashwat0912/FIN-AI/actions/runs/49389577097/artifacts/16812231381) | [JSON and CSV](evidence/linux-api-load-49389577097)     |
+| Job      | Actions run                                                                        | Sanitized artifact     | Preserved evidence                                               |
+| -------- | ---------------------------------------------------------------------------------- | ---------------------- | ---------------------------------------------------------------- |
+| Baseline | [Run 49385132607](https://github.com/shashwat0912/FIN-AI/actions/runs/49385132607) | Artifact `16805874401` | [JSON and CSV](evidence-guide.md#linux-api-baseline-49385132607) |
+| Load     | [Run 49389577097](https://github.com/shashwat0912/FIN-AI/actions/runs/49389577097) | Artifact `16812231381` | [JSON and CSV](evidence-guide.md#linux-api-load-49389577097)     |
 
 ### Runner configuration
 
@@ -126,10 +128,10 @@ The highest verified stress plateau across all three mixes is 10 offered RPS. Th
 
 [Actions run](https://github.com/shashwat0912/FIN-AI/actions/runs/49403855377). The successful and failed job artifacts are preserved below.
 
-| Plateau | Job outcome | Measurements | Artifact                                                                                          | Preserved evidence                                                |
-| ------: | ----------- | ------------ | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-|      10 | success     | 9/9 passing  | [Artifact](https://github.com/shashwat0912/FIN-AI/actions/runs/49403855377/artifacts/16815343858) | [JSON, CSV and report](evidence/linux-api-stress-49403855377-10/) |
-|      25 | failure     | 1/2 passing  | [Artifact](https://github.com/shashwat0912/FIN-AI/actions/runs/49403855377/artifacts/16817486187) | [JSON, CSV and report](evidence/linux-api-stress-49403855377-25/) |
+| Plateau | Job outcome | Measurements | Artifact               | Preserved evidence                                                        |
+| ------: | ----------- | ------------ | ---------------------- | ------------------------------------------------------------------------- |
+|      10 | success     | 9/9 passing  | Artifact `16815343858` | [JSON, CSV and report](evidence-guide.md#linux-api-stress-49403855377-10) |
+|      25 | failure     | 1/2 passing  | Artifact `16817486187` | [JSON, CSV and report](evidence-guide.md#linux-api-stress-49403855377-25) |
 
 ### Runner and fixture
 
@@ -206,7 +208,7 @@ I retained this report and both job artifacts under the results file and evidenc
 
 I ran the existing soak workflow once on December 15, 2026, at source commit `62467fa8233948d69b0feea657e403e6bf08bf91`. Its eligibility check selected 7 RPS from the highest passing 10 RPS stress plateau in run 49403855377. All nine 15-minute measurements passed, covering three repetitions of each workload. The original failed 25 RPS stress measurements remain valid and preserved.
 
-[Soak Actions run](https://github.com/shashwat0912/FIN-AI/actions/runs/49523943243). [Preserved per-job artifacts](evidence/linux-api-soak-49523943243/).
+[Soak Actions run](https://github.com/shashwat0912/FIN-AI/actions/runs/49523943243). [Preserved per-job artifacts](evidence-guide.md#linux-api-soak-49523943243).
 
 I retained seed 626, fixture date `2026-12-14`, 1,200 synthetic accounts, 120,000 transactions, deterministic budgets and goals, 12 k6 VUs, and a 15-second warm-up before every 900-second measurement. The application, security middleware, resource limits and safety thresholds were the reviewed values. Every job verified dataset ownership, JWT authentication, CSRF, cross-user read and write isolation and both limiter scopes.
 
@@ -266,7 +268,7 @@ The 15-minute stages passed the existing performance and correctness gates on th
 
 I launched the approved three-block experiment once on December 15, 2026, at source commit `57518538bc5c57591a8c5646d94664a73953dc5d`. Block 1 stopped during preparation of the original control's warm-up. Blocks 2 and 3 were skipped. I completed zero of the twelve planned timed measurements and did not retry the failed run.
 
-[Actions run](https://github.com/shashwat0912/FIN-AI/actions/runs/49537359280). [Sanitized artifact](https://github.com/shashwat0912/FIN-AI/actions/runs/49537359280/artifacts/16879585605). [Preserved failure evidence](evidence/linux-cpu-diagnostic-49537359280/).
+[Actions run](https://github.com/shashwat0912/FIN-AI/actions/runs/49537359280). Sanitized artifact `16879585605`. [Preserved failure evidence](evidence-guide.md#linux-cpu-diagnostic-49537359280).
 
 The artifact records a RuntimeError before the warm-up generator started, with no safety stop. It retains the interrupted warm-up timestamps but no specific exception message. The runner passed its three-minute preflight, fixture ownership, JWT, CSRF, cross-user isolation and limiter checks. Initial backend quota verification also completed before the warm-up call. Cleanup and artifact sanitization succeeded.
 
@@ -286,7 +288,7 @@ If those measurements identify a consistently passing configuration, I propose t
 
 I completed one approved fresh diagnostic launch on December 15, 2026. All twelve timed measurements ran in the predefined order. Eleven passed the verification gates. The original control failed in block 2 on two dropped iterations. All completed responses passed correctness checks, and no safety, isolation, persistence or sanitization failure occurred. Across the twelve timed stages, I observed 18,009 successful HTTP 200 responses against 18,000 nominally scheduled, over 720.073142 seconds of actual k6 elapsed time. Timed HTTP errors, 429 responses and persistence mismatches were zero. I checked 1,798 final record-stage values after successful writes.
 
-[Diagnostic run](https://github.com/shashwat0912/FIN-AI/actions/runs/49540485460). [Pinned-image inspection run](https://github.com/shashwat0912/FIN-AI/actions/runs/49540251212). [Preserved evidence](evidence/linux-cpu-diagnostic-49540485460/).
+[Diagnostic run](https://github.com/shashwat0912/FIN-AI/actions/runs/49540485460). [Pinned-image inspection run](https://github.com/shashwat0912/FIN-AI/actions/runs/49540251212). [Preserved evidence](evidence-guide.md#linux-cpu-diagnostic-49540485460).
 
 Before the diagnostic launch, all eight inspection combinations passed in the original pinned Linux amd64 k6 image, with zero HTTP iterations. The validation used the shared command builder, the same environment values, UID, private network, resource limits, and fixture, certificate, script and output mounts. The image ID was `sha256:9ea12698143c8ac6fbbfc578df4977c136d5baffd434305d080555b1b2cf6c06`. The inspection evidence is preserved separately.
 
@@ -296,11 +298,11 @@ The measured source commit was `94904658fb80b2f3822314bed8f8c1216b623467`. Each 
 
 All three jobs used standard `ubuntu-24.04` Linux x86-64 GitHub-hosted runners with four logical CPUs, about 15.61 GiB RAM and runner image `ubuntu24 20261129.29.1`.
 
-| Block | CPU model                       | Initial workspace / Docker free GiB | Configuration order | Artifact                                                                                         |
-| ----: | ------------------------------- | ----------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------ |
-|     1 | AMD EPYC 9V45 96-Core Processor | 84.74 / 84.74                       | control → A → B → C | [Block 1](https://github.com/shashwat0912/FIN-AI/actions/runs/49540485460/artifacts/16879434410) |
-|     2 | AMD EPYC 7763 64-Core Processor | 84.74 / 84.74                       | C → B → A → control | [Block 2](https://github.com/shashwat0912/FIN-AI/actions/runs/49540485460/artifacts/16881856554) |
-|     3 | AMD EPYC 9V45 96-Core Processor | 84.74 / 84.74                       | A → control → C → B | [Block 3](https://github.com/shashwat0912/FIN-AI/actions/runs/49540485460/artifacts/16881524075) |
+| Block | CPU model                       | Initial workspace / Docker free GiB | Configuration order | Artifact              |
+| ----: | ------------------------------- | ----------------------------------- | ------------------- | --------------------- |
+|     1 | AMD EPYC 9V45 96-Core Processor | 84.74 / 84.74                       | control → A → B → C | Block 1 `16879434410` |
+|     2 | AMD EPYC 7763 64-Core Processor | 84.74 / 84.74                       | C → B → A → control | Block 2 `16881856554` |
+|     3 | AMD EPYC 9V45 96-Core Processor | 84.74 / 84.74                       | A → control → C → B | Block 3 `16881524075` |
 
 Per-block environment records retain the kernel, Ubuntu, Docker, Compose, Python, Node.js, PostgreSQL, Redis and image versions. The image ID in every stage verification matches its block image.
 
@@ -392,7 +394,7 @@ I recommend a separately approved 25 RPS validation comparing A (0.3 CPU / 16 VU
 
 I completed the approved 18 timed measurements on December 15, 2026, comparing A (300m backend CPU) with B (500m). Both retained 384 MiB backend memory, 16 k6 VUs, the same application source, fixtures and security controls. This is a separate experiment; I retain the original stress failure, diagnostic attempts and soak measurements unchanged.
 
-[Validation run](https://github.com/shashwat0912/FIN-AI/actions/runs/49558228725). [Preserved sanitized evidence](evidence/linux-ab-validation-49558228725/). [Counterbalanced schedule](ab-validation.md). Sanitized artifacts: [block 1](https://github.com/shashwat0912/FIN-AI/actions/runs/49558228725/artifacts/16889446654), [block 2](https://github.com/shashwat0912/FIN-AI/actions/runs/49558228725/artifacts/16892477611), [block 3](https://github.com/shashwat0912/FIN-AI/actions/runs/49558228725/artifacts/16892559909).
+[Validation run](https://github.com/shashwat0912/FIN-AI/actions/runs/49558228725). [Preserved sanitized evidence](evidence-guide.md#linux-ab-validation-49558228725). [Counterbalanced schedule](ab-validation.md). Sanitized artifacts: block 1 `16889446654`, block 2 `16892477611`, block 3 `16892559909`.
 
 18/18 timed measurements passed. I recorded 27,010 successful responses from 27,010 observed requests against 27,000 nominally scheduled, over 1080.170727 seconds of actual k6 elapsed time. Timed dropped iterations total 0. Unexpected HTTP errors, timed 429 responses, response correctness failures and persistence mismatches were zero. I verified 12,634 final record-stage values after successful writes. All 18 warm-ups passed, and no safety, isolation, cleanup or sanitization failure occurred.
 
@@ -534,14 +536,14 @@ I preserved all sanitized JSON, CSV, Markdown and environment metadata beyond ar
 
 I tested configuration B at 500m backend CPU, 384 MiB backend memory and 16 preallocated and maximum k6 VUs. I kept the deterministic 1,200 accounts, 120,000 transactions, 1,200 budgets and 1,200 goals, with seed 626 and anchor `2026-12-14`. Each case used fresh fixtures, a 15-second warm-up and a 60-second timed interval. I exercised 90/10 read-heavy, 10/90 write-heavy and 50/50 mixed workloads three times per plateau, subject to the existing safety stops. The source commit was `6e391b61f4ef00869e625ce227618e4a49161a0f`. All runners were standard GitHub-hosted Ubuntu 24.04, Linux x86-64.
 
-[GitHub Actions run](https://github.com/shashwat0912/FIN-AI/actions/runs/49572508713). [Preserved sanitized evidence](evidence/linux-b-stress-49572508713/).
+[GitHub Actions run](https://github.com/shashwat0912/FIN-AI/actions/runs/49572508713). [Preserved sanitized evidence](evidence-guide.md#linux-b-stress-49572508713).
 
-| Offered RPS | Job outcome | Timed passes / completed | Runner CPU               | RAM GiB | Runner image version | Artifact                                                                                        |
-| ----------: | ----------- | ------------------------ | ------------------------ | ------: | -------------------- | ----------------------------------------------------------------------------------------------- |
-|          25 | success     | 9 / 9                    | Intel(R) Xeon(R) 6975P-C |   15.33 | 20261129.29.1        | [25 RPS](https://github.com/shashwat0912/FIN-AI/actions/runs/49572508713/artifacts/16898501949) |
-|          50 | failure     | 7 / 9                    | Intel(R) Xeon(R) 6975P-C |   15.33 | 20261129.29.1        | [50 RPS](https://github.com/shashwat0912/FIN-AI/actions/runs/49572508713/artifacts/16901000250) |
-|          75 | skipped     | 0 / 0                    | —                        |       — | —                    | —                                                                                               |
-|         100 | skipped     | 0 / 0                    | —                        |       — | —                    | —                                                                                               |
+| Offered RPS | Job outcome | Timed passes / completed | Runner CPU               | RAM GiB | Runner image version | Artifact             |
+| ----------: | ----------- | ------------------------ | ------------------------ | ------: | -------------------- | -------------------- |
+|          25 | success     | 9 / 9                    | Intel(R) Xeon(R) 6975P-C |   15.33 | 20261129.29.1        | 25 RPS `16898501949` |
+|          50 | failure     | 7 / 9                    | Intel(R) Xeon(R) 6975P-C |   15.33 | 20261129.29.1        | 50 RPS `16901000250` |
+|          75 | skipped     | 0 / 0                    | —                        |       — | —                    | —                    |
+|         100 | skipped     | 0 / 0                    | —                        |       — | —                    | —                    |
 
 The highest verified tested plateau for configuration B was **25 offered RPS across all three workload mixes**.
 
@@ -642,7 +644,7 @@ I propose a separately approved reliability run on a disposable kind cluster wit
 
 I completed **13 of 13 planned cases** in one GitHub Actions run. Job outcome **success**.
 
-[GitHub Actions run](https://github.com/shashwat0912/FIN-AI/actions/runs/49595538744). [Sanitized workflow artifact](https://github.com/shashwat0912/FIN-AI/actions/runs/49595538744/artifacts/16911666003). [Preserved evidence](evidence/linux-kind-49595538744/).
+[GitHub Actions run](https://github.com/shashwat0912/FIN-AI/actions/runs/49595538744). Sanitized workflow artifact `16911666003`. [Preserved evidence](evidence-guide.md#linux-kind-49595538744).
 
 The run used commit `353e49810766f560efd0e5f62c0a20e78ad44a1d` and a disposable, single-node kind cluster on a standard GitHub-hosted Ubuntu 24.04 runner. I preserved the Helm local defaults. The timing action starts after fixture preparation. Initial-install timing starts at Helm install, with PostgreSQL, Redis, fixtures and the probe proxy already in place.
 
@@ -770,7 +772,7 @@ Cluster and image cleanup verified. Run-owned node volumes remaining 0. The reta
 
 I completed one container benchmark launch with job outcome **success**. Each service used the existing 30-second idle period, 15-second warm-up and 60-second measurement. Backend requests used the deterministic 1,200-account and 120,000-transaction fixture. Frontend requests fetched the built JavaScript asset. Agent requests used the synthetic healthy incident with simulation data, mocked LLM dependencies and write actions disabled.
 
-[Workflow run](https://github.com/shashwat0912/FIN-AI/actions/runs/49608082417). [Sanitized artifact](https://github.com/shashwat0912/FIN-AI/actions/runs/49608082417/artifacts/16913118913). [Preserved evidence](evidence/linux-containers-49608082417/).
+[Workflow run](https://github.com/shashwat0912/FIN-AI/actions/runs/49608082417). Sanitized artifact `16913118913`. [Preserved evidence](evidence-guide.md#linux-containers-49608082417).
 
 The standard Ubuntu 24.04 Linux x86-64 runner reported AMD EPYC 7763 64-Core Processor, 4 logical CPUs, 15.61 GiB RAM and 84.80 GiB initial free disk. Runner image ubuntu24 20261129.29.1, Docker 28.0.4, Compose 2.38.2, Python 3.12.3. Source commit `82b724a20bb159b55d55e4e4213081dd63709d26`. Image preparation preceded measurement.
 
@@ -811,7 +813,7 @@ The agent results cover mock investigation behavior, and the frontend workload c
 
 I launched the approved two-replica experiment once at source commit `050a2ab946ae730ab692b2f8518ea538c5558021`. It stopped during initial-install observation with a TypeError. Zero healthy rollouts, failed deployments, rollbacks or pod replacements completed. There are no two-replica availability results to compare against the original single-replica run.
 
-[Workflow run](https://github.com/shashwat0912/FIN-AI/actions/runs/49616097076). [Sanitized artifact](https://github.com/shashwat0912/FIN-AI/actions/runs/49616097076/artifacts/16915733228). [Preserved evidence](evidence/linux-kind-two-49616097076/).
+[Workflow run](https://github.com/shashwat0912/FIN-AI/actions/runs/49616097076). Sanitized artifact `16915733228`. [Preserved evidence](evidence-guide.md#linux-kind-two-49616097076).
 
 The temporary overlay set only backend.replicas to two. Offline Helm rendering confirmed that every other rendered setting matched the single-replica configuration. I retained the pinned kind, Kubernetes and Helm versions, independent probe streams, 0.5-second target intervals and healthy pre-action gates. The instrumentation added EndpointSlice snapshots and resource/security/probe configuration fields.
 
@@ -825,7 +827,7 @@ The original single-replica results remain the measured comparison baseline. Hea
 
 I completed **all twelve disruption measurements plus initial installation** in one GitHub Actions run. Job outcome **success**.
 
-[GitHub Actions run](https://github.com/shashwat0912/FIN-AI/actions/runs/49653593333). [Sanitized workflow artifact](https://github.com/shashwat0912/FIN-AI/actions/runs/49653593333/artifacts/16935782911). [Preserved evidence](evidence/linux-kind-two-49653593333/).
+[GitHub Actions run](https://github.com/shashwat0912/FIN-AI/actions/runs/49653593333). Sanitized workflow artifact `16935782911`. [Preserved evidence](evidence-guide.md#linux-kind-two-49653593333).
 
 The run used commit `194b364a3deac1592b7d0ab55dc78541b0eadf21` and a disposable, single-node kind cluster on a standard GitHub-hosted Ubuntu 24.04 runner. I used a temporary overlay for two backend replicas and retained the per-pod Helm local settings. The timing action starts after fixture preparation. Initial-install timing starts at Helm install, with PostgreSQL, Redis, fixtures and the probe proxy already in place.
 
@@ -975,4 +977,4 @@ The two December 11 CI runs had matching lockfiles and workflow revisions. GitHu
 
 I would start by checking whether the publishing job can promote the images already built and scanned, while preserving scan gates and provenance. Browser installation and the separate npm install in Browser smoke are the next candidates. These changes need their own before-and-after measurements.
 
-Reproduction commands are in the [benchmark README](../../benchmarks/README.md). Evidence includes the [CI timings and cache data](raw/ci/history.json), [CI workflow CSV](raw/ci/workflows.csv), [Agent Platform data](raw/ci/agent/history.json), and [Terraform data](raw/ci/terraform/history.json).
+Reproduction commands are in the [benchmark README](../../benchmarks/README.md). Evidence includes the [CI timings and cache data](evidence-guide.md#historical-ci), [CI workflow CSV](raw/ci/workflows.csv), [Agent Platform data](evidence-guide.md#historical-ci), and [Terraform data](evidence-guide.md#historical-ci).

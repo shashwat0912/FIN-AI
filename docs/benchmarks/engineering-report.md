@@ -1,6 +1,6 @@
 # FIN-AI engineering benchmark report
 
-I measured API performance, resource limits and Kubernetes reliability on standard Ubuntu 24.04 GitHub-hosted Linux x86-64 runners. I used disposable services and synthetic fixtures. The [measurement report](results.md) and [preserved evidence](evidence/) contain the individual repetitions, runner metadata, failed results and timing limitations.
+I measured API performance, resource limits and Kubernetes reliability on standard Ubuntu 24.04 GitHub-hosted Linux x86-64 runners. I used disposable services and synthetic fixtures. The [measurement report](results.md) and [preserved evidence](evidence-guide.md) contain the individual repetitions, runner metadata, failed results and timing limitations.
 
 ## API performance and sustained load
 

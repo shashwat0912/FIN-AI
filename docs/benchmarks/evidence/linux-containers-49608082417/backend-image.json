@@ -1,8 +1,0 @@
-{
-  "os": "linux",
-  "architecture": "amd64",
-  "image_id": "sha256:fc4898dd9eca9af7233559743a3cc3a196e22936ddb274fe9cf6239050940c67",
-  "docker_inspect_size_bytes": 828649491,
-  "compressed_layer_bytes": null,
-  "compressed_measurement": "compressed layer descriptors unavailable"
-}
